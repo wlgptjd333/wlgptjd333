@@ -47,25 +47,11 @@
 
 <br/>
 
-<a href="https://github.com/wlgptjd333/coin-float"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/project-coinfloat-dark.svg"/><img src="assets/718ac0b5/project-coinfloat-light.svg" width="100%" alt="03 CoinFloat: 다른 앱 위에 떠 있는 작은 실시간 시세 창입니다. 직접 쓰면서 계속 고쳐 배포하고 있습니다."/></picture></a>
-
-<a href="https://github.com/wlgptjd333/coin-float"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/btn-github-dark.svg"/><img src="assets/718ac0b5/btn-github-light.svg" height="36" alt="GitHub"/></picture></a> <a href="https://coinfloat.byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/btn-website-dark.svg"/><img src="assets/718ac0b5/btn-website-light.svg" height="36" alt="Website"/></picture></a>
-
-<details>
-<summary><b>자세히 보기</b></summary>
-<br/>
-<table>
-<tr><td width="80" nowrap><b>문제</b></td><td>다른 앱을 쓰는 동안에도 시세를 보고 싶은데, 기존 앱은 화면을 크게 가리거나 앱을 전환해야 했습니다.</td></tr>
-<tr><td nowrap><b>한 일</b></td><td>여백 없는 <b>플로팅 오버레이</b> · WebSocket 연결 하나로 실시간 체결 수신 · 끊기면 지수 백오프로 자동 재연결 · 숨기면 수신을 멈춰 배터리 절약 · 앱 안 차트와 보조지표 · <a href="https://coinfloat.byhyesung.com/">웹 버전</a></td></tr>
-<tr><td nowrap><b>운영</b></td><td>2026년 10월 첫 릴리스 이후 직접 쓰면서 계속 고쳐 배포하고 있습니다 · Android APK와 웹 버전을 함께 운영 · <a href="https://github.com/wlgptjd333/coin-float/releases">릴리스 기록</a></td></tr>
-</table>
-</details>
-
-<br/>
-
 ## 🧩 More
 
-<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/other-kimchi-dark.svg"/><img src="assets/718ac0b5/other-kimchi-light.svg" width="49%" alt="조각김치 이물 검출 (팀 프로젝트 · 완료): 직접 만든 라벨링 도구로 사진 900장을 교차검수하고 YOLO11 검출 성능을 높였습니다. Validation mAP50–95 0.470 → 0.749"/></picture></a> <a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/other-store-dark.svg"/><img src="assets/718ac0b5/other-store-light.svg" width="49%" alt="무인 상점 이상행동 인식 (개인 프로젝트 · 진행 중): CCTV를 가정해 사람의 2D 자세 시퀀스로 기물 파손 · 폭력 · 쓰러짐 같은 동작 17가지를 구분합니다."/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/other-store-dark.svg"/><img src="assets/718ac0b5/other-store-light.svg" width="49%" alt="무인 상점 이상행동 인식 (개인 프로젝트 · 진행 중): CCTV를 가정해 사람의 2D 자세 시퀀스로 기물 파손 · 폭력 · 쓰러짐 같은 동작 17가지를 구분합니다."/></picture></a> <a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/other-kimchi-dark.svg"/><img src="assets/718ac0b5/other-kimchi-light.svg" width="49%" alt="조각김치 이물 검출 (팀원 · 라벨링 도구와 데이터 검수 · 완료): 직접 만든 라벨링 도구로 사진 900장을 교차검수하고 YOLO11 검출 성능을 높였습니다. Validation mAP50–95 0.470 → 0.749"/></picture></a>
+
+<sub>그 밖에: <a href="https://github.com/wlgptjd333/coin-float">CoinFloat</a> (안드로이드 플로팅 시세 창, 직접 쓰면서 운영 중)</sub>
 
 <br/>
 
