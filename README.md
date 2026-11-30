@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/header-dark.svg"/><img src="assets/718ac0b5/header-light.svg" width="100%" alt="지혜성 Hyesung Ji — 사람의 동작을 인식하는 비전 AI를 만듭니다. Pose Estimation · Action Recognition · Model Serving"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/header-dark.svg"/><img src="assets/0349b8e5/header-light.svg" width="100%" alt="지혜성 Hyesung Ji — 사람의 동작을 인식하는 비전 AI를 만듭니다. Pose Estimation · Action Recognition · Model Serving"/></picture>
 
-<a href="#-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/btn-nav-projects-dark.svg"/><img src="assets/718ac0b5/btn-nav-projects-light.svg" height="36" alt="Projects"/></picture></a> <a href="#-tech-stack"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/btn-nav-stack-dark.svg"/><img src="assets/718ac0b5/btn-nav-stack-light.svg" height="36" alt="Tech Stack"/></picture></a> <a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/btn-home-dark.svg"/><img src="assets/718ac0b5/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a>
+<a href="#-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/btn-nav-projects-dark.svg"/><img src="assets/0349b8e5/btn-nav-projects-light.svg" height="36" alt="Projects"/></picture></a> <a href="#-tech-stack"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/btn-nav-stack-dark.svg"/><img src="assets/0349b8e5/btn-nav-stack-light.svg" height="36" alt="Tech Stack"/></picture></a> <a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/btn-home-dark.svg"/><img src="assets/0349b8e5/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a>
 
 </div>
 
@@ -12,9 +12,9 @@
 
 ## 🚀 Projects
 
-<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/project-body-hero-dark.svg"/><img src="assets/718ac0b5/project-body-hero-light.svg" width="100%" alt="01 Body Hero (팀장 · 졸업작품): 웹캠 하나로 펀치 · 어퍼컷 · 가드 · 스쿼트를 인식해 몬스터와 싸우는 2D 복싱 게임입니다. 동작 7가지 분류 정확도 99.0%, GPU 없이 30 FPS"/></picture></a>
+<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/project-body-hero-dark.svg"/><img src="assets/0349b8e5/project-body-hero-light.svg" width="100%" alt="01 Body Hero (팀장 · 졸업작품): 웹캠 하나로 펀치 · 어퍼컷 · 가드 · 스쿼트를 인식해 몬스터와 싸우는 2D 복싱 게임입니다. 동작 7가지 분류 정확도 99.0%, GPU 없이 30 FPS"/></picture></a>
 
-<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/btn-github-dark.svg"/><img src="assets/718ac0b5/btn-github-light.svg" height="36" alt="GitHub"/></picture></a> <a href="https://github.com/wlgptjd333/body-hero/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/btn-download-dark.svg"/><img src="assets/718ac0b5/btn-download-light.svg" height="36" alt="Download"/></picture></a>
+<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/btn-github-dark.svg"/><img src="assets/0349b8e5/btn-github-light.svg" height="36" alt="GitHub"/></picture></a> <a href="https://github.com/wlgptjd333/body-hero/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/btn-download-dark.svg"/><img src="assets/0349b8e5/btn-download-light.svg" height="36" alt="Download"/></picture></a>
 
 <details>
 <summary><b>자세히 보기</b></summary>
@@ -30,9 +30,27 @@
 
 <br/>
 
-<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/project-beans-dark.svg"/><img src="assets/718ac0b5/project-beans-light.svg" width="100%" alt="02 콩잎 질병 분류 API: 콩잎 사진을 정상 · 각진잎반점병 · 녹병으로 나누는 ResNet-18을 FastAPI 동기 · 비동기 API로 서빙합니다. Test 정확도 97.7%(기준선 71.9%), 동기 API 응답 22 ms"/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/project-store-dark.svg"/><img src="assets/0349b8e5/project-store-light.svg" width="100%" alt="02 무인 상점 이상행동 인식 (개인 프로젝트): CCTV를 가정해 2D 자세 시퀀스로 이상행동 17가지를 구분하고, Django · FastAPI 웹 서비스로 제공합니다. 처음 보는 사람(Test) 정확도 90.2%, 8초 영상 분석 4.3초(RTX 3060)"/></picture></a>
 
-<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/btn-github-dark.svg"/><img src="assets/718ac0b5/btn-github-light.svg" height="36" alt="GitHub"/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/btn-github-dark.svg"/><img src="assets/0349b8e5/btn-github-light.svg" height="36" alt="GitHub"/></picture></a>
+
+<details>
+<summary><b>자세히 보기</b></summary>
+<br/>
+<table>
+<tr><td width="80" nowrap><b>역할</b></td><td><b>개인 작업</b> · 모델 학습부터 웹 서비스까지 혼자 만들었습니다. 학습 영상만 3팀 5명이 함께 촬영했습니다.</td></tr>
+<tr><td nowrap><b>문제</b></td><td>무인 상점 카메라 영상에서 기물 파손 · 폭력 · 장시간 머묾 · 도난 의심 · 쓰러짐 같은 이상행동을 사람마다 구분하고, 기록과 통계로 남기고 싶었습니다.</td></tr>
+<tr><td nowrap><b>한 일</b></td><td>촬영 영상 255개 → <code>YOLO11m Pose</code> 관절 17개 → 몸 크기 정규화 → 30단계 시퀀스 + 현장식 증강 → <b>ExtraTrees + 1D-CNN</b> · 서비스는 <b>Django + DRF</b>가 요청을 받고 <b>Celery · Redis</b> 대기열을 거쳐 <b>FastAPI(GPU)</b>가 추론, 결과는 PostgreSQL과 대시보드로 · Docker Compose 서비스 5개 · IP Webcam 실시간 보기</td></tr>
+<tr><td nowrap><b>결과</b></td><td>다른 날 찍은 처음 보는 사람(Test S05) 정확도 <b>90.2%</b> · 현장처럼 바꾼 영상 73.7% → <b>88.2%</b> · 8초 영상 분석 약 <b>4.3초</b>(RTX 3060), 실시간 보기 약 25 fps · 단위 테스트 44개를 push마다 CI로 확인</td></tr>
+<tr><td nowrap><b>한계</b></td><td>학습 데이터가 5명 · 한 장소라 다른 사람 · 장소 · 카메라 높이에서는 떨어질 수 있습니다. 17개 중 하나를 꼭 고르는 구조라 "정상 행동"은 따로 판정하지 못합니다(30% 미만은 판단 불확실로 표시).</td></tr>
+</table>
+</details>
+
+<br/>
+
+<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/project-beans-dark.svg"/><img src="assets/0349b8e5/project-beans-light.svg" width="100%" alt="03 콩잎 질병 분류 API: 콩잎 사진을 정상 · 각진잎반점병 · 녹병으로 나누는 ResNet-18을 FastAPI 동기 · 비동기 API로 서빙합니다. Test 정확도 97.7%(기준선 71.9%), 동기 API 응답 22 ms"/></picture></a>
+
+<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/btn-github-dark.svg"/><img src="assets/0349b8e5/btn-github-light.svg" height="36" alt="GitHub"/></picture></a>
 
 <details>
 <summary><b>자세히 보기</b></summary>
@@ -49,12 +67,10 @@
 
 ## 🧩 More
 
-<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/other-store-dark.svg"/><img src="assets/718ac0b5/other-store-light.svg" width="49%" alt="무인 상점 이상행동 인식 (개인 프로젝트 · 진행 중): CCTV를 가정해 사람의 2D 자세 시퀀스로 기물 파손 · 폭력 · 쓰러짐 같은 동작 17가지를 구분합니다."/></picture></a> <a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/other-kimchi-dark.svg"/><img src="assets/718ac0b5/other-kimchi-light.svg" width="49%" alt="조각김치 이물 검출 (팀원 · 라벨링 도구와 데이터 검수 · 완료): 직접 만든 라벨링 도구로 사진 900장을 교차검수하고 YOLO11 검출 성능을 높였습니다. Validation mAP50–95 0.470 → 0.749"/></picture></a>
-
-<sub>그 밖에: <a href="https://github.com/wlgptjd333/coin-float">CoinFloat</a> (안드로이드 플로팅 시세 창, 직접 쓰면서 운영 중)</sub>
+<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/other-kimchi-dark.svg"/><img src="assets/0349b8e5/other-kimchi-light.svg" width="49%" alt="조각김치 이물 검출 (팀원 · 라벨링 · 데이터 검수 · 완료): 직접 만든 라벨링 도구로 사진 900장을 교차검수하고 YOLO11 검출 성능을 높였습니다. Validation mAP50–95 0.470 → 0.749"/></picture></a> <a href="https://github.com/wlgptjd333/coin-float"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/other-coinfloat-dark.svg"/><img src="assets/0349b8e5/other-coinfloat-light.svg" width="49%" alt="CoinFloat (Android · Web · 운영 중): 다른 앱 위에 떠 있는 작은 실시간 시세 창. 직접 쓰면서 계속 고쳐 배포하고 있습니다. WebSocket 실시간 체결 수신 · 자동 재연결"/></picture></a>
 
 <br/>
 
 ## 🛠 Tech Stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/718ac0b5/stack-dark.svg"/><img src="assets/718ac0b5/stack-light.svg" width="100%" alt="AI · Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO Pose, OpenCV / Serving: FastAPI, Celery, Redis, PostgreSQL, Docker / App · Game: Godot 4, Kotlin, JavaScript, WebSocket"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/0349b8e5/stack-dark.svg"/><img src="assets/0349b8e5/stack-light.svg" width="100%" alt="AI · Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO Pose, OpenCV / Serving: FastAPI, Celery, Redis, PostgreSQL, Docker / App · Game: Godot 4, Kotlin, JavaScript, WebSocket"/></picture>
