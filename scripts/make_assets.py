@@ -47,10 +47,12 @@ STYLE = """<style>
 
 
 def text_width(s, size, bold=False):
-    """글자 폭 어림값. 한글은 글자 크기만큼, 영문은 대략 절반으로 친다."""
+    """글자 폭 어림값. 한글 음절은 글자 크기의 0.93, 다른 CJK는 글자 크기만큼, 영문은 대략 절반으로 친다."""
     w = 0.0
     for ch in s:
-        if ord(ch) > 0x2E80:
+        if 0xAC00 <= ord(ch) <= 0xD7A3:
+            w += 0.93
+        elif ord(ch) > 0x2E80:
             w += 1.0
         elif ch in " il.,:;'|·":
             w += 0.28
@@ -191,16 +193,16 @@ PROJECTS = [
          lines=["웹캠 하나로 펀치 · 어퍼컷 · 가드 · 스쿼트를 인식해", "몬스터와 싸우는 2D 복싱 게임입니다."],
          tags=["MediaPipe Pose", "1D-CNN", "TensorFlow", "Godot 4.6"],
          stats=[("99.0", "%", "동작 7가지 분류 정확도"), ("30", "FPS", "GPU 없이 실시간 인식")]),
-    dict(slug="beans", no="02", emoji="🌱", color="green", eyebrow="VISION AI · MODEL SERVING",
+    dict(slug="store", no="02", emoji="🏪", color="indigo", eyebrow="ACTION RECOGNITION · WEB SERVICE",
+         title="무인 상점 이상행동 인식", badges=["개인 프로젝트"],
+         lines=["CCTV를 가정해 2D 자세 시퀀스로 이상행동 17가지를", "구분하고, Django · FastAPI 웹 서비스로 제공합니다."],
+         tags=["YOLO11 Pose", "PyTorch", "Django", "FastAPI", "Celery"],
+         stats=[("90.2", "%", "처음 보는 사람(Test) 정확도"), ("4.3", "초", "8초 영상 분석 · RTX 3060")]),
+    dict(slug="beans", no="03", emoji="🌱", color="green", eyebrow="VISION AI · MODEL SERVING",
          title="콩잎 질병 분류 API", badges=[],
          lines=["콩잎 사진을 정상 · 각진잎반점병 · 녹병으로 나누는", "ResNet-18을 FastAPI 동기 · 비동기 API로 서빙합니다."],
          tags=["PyTorch", "FastAPI", "Celery", "Redis", "PostgreSQL"],
          stats=[("97.7", "%", "Test 정확도 · 기준선 71.9%"), ("22", "ms", "동기 API 응답 시간")]),
-    dict(slug="coinfloat", no="03", emoji="🪙", color="orange", eyebrow="ANDROID · WEB",
-         title="CoinFloat", badges=[],
-         lines=["다른 앱 위에 떠 있는 작은 실시간 시세 창입니다.", "직접 쓰면서 계속 고쳐 배포하고 있습니다."],
-         tags=["Kotlin", "JavaScript", "WebSocket", "Lightweight Charts"],
-         stats=None),
 ]
 
 
@@ -267,13 +269,13 @@ def project(t, p):
 
 # ---------- 그 밖의 프로젝트 (반쪽 카드 두 장을 나란히) ----------
 OTHERS = [
-    dict(slug="kimchi", emoji="🥬", color="teal", title="조각김치 이물 검출", status="팀 프로젝트 · 완료", live=False,
+    dict(slug="kimchi", emoji="🥬", color="teal", title="조각김치 이물 검출", status="팀원 · 라벨링 · 데이터 검수 · 완료",
+         live=False,
          lines=["직접 만든 라벨링 도구로 사진 900장을", "교차검수하고 YOLO11 검출 성능을 높였습니다."],
          stat=("0.470 → 0.749", "Validation mAP50–95")),
-    dict(slug="store", emoji="🏪", color="indigo", title="무인 상점 이상행동 인식", status="개인 프로젝트 · 진행 중",
-         live=True,
-         lines=["CCTV를 가정해 사람의 2D 자세 시퀀스로", "기물 파손 · 폭력 · 쓰러짐 같은 동작을 구분합니다."],
-         stat=("17가지", "YOLO Pose로 구분할 동작")),
+    dict(slug="coinfloat", emoji="🪙", color="orange", title="CoinFloat", status="Android · Web · 운영 중", live=True,
+         lines=["다른 앱 위에 떠 있는 작은 실시간 시세 창.", "직접 쓰면서 계속 고쳐 배포하고 있습니다."],
+         stat=("WebSocket", "실시간 체결 수신 · 자동 재연결")),
 ]
 OW = 430
 
