@@ -38,7 +38,7 @@
 <summary><b>자세히 보기</b></summary>
 <br/>
 <table>
-<tr><td width="80" nowrap><b>역할</b></td><td><b>개인 작업</b> · 모델 학습부터 웹 서비스까지 혼자 만들었습니다. 학습 영상만 3팀 5명이 함께 촬영했습니다.</td></tr>
+<tr><td width="80" nowrap><b>역할</b></td><td><b>개인 작업</b> · 모델 학습부터 웹 서비스까지 혼자 만들었습니다. 학습 영상은 5명의 동작을 직접 촬영해 만들었습니다.</td></tr>
 <tr><td nowrap><b>문제</b></td><td>무인 상점 카메라 영상에서 기물 파손 · 폭력 · 장시간 머묾 · 도난 의심 · 쓰러짐 같은 이상행동을 사람마다 구분하고, 기록과 통계로 남기고 싶었습니다.</td></tr>
 <tr><td nowrap><b>한 일</b></td><td>촬영 영상 255개 → <code>YOLO11m Pose</code> 관절 17개 → 몸 크기 정규화 → 30단계 시퀀스 + 현장식 증강 → <b>ExtraTrees + 1D-CNN</b> · 서비스는 <b>Django + DRF</b>가 요청을 받고 <b>Celery · Redis</b> 대기열을 거쳐 <b>FastAPI(GPU)</b>가 추론, 결과는 PostgreSQL과 대시보드로 · Docker Compose 서비스 5개 · IP Webcam 실시간 보기</td></tr>
 <tr><td nowrap><b>결과</b></td><td>다른 날 찍은 처음 보는 사람(Test S05) 정확도 <b>90.2%</b> · 현장처럼 바꾼 영상 73.7% → <b>88.2%</b> · 8초 영상 분석 약 <b>4.3초</b>(RTX 3060), 실시간 보기 약 25 fps · 단위 테스트 44개를 push마다 CI로 확인</td></tr>
