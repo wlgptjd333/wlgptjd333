@@ -200,7 +200,7 @@ PROJECTS = [
          stats=[("90.2", "%", "처음 보는 사람(Test) 정확도"), ("4.3", "초", "8초 영상 분석 · RTX 3060")]),
     dict(slug="beans", no="03", emoji="🌱", color="green", eyebrow="VISION AI · MODEL SERVING",
          title="콩잎 질병 분류 API", badges=[],
-         lines=["콩잎 사진을 정상 · 각진잎반점병 · 녹병으로 나누는", "ResNet-18을 FastAPI 동기 · 비동기 API로 서빙합니다."],
+         lines=["콩잎 사진을 정상 · 각진잎반점병 · 녹병으로 나누는", "ResNet-18을 미세조정하고, 서빙 성능을 직접 쟀습니다."],
          tags=["PyTorch", "FastAPI", "Celery", "Redis", "PostgreSQL"],
          stats=[("97.7", "%", "Test 정확도 · 기준선 71.9%"), ("22", "ms", "동기 API 응답 시간")]),
 ]
