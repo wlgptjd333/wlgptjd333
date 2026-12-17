@@ -114,7 +114,7 @@ def pose_card(t, x, y):
     """움직이는 자세 인식 카드: 가드 자세에서 오른손 펀치를 반복한다 (2.6초 주기).
 
     Body Hero 게임 화면처럼 거울 화면(좌우반전)으로 그린다. 그래서 오른손(펀치하는 팔)이 보는 사람 기준
-    오른쪽(x=140 어깨)에 있고, 오른쪽 위에 "mirror"라고 적어 거울 화면임을 알린다.
+    오른쪽(x=140 어깨)에 있고, 오른쪽 위에 "mirrored"라고 적어 거울 화면임을 알린다.
     """
     kt = 'keyTimes="0;0.42;0.5;0.74;0.84;1" dur="2.6s" repeatCount="indefinite"'
 
@@ -127,7 +127,7 @@ def pose_card(t, x, y):
 <rect width="272" height="250" rx="22" fill="{t["tile"]}" filter="url(#sh)"/>
 <circle class="pulse" cx="24" cy="22" r="4" fill="#ff375f"/><circle cx="24" cy="22" r="4" fill="#ff375f"/>
 <text x="36" y="26.5" font-size="12" font-weight="700" letter-spacing=".5" fill="{t["text"]}">LIVE</text>
-<text x="256" y="26.5" text-anchor="end" font-size="12" fill="{t["muted"]}">webcam · mirror · 30 FPS</text>
+<text x="256" y="26.5" text-anchor="end" font-size="12" fill="{t["muted"]}">webcam · mirrored · 30 FPS</text>
 <g transform="translate(16 40)">
 <rect width="240" height="150" rx="14" fill="{t["card"]}"/>
 <path d="M10 24V16a6 6 0 0 1 6-6h8M216 10h8a6 6 0 0 1 6 6v8M230 126v8a6 6 0 0 1-6 6h-8M24 140h-8a6 6 0 0 1-6-6v-8" fill="none" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
