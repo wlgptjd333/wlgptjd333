@@ -113,8 +113,8 @@ HEAD = dict(
 def pose_card(t, x, y):
     """움직이는 자세 인식 카드: 가드 자세에서 오른손 펀치를 반복한다 (2.6초 주기).
 
-    사람을 마주 본 모습으로 그린다. 그래서 오른손(펀치하는 팔)은 보는 사람 기준 왼쪽(x=100 어깨)에 있다.
-    Body Hero 게임 화면은 거울처럼 좌우반전해 보여 주므로 그 화면과는 좌우가 반대다.
+    Body Hero 게임 화면처럼 거울 화면(좌우반전)으로 그린다. 그래서 오른손(펀치하는 팔)이 보는 사람 기준
+    오른쪽(x=140 어깨)에 있고, 오른쪽 위에 "mirror"라고 적어 거울 화면임을 알린다.
     """
     kt = 'keyTimes="0;0.42;0.5;0.74;0.84;1" dur="2.6s" repeatCount="indefinite"'
 
@@ -127,7 +127,7 @@ def pose_card(t, x, y):
 <rect width="272" height="250" rx="22" fill="{t["tile"]}" filter="url(#sh)"/>
 <circle class="pulse" cx="24" cy="22" r="4" fill="#ff375f"/><circle cx="24" cy="22" r="4" fill="#ff375f"/>
 <text x="36" y="26.5" font-size="12" font-weight="700" letter-spacing=".5" fill="{t["text"]}">LIVE</text>
-<text x="256" y="26.5" text-anchor="end" font-size="12" fill="{t["muted"]}">webcam · 30 FPS</text>
+<text x="256" y="26.5" text-anchor="end" font-size="12" fill="{t["muted"]}">webcam · mirror · 30 FPS</text>
 <g transform="translate(16 40)">
 <rect width="240" height="150" rx="14" fill="{t["card"]}"/>
 <path d="M10 24V16a6 6 0 0 1 6-6h8M216 10h8a6 6 0 0 1 6 6v8M230 126v8a6 6 0 0 1-6 6h-8M24 140h-8a6 6 0 0 1-6-6v-8" fill="none" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
@@ -136,17 +136,17 @@ def pose_card(t, x, y):
 <text x="82" y="14" font-size="11" font-weight="700" font-family="{MONO}" fill="#1d1d1f">guard 0.94{anim("opacity", 1, 0)}</text>
 <text x="82" y="14" font-size="11" font-weight="700" font-family="{MONO}" fill="#1d1d1f" opacity="0">punch_r 0.97{anim("opacity", 0, 1)}</text>
 <g {line}>
-<path d="M100 60H140M120 54V106M108 106H132M108 106L104 138M132 106L136 138M140 60L150 80L132 48"/>
-<polyline points="100,60 90,80 108,48">{anim("points", "100,60 90,80 108,48", "100,60 93,72 105,64")}</polyline>
+<path d="M100 60H140M120 54V106M108 106H132M108 106L104 138M132 106L136 138M100 60L90 80L108 48"/>
+<polyline points="140,60 150,80 132,48">{anim("points", "140,60 150,80 132,48", "140,60 147,72 135,64")}</polyline>
 </g>
 <circle cx="120" cy="38" r="11" fill="none" stroke="{t["accent"]}" stroke-width="3.2"/>
 <g {dot}>
-<circle cx="100" cy="60" r="3.6"/><circle cx="140" cy="60" r="3.6"/><circle cx="150" cy="80" r="3.6"/><circle cx="132" cy="48" r="4.4"/>
+<circle cx="100" cy="60" r="3.6"/><circle cx="140" cy="60" r="3.6"/><circle cx="90" cy="80" r="3.6"/><circle cx="108" cy="48" r="4.4"/>
 <circle cx="108" cy="106" r="3.6"/><circle cx="132" cy="106" r="3.6"/>
-<circle cx="90" cy="80" r="3.6">{anim("cx", 90, 93)}{anim("cy", 80, 72)}</circle>
+<circle cx="150" cy="80" r="3.6">{anim("cx", 150, 147)}{anim("cy", 80, 72)}</circle>
 </g>
-<circle cx="105" cy="64" r="19" fill="none" stroke="#ff375f" stroke-width="1.6" opacity="0">{anim("opacity", 0, 0.5)}</circle>
-<circle cx="108" cy="48" r="5.2" fill="#ff375f">{anim("cx", 108, 105)}{anim("cy", 48, 64)}{anim("r", 5.2, 12.5)}</circle>
+<circle cx="135" cy="64" r="19" fill="none" stroke="#ff375f" stroke-width="1.6" opacity="0">{anim("opacity", 0, 0.5)}</circle>
+<circle cx="132" cy="48" r="5.2" fill="#ff375f">{anim("cx", 132, 135)}{anim("cy", 48, 64)}{anim("r", 5.2, 12.5)}</circle>
 </g>
 <text x="18" y="216" font-size="12.5" font-weight="700" font-family="{MONO}" fill="{t["text"]}">punch_r</text>
 <rect x="82" y="207" width="172" height="8" rx="4" fill="{t["track"]}"/>
