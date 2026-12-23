@@ -32,15 +32,6 @@ THEMES = {
                  track="#434b5a", line="#2a303c", edge="#ffffff", edge_op=.12, shadow=.5),
 }
 
-STYLE = """<style>
-.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.grow{animation:grow 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>"""
-
 
 def text_width(s, size, bold=False):
     """글자 폭 어림값. 한글 음절은 글자 크기의 0.93, 다른 CJK는 글자 크기만큼, 영문은 대략 절반으로 친다."""
@@ -61,7 +52,7 @@ def text_width(s, size, bold=False):
 
 def svg(w, h, label, body, defs=""):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-            f'role="img" aria-label="{escape(label)}">\n<defs>{STYLE}{defs}</defs>\n'
+            f'role="img" aria-label="{escape(label)}">\n<defs>{defs}</defs>\n'
             f'<g font-family="{FONT}">\n{body}\n</g>\n</svg>\n')
 
 
@@ -114,10 +105,10 @@ PROJECTS = [
     dict(slug="body-hero", eyebrow="POSE ESTIMATION · REAL-TIME", title="Body Hero", role="팀장 · 3인 팀",
          lines=["웹캠 하나로 하는 2D 복싱 게임.", "주먹을 뻗으면 화면 속 글러브가 나갑니다."],
          tags="MediaPipe · TensorFlow · Godot 4.6 · UDP",
-         stats=[("99.03", "%", "녹화 단위 홀드아웃"), ("87–91", "%", "처음 보는 녹화"), ("59", "개", "GUT 테스트")],
+         stats=[("99.03", "%", "녹화 단위 홀드아웃"), ("87–91", "%", "처음 보는 녹화 묶음"), ("59", "개", "GUT 테스트")],
          view="cover"),
     dict(slug="store", eyebrow="ACTION RECOGNITION · FULL STACK", title="무인 상점 이상행동 인식", role="개인",
-         lines=["CCTV 영상에서 사람별 행동 17가지를 구분하고", "기록과 통계까지 보여 주는 웹 서비스."],
+         lines=["카메라 영상에서 사람별 행동 17가지를 구분하고", "기록과 통계까지 보여 주는 웹 서비스."],
          tags="YOLO11 Pose · PyTorch · Django · FastAPI · Celery",
          stats=[("90.2", "%", "처음 보는 사람"), ("4.3", "초", "8초 영상 분석"), ("44", "개", "CI 단위 테스트")],
          view="window"),
@@ -144,15 +135,15 @@ def visual(t, p):
                 f'<rect x="439" y="0" width="150" height="{H}" fill="url(#fade)"/>')
     if p["view"] == "app":  # 화면 캡처에 창 제목줄이 이미 있다
         return (f'<clipPath id="app"><rect x="484" y="44" width="480" height="363" rx="12"/></clipPath>'
-                f'<g class="up d2"><rect x="484" y="44" width="480" height="363" rx="12" fill="#0b0d12" filter="url(#sh)"/>'
+                f'<g><rect x="484" y="44" width="480" height="363" rx="12" fill="#0b0d12" filter="url(#sh)"/>'
                 f'<image href="{src}" x="484" y="44" width="480" height="363" clip-path="url(#app)"/>'
                 f'<rect x="484.5" y="44.5" width="479" height="362" rx="11.5" {frame}/></g>')
     if p["view"] == "window":
-        return (f'<g class="up d2"><rect x="484" y="38" width="430" height="420" rx="14" fill="{t["tile"]}" filter="url(#sh)"/>'
+        return (f'<g><rect x="484" y="38" width="430" height="420" rx="14" fill="{t["tile"]}" filter="url(#sh)"/>'
                 f'<g fill="{t["track"]}"><circle cx="502" cy="53" r="4"/><circle cx="516" cy="53" r="4"/><circle cx="530" cy="53" r="4"/></g>'
                 f'<image href="{src}" x="484" y="68" width="430" height="405"/>'
                 f'<rect x="484.5" y="38.5" width="429" height="419" rx="13.5" {frame}/></g>')
-    return (f'<g class="up d2"><rect x="562" y="30" width="236" height="440" rx="30" fill="#0b0d12" filter="url(#sh)"/>'
+    return (f'<g><rect x="562" y="30" width="236" height="440" rx="30" fill="#0b0d12" filter="url(#sh)"/>'
             f'<clipPath id="ph"><rect x="570" y="38" width="220" height="424" rx="23"/></clipPath>'
             f'<image href="{src}" x="570" y="42" width="220" height="412" clip-path="url(#ph)"/>'
             f'<rect x="562.5" y="30.5" width="235" height="439" rx="29.5" {frame}/></g>')
@@ -170,7 +161,7 @@ def project(t, p):
 <rect width="{W}" height="{H}" fill="{t["card"]}"/>
 {visual(t, p)}
 </g>
-<g class="up d1">
+<g>
 <text x="40" y="52" font-size="12" font-weight="700" letter-spacing="1.2" fill="{t["blue"]}">{escape(p["eyebrow"])}</text>
 <text x="39" y="92" font-size="31" font-weight="700" letter-spacing="-.7" fill="{t["text"]}">{escape(p["title"])}</text>
 {role}
@@ -212,8 +203,8 @@ def other(t, o):
             out.append(f'<text x="28" y="{y + 12}" font-size="13" fill="{t["muted"]}">{escape(name)}</text>'
                        f'<text x="{OW - 28}" y="{y + 13}" text-anchor="end" font-size="{21 if on else 15}" font-weight="700" fill="{t["text"] if on else t["muted"]}">{v}</text>'
                        f'<rect x="28" y="{y + 21}" width="{OW - 56}" height="8" rx="4" fill="{t["tile"]}"/>'
-                       f'<rect class="grow" x="28" y="{y + 21}" width="{(OW - 56) * r:.1f}" height="8" rx="4" fill="{t["blue"] if on else t["track"]}"/>')
-    out.append(f'''<g class="up d1">
+                       f'<rect x="28" y="{y + 21}" width="{(OW - 56) * r:.1f}" height="8" rx="4" fill="{t["blue"] if on else t["track"]}"/>')
+    out.append(f'''<g>
 <text x="28" y="202" font-size="21" font-weight="700" letter-spacing="-.4" fill="{t["text"]}">{escape(o["title"])}</text>
 <text x="28" y="224" font-size="13" font-weight="500" fill="{t["blue"]}">{escape(o["role"])}</text>
 <text x="28" y="254" font-size="14.5" fill="{t["text"]}">{escape(o["lines"][0])}<tspan x="28" dy="21">{escape(o["lines"][1])}</tspan></text>
@@ -238,7 +229,7 @@ def stack(t):
     out = [f'<rect width="{W}" height="{h}" rx="28" fill="{t["card"]}"/>']
     for i, (label, items) in enumerate(STACK):
         y = 47 + i * 42
-        out.append(f'<g class="up d{i + 1}"><text x="40" y="{y}" font-size="15" font-weight="700" fill="{t["blue"]}">{label}</text>'
+        out.append(f'<g><text x="40" y="{y}" font-size="15" font-weight="700" fill="{t["blue"]}">{label}</text>'
                    f'<text x="160" y="{y}" font-size="16" font-weight="500" fill="{t["text"]}">{escape(items)}</text></g>')
     return svg(W, h, " / ".join(f"{a}: {b}" for a, b in STACK), "\n".join(out))
 

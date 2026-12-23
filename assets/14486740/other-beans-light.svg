@@ -1,19 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 330" width="430" height="330" role="img" aria-label="콩잎 질병 분류 (모델 개선 · 서빙 측정): ResNet-18 미세조정과 원인 분석으로 Test 128장 중 125장을 맞혔습니다. Test 정확도: 출력층만 학습 71.9%, 미세조정 97.7%">
-<defs><style>
-.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.grow{animation:grow 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><clipPath id="c"><rect width="430" height="330" rx="26"/></clipPath></defs>
+<defs><clipPath id="c"><rect width="430" height="330" rx="26"/></clipPath></defs>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Pretendard Variable', Pretendard, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
 <g clip-path="url(#c)"><rect width="430" height="330" fill="#f5f5f7"/>
 </g>
 <text x="28" y="46" font-size="13" font-weight="600" fill="#6e6e73">Test 정확도</text>
-<text x="28" y="78" font-size="13" fill="#6e6e73">출력층만 학습</text><text x="402" y="79" text-anchor="end" font-size="15" font-weight="700" fill="#6e6e73">71.9%</text><rect x="28" y="87" width="374" height="8" rx="4" fill="#ffffff"/><rect class="grow" x="28" y="87" width="268.9" height="8" rx="4" fill="#d5d5db"/>
-<text x="28" y="124" font-size="13" fill="#6e6e73">미세조정</text><text x="402" y="125" text-anchor="end" font-size="21" font-weight="700" fill="#1d1d1f">97.7%</text><rect x="28" y="133" width="374" height="8" rx="4" fill="#ffffff"/><rect class="grow" x="28" y="133" width="365.4" height="8" rx="4" fill="#0071e3"/>
-<g class="up d1">
+<text x="28" y="78" font-size="13" fill="#6e6e73">출력층만 학습</text><text x="402" y="79" text-anchor="end" font-size="15" font-weight="700" fill="#6e6e73">71.9%</text><rect x="28" y="87" width="374" height="8" rx="4" fill="#ffffff"/><rect x="28" y="87" width="268.9" height="8" rx="4" fill="#d5d5db"/>
+<text x="28" y="124" font-size="13" fill="#6e6e73">미세조정</text><text x="402" y="125" text-anchor="end" font-size="21" font-weight="700" fill="#1d1d1f">97.7%</text><rect x="28" y="133" width="374" height="8" rx="4" fill="#ffffff"/><rect x="28" y="133" width="365.4" height="8" rx="4" fill="#0071e3"/>
+<g>
 <text x="28" y="202" font-size="21" font-weight="700" letter-spacing="-.4" fill="#1d1d1f">콩잎 질병 분류</text>
 <text x="28" y="224" font-size="13" font-weight="500" fill="#0071e3">모델 개선 · 서빙 측정</text>
 <text x="28" y="254" font-size="14.5" fill="#1d1d1f">ResNet-18 미세조정과 원인 분석으로<tspan x="28" dy="21">Test 128장 중 125장을 맞혔습니다.</tspan></text>
