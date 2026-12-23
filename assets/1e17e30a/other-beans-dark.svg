@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 152" width="880" height="152" role="img" aria-label="콩잎 질병 분류: ResNet-18 미세조정. Test 128장 중 125장을 맞혔습니다. Test 정확도: 출력층만 학습 71.9%, 미세조정 97.7%">
+<defs></defs>
+<g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Pretendard Variable', Pretendard, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect width="880" height="152" rx="28" fill="#161a22"/>
+<text x="40" y="58" font-size="22" font-weight="700" letter-spacing="-.4" fill="#f5f5f7">콩잎 질병 분류</text><text x="40" y="88" font-size="15" fill="#f5f5f7">ResNet-18 미세조정. Test 128장 중 125장을 맞혔습니다.</text><text x="40" y="114" font-size="13" fill="#9aa1ad">PyTorch · FastAPI · Celery · Redis</text>
+<text x="488" y="44" font-size="13" font-weight="600" fill="#9aa1ad">Test 정확도</text>
+<text x="488" y="78" font-size="13.5" fill="#f5f5f7">출력층만 학습</text><rect x="584" y="68" width="208" height="10" rx="5" fill="#222834"/><rect x="584" y="68" width="149.6" height="10" rx="5" fill="#434b5a"/><text x="840" y="78" text-anchor="end" font-size="13.5" font-weight="600" fill="#9aa1ad">71.9%</text>
+<text x="488" y="112" font-size="13.5" fill="#f5f5f7">미세조정</text><rect x="584" y="102" width="208" height="10" rx="5" fill="#222834"/><rect x="584" y="102" width="203.2" height="10" rx="5" fill="#0a84ff"/><text x="840" y="112" text-anchor="end" font-size="13.5" font-weight="600" fill="#f5f5f7">97.7%</text>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 312" width="880" height="312" role="img" aria-label="무인 상점 이상행동 인식 (개인): 카메라 영상에서 사람별 행동 17가지를 구분하고 기록과 통계까지 보여 주는 웹 서비스. 처음 보는 사람 90.2%, 8초 영상 분석 4.3초, CI 단위 테스트 44개">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 312" width="880" height="312" role="img" aria-label="무인 상점 이상행동 인식 (개인 · 진행 중): 카메라 영상에서 사람별 행동 17가지를 구분하고 기록과 통계까지 보여 주는 웹 서비스. 처음 보는 사람 90.2%, 8초 영상 분석 4.3초, CI 단위 테스트 44개">
 <defs><clipPath id="c"><rect width="880" height="312" rx="28"/></clipPath>
 <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#f5f5f7"/><stop offset="1" stop-color="#f5f5f7" stop-opacity="0"/></linearGradient></defs>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Pretendard Variable', Pretendard, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
@@ -9,7 +9,7 @@
 <g>
 <text x="40" y="52" font-size="12" font-weight="700" letter-spacing="1.2" fill="#0071e3">ACTION RECOGNITION · FULL STACK</text>
 <text x="39" y="92" font-size="31" font-weight="700" letter-spacing="-.7" fill="#1d1d1f">무인 상점 이상행동 인식</text>
-<text x="385" y="92" font-size="13.5" font-weight="500" fill="#6e6e73">개인</text>
+<text x="385" y="92" font-size="13.5" font-weight="500" fill="#6e6e73">개인 · 진행 중</text>
 <text x="40" y="126" font-size="16" fill="#1d1d1f">카메라 영상에서 사람별 행동 17가지를 구분하고<tspan x="40" dy="24">기록과 통계까지 보여 주는 웹 서비스.</tspan></text>
 <text x="40" y="180" font-size="13" fill="#6e6e73">YOLO11 Pose · PyTorch · Django · FastAPI · Celery</text>
 <rect x="40" y="202" width="384" height="1" fill="#dcdce1"/>
