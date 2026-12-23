@@ -105,7 +105,7 @@ PROJECTS = [
     dict(slug="body-hero", eyebrow="POSE ESTIMATION · REAL-TIME", title="Body Hero", role="팀장 · 3인 팀",
          lines=["웹캠 하나로 하는 2D 복싱 게임.", "주먹을 뻗으면 화면 속 글러브가 나갑니다."],
          tags="MediaPipe · TensorFlow · Godot 4.6 · UDP",
-         stats=[("99.03", "%", "녹화 단위 홀드아웃"), ("87–91", "%", "처음 보는 녹화 묶음"), ("59", "개", "GUT 테스트")],
+         stats=[("99.03", "%", "녹화 단위 홀드아웃"), ("89.5", "%", "처음 보는 녹화 묶음"), ("59", "개", "GUT 테스트")],
          view="cover"),
     dict(slug="kimchi", eyebrow="OBJECT DETECTION · QUALITY INSPECTION", title="조각김치 이물 검출", role="6인 팀 · 진행 중",
          lines=["김치 사진에서 이물을 찾아 합격·불량을 가리고", "교대별 품질까지 집계하는 검사 시스템."],
