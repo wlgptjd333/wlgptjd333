@@ -2,7 +2,7 @@
 
     python3 scripts/make_assets.py
 
-- 머리 그림: scripts/hero.py가 Body Hero 실제 플레이 기록(scripts/pose_reel.json)을 재생한다.
+- 머리 그림은 scripts/render_hero.py가 따로 만든다(hero/ 폴더).
 - 카드: scripts/make_shots.py가 프로젝트 원본에서 만든 그림(scripts/shots)과 측정값. 숫자는 각 프로젝트 저장소 README에 적힌 값만 쓴다.
 
 assets/<내용 해시>/ 아래에 이미지마다 -light.svg, -dark.svg 두 개씩 만들고 README의 이미지 경로도 함께 바꾼다.
@@ -14,8 +14,6 @@ import re
 import shutil
 from pathlib import Path
 from xml.sax.saxutils import escape
-
-import hero
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
@@ -68,36 +66,6 @@ def big(value, unit, size, color, x, y):
         tail = f'<tspan dx="{2 if unit == "%" else 4}" font-size="{us}" font-weight="600" letter-spacing="0">{escape(unit)}</tspan>'
     return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="700" letter-spacing="{-size * .03:.1f}" '
             f'fill="{color}">{escape(value)}{tail}</text>')
-
-
-# ---------- 머리 그림 ----------
-HEAD = dict(
-    name="지혜성", en="HYESUNG JI",
-    lines=["카메라 속 움직임을 읽는", "AI를 만듭니다."],
-    sub=["데이터 수집과 모델 학습부터", "서빙과 배포까지 직접 합니다."],
-    source="Body Hero 실제 플레이 기록", spec="19,783 params · 약 11 ms/frame · CPU only",
-)
-
-
-def header(theme, still=False):
-    hero.use(theme)
-    h = 480
-    s = hero.Scene(572, 312, 48)
-    body = f'''<g clip-path="url(#c)">
-{hero.backdrop(W, h, 572, 200, 330)}
-{hero.skeleton(s, still)}
-<text x="48" y="70" font-size="13" font-weight="600" letter-spacing="3" fill="{hero.DIM}">{HEAD["en"]}</text>
-<text x="45" y="140" font-size="64" font-weight="800" letter-spacing="-1.5" fill="{hero.INK}">{HEAD["name"]}</text>
-<text x="48" y="198" font-size="27" font-weight="600" letter-spacing="-.5" fill="{hero.INK}">{HEAD["lines"][0]}<tspan x="48" dy="37">{HEAD["lines"][1]}</tspan></text>
-<text x="48" y="275" font-size="16" fill="{hero.DIM}">{HEAD["sub"][0]}<tspan x="48" dy="24">{HEAD["sub"][1]}</tspan></text>
-<text x="832" y="70" text-anchor="end" font-size="12.5" fill="{hero.DIM}">webcam · mirrored · 30 FPS</text>
-{hero.label(832, 102, 25, MONO, still, "end")}
-<text x="48" y="356" font-size="12" font-weight="600" fill="{hero.INK}">{HEAD["source"]}<tspan dx="10" font-weight="400" fill="{hero.DIM}">MediaPipe Pose → 1D-CNN → 7 classes</tspan></text>
-<text x="832" y="356" text-anchor="end" font-size="12" fill="{hero.DIM}">{HEAD["spec"]}</text>
-{hero.timeline(48, 370, 784, 13, MONO, still)}
-</g>'''
-    label = f'{HEAD["name"]} {HEAD["en"]}. {" ".join(HEAD["lines"])} {" ".join(HEAD["sub"])}'
-    return svg(W, h, label, body, hero.defs(W, h))
 
 
 # ---------- 대표 프로젝트 ----------
@@ -266,8 +234,6 @@ def button(t, label, ico, kind):
 def main():
     files = {}
     for name, t in THEMES.items():
-        files[f"header-{name}.svg"] = header(name)
-        files[f"header-still-{name}.svg"] = header(name, still=True)
         files[f"stack-{name}.svg"] = stack(t)
         for p in PROJECTS:
             files[f"project-{p['slug']}-{name}.svg"] = project(t, p, name)
