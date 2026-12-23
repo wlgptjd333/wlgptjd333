@@ -1,8 +1,8 @@
 <!-- 카드는 scripts/make_assets.py, 머리 그림은 scripts/render_hero.py로 만든다 -->
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/babbeffa/header-still-dark.svg"/><source media="(prefers-reduced-motion: reduce)" srcset="assets/babbeffa/header-still-light.svg"/><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/header-dark.svg"/><img src="assets/babbeffa/header-light.svg" width="100%" alt="지혜성 Hyesung Ji. 카메라 속 움직임을 읽는 AI를 만듭니다. Body Hero 실제 플레이 기록으로 움직이는 3D 복서와, 같은 순간 모델이 낸 동작 확률 그래프"/></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/babbeffa/header-still-dark.svg"/><source media="(prefers-reduced-motion: reduce)" srcset="assets/babbeffa/header-still-light.svg"/><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/header-dark.svg"/><img src="assets/babbeffa/header-light.svg" width="100%" alt="지혜성 Hyesung Ji. 카메라 속 움직임을 읽는 AI를 만듭니다. Body Hero 실제 플레이 기록으로 움직이는 로봇과, 같은 순간 모델이 낸 동작 확률 그래프"/></picture>
 
-<p align="center"><sub>3D 복서는 실제 플레이에서 저장한 관절 좌표로 움직이고, 그래프는 같은 순간 게임 모델이 낸 확률입니다. (동작 6개 발췌, 자세와 흔들림 보정)</sub></p>
+<p align="center"><sub>로봇은 실제 플레이에서 저장한 관절 좌표로 움직이고, 얼굴과 그래프에는 같은 순간 게임 모델이 낸 결과가 나옵니다. (동작 6개 발췌, 자세와 흔들림 보정)</sub></p>
 
 ## Selected Work
 
