@@ -1,47 +1,43 @@
-"""프로필 README용 SVG를 만든다. 애플 사이트처럼 큰 글씨, 연회색 둥근 카드, 알약 버튼을 쓰고
-가벼운 애니메이션을 더했다.
+"""프로필 README용 SVG를 만든다.
 
     python3 scripts/make_assets.py
 
+- 머리 그림: scripts/hero.py가 Body Hero 실제 플레이 기록(scripts/pose_reel.json)을 재생한다.
+- 카드: 실제 제품 화면(scripts/shots)과 측정값. 숫자는 각 프로젝트 저장소 README에 적힌 값만 쓴다.
+
 assets/<내용 해시>/ 아래에 이미지마다 -light.svg, -dark.svg 두 개씩 만들고 README의 이미지 경로도 함께 바꾼다.
-SVG를 직접 고치지 말고 이 파일의 문구와 숫자를 고친다. 숫자는 각 프로젝트 저장소 README에 적힌 값만 쓴다.
+SVG를 직접 고치지 말고 이 파일의 문구와 숫자를 고친다.
 """
+import base64
 import hashlib
-import math
 import re
 import shutil
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+import hero
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
+SHOTS = Path(__file__).with_name("shots")
 W = 880
 FONT = ("-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Pretendard Variable', Pretendard, "
         "'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif")
-EMOJI = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 THEMES = {
-    "light": dict(card="#f5f5f7", tile="#ffffff", text="#1d1d1f", muted="#6e6e73", accent="#0066cc",
-                  blue="#0071e3", track="#e3e3e8", line="#e3e3e8", blob=0.30, shadow=0.10,
-                  pink="#e0144c", green="#1d8a3a", orange="#c45500", indigo="#4f46d8", teal="#0b7a8a",
-                  live="#1d8a3a"),
-    "dark": dict(card="#1c1c1e", tile="#2c2c2e", text="#f5f5f7", muted="#98989d", accent="#2997ff",
-                 blue="#0a84ff", track="#3a3a3c", line="#3a3a3c", blob=0.34, shadow=0.45,
-                 pink="#ff375f", green="#30d158", orange="#ff9f0a", indigo="#7d7aff", teal="#40c8e0",
-                 live="#30d158"),
+    "light": dict(card="#f5f5f7", tile="#ffffff", text="#1d1d1f", muted="#6e6e73", blue="#0071e3",
+                  track="#d5d5db", line="#dcdce1", edge="#000000", edge_op=.10, shadow=.16),
+    "dark": dict(card="#161a22", tile="#222834", text="#f5f5f7", muted="#9aa1ad", blue="#0a84ff",
+                 track="#434b5a", line="#2a303c", edge="#ffffff", edge_op=.12, shadow=.5),
 }
 
 STYLE = """<style>
 .up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
-@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
-.drift{animation:drift 12s ease-in-out infinite alternate}
-.drift2{animation:drift2 15s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(70px,26px)}}
-@keyframes drift2{to{transform:translate(-80px,-20px)}}
+.grow{animation:grow 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>"""
 
@@ -69,269 +65,182 @@ def svg(w, h, label, body, defs=""):
             f'<g font-family="{FONT}">\n{body}\n</g>\n</svg>\n')
 
 
-def emoji(x, y, size, ch):
-    return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="{size}" font-family="{EMOJI}">{ch}</text>'
-
-
-def chips(items, x, y, t, max_x, size=13, h=28, pad=12, gap=7, row_gap=7, color=None):
-    """알약 모양 태그. items는 글자 또는 (글자, 점 색)."""
-    out, x0 = [], x
-    for it in items:
-        label, dot = (it, None) if isinstance(it, str) else it
-        lead = 14 if dot else 0
-        w = text_width(label, size) + pad * 2 + lead
-        if x + w > max_x and x > x0:
-            x, y = x0, y + h + row_gap
-        out.append(f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="{h}" rx="{h / 2:.0f}" fill="{t["tile"]}"/>')
-        if dot:
-            out.append(f'<circle cx="{x + pad + 3.5:.1f}" cy="{y + h / 2}" r="4" fill="{dot}"/>')
-        out.append(f'<text x="{x + (w + lead) / 2:.1f}" y="{y + h / 2 + size * 0.36:.1f}" text-anchor="middle" '
-                   f'font-size="{size}" font-weight="500" fill="{color or t["muted"]}">{escape(label)}</text>')
-        x += w + gap
-    return "\n".join(out)
+def shot(name):
+    return "data:image/webp;base64," + base64.b64encode((SHOTS / f"{name}.webp").read_bytes()).decode()
 
 
 def big(value, unit, size, color, x, y):
-    """큰 숫자. 단위(%, ms, FPS)는 작게 붙인다."""
+    """큰 숫자. 단위(%, ms)는 작게 붙인다."""
     tail = ""
     if unit:
-        us = round(size * (0.56 if unit == "%" else 0.44))
-        dx = 2 if unit == "%" else round(size * 0.14)
-        tail = f'<tspan dx="{dx}" font-size="{us}" font-weight="600" letter-spacing="0">{escape(unit)}</tspan>'
-    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="700" letter-spacing="{-size * 0.03:.1f}" '
+        us = round(size * .58)
+        tail = f'<tspan dx="{2 if unit == "%" else 4}" font-size="{us}" font-weight="600" letter-spacing="0">{escape(unit)}</tspan>'
+    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="700" letter-spacing="{-size * .03:.1f}" '
             f'fill="{color}">{escape(value)}{tail}</text>')
 
 
-# ---------- 머리 배너 ----------
+# ---------- 머리 그림 ----------
 HEAD = dict(
-    name="지혜성", en="Hyesung Ji",
-    line="사람의 동작을 인식하는 비전 AI를 만듭니다.",
-    chips=["Pose Estimation", "Action Recognition", "Model Serving"],
+    name="지혜성", en="HYESUNG JI",
+    lines=["카메라 속 움직임을 읽는", "AI를 만듭니다."],
+    sub=["데이터 수집과 모델 학습부터", "서빙과 배포까지 직접 합니다."],
+    source="Body Hero 실제 플레이 기록", spec="19,783 params · 약 11 ms/frame · CPU only",
 )
 
 
-def pose_card(t, x, y):
-    """움직이는 자세 인식 카드: 가드 자세에서 오른손 펀치를 반복한다 (2.6초 주기).
-
-    Body Hero 게임 화면처럼 거울 화면(좌우반전)으로 그린다. 그래서 오른손(펀치하는 팔)이 보는 사람 기준
-    오른쪽(x=140 어깨)에 있고, 오른쪽 위에 "mirrored"라고 적어 거울 화면임을 알린다.
-    """
-    kt = 'keyTimes="0;0.42;0.5;0.74;0.84;1" dur="2.6s" repeatCount="indefinite"'
-
-    def anim(attr, a, b):
-        return f'<animate attributeName="{attr}" values="{a};{a};{b};{b};{a};{a}" {kt}/>'
-
-    line = f'fill="none" stroke="{t["accent"]}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"'
-    dot = f'fill="{t["text"]}"'
-    return f'''<g transform="translate({x} {y})"><g class="up d3">
-<rect width="272" height="250" rx="22" fill="{t["tile"]}" filter="url(#sh)"/>
-<circle class="pulse" cx="24" cy="22" r="4" fill="#ff375f"/><circle cx="24" cy="22" r="4" fill="#ff375f"/>
-<text x="36" y="26.5" font-size="12" font-weight="700" letter-spacing=".5" fill="{t["text"]}">LIVE</text>
-<text x="256" y="26.5" text-anchor="end" font-size="12" fill="{t["muted"]}">webcam · mirrored · 30 FPS</text>
-<g transform="translate(16 40)">
-<rect width="240" height="150" rx="14" fill="{t["card"]}"/>
-<path d="M10 24V16a6 6 0 0 1 6-6h8M216 10h8a6 6 0 0 1 6 6v8M230 126v8a6 6 0 0 1-6 6h-8M24 140h-8a6 6 0 0 1-6-6v-8" fill="none" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
-<rect x="76" y="16" width="90" height="126" rx="6" fill="none" stroke="#ff9f0a" stroke-width="1.6" stroke-dasharray="5 4"/>
-<rect x="76" y="2" width="98" height="16" rx="4" fill="#ff9f0a"/>
-<text x="82" y="14" font-size="11" font-weight="700" font-family="{MONO}" fill="#1d1d1f">guard 0.94{anim("opacity", 1, 0)}</text>
-<text x="82" y="14" font-size="11" font-weight="700" font-family="{MONO}" fill="#1d1d1f" opacity="0">punch_r 0.97{anim("opacity", 0, 1)}</text>
-<g {line}>
-<path d="M100 60H140M120 54V106M108 106H132M108 106L104 138M132 106L136 138M100 60L90 80L108 48"/>
-<polyline points="140,60 150,80 132,48">{anim("points", "140,60 150,80 132,48", "140,60 147,72 135,64")}</polyline>
-</g>
-<circle cx="120" cy="38" r="11" fill="none" stroke="{t["accent"]}" stroke-width="3.2"/>
-<g {dot}>
-<circle cx="100" cy="60" r="3.6"/><circle cx="140" cy="60" r="3.6"/><circle cx="90" cy="80" r="3.6"/><circle cx="108" cy="48" r="4.4"/>
-<circle cx="108" cy="106" r="3.6"/><circle cx="132" cy="106" r="3.6"/>
-<circle cx="150" cy="80" r="3.6">{anim("cx", 150, 147)}{anim("cy", 80, 72)}</circle>
-</g>
-<circle cx="135" cy="64" r="19" fill="none" stroke="#ff375f" stroke-width="1.6" opacity="0">{anim("opacity", 0, 0.5)}</circle>
-<circle cx="132" cy="48" r="5.2" fill="#ff375f">{anim("cx", 132, 135)}{anim("cy", 48, 64)}{anim("r", 5.2, 12.5)}</circle>
-</g>
-<text x="18" y="216" font-size="12.5" font-weight="700" font-family="{MONO}" fill="{t["text"]}">punch_r</text>
-<rect x="82" y="207" width="172" height="8" rx="4" fill="{t["track"]}"/>
-<rect x="82" y="207" width="12" height="8" rx="4" fill="url(#gt)">{anim("width", 12, 167)}</rect>
-<text x="18" y="236" font-size="11.5" fill="{t["muted"]}">MediaPipe Pose → 1D-CNN → Godot</text>
-</g></g>'''
-
-
-def header(t):
-    h = 300
-    defs = f'''<clipPath id="c"><rect width="{W}" height="{h}" rx="32"/></clipPath>
-<filter id="b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="55"/></filter>
-<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="{t["shadow"]}"/></filter>
-<linearGradient id="gt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0" spreadMethod="reflect">
-<stop offset="0" stop-color="#2997ff"/><stop offset=".5" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff375f"/>
-<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="880 0" dur="9s" repeatCount="indefinite"/>
-</linearGradient>'''
-    cs, cx = [], 48
-    for i, label in enumerate(HEAD["chips"]):
-        w = text_width(label, 14, True) + 30
-        fill, fg, weight = ("url(#gt)", "#ffffff", 700) if i == 0 else (t["tile"], t["text"], 600)
-        cs.append(f'<rect x="{cx:.0f}" y="196" width="{w:.0f}" height="34" rx="17" fill="{fill}"/>'
-                  f'<text x="{cx + w / 2:.0f}" y="218" text-anchor="middle" font-size="14" font-weight="{weight}" '
-                  f'fill="{fg}">{escape(label)}</text>')
-        cx += w + 8
+def header(still=False):
+    h = 480
+    s = hero.Scene(572, 316, 43)
     body = f'''<g clip-path="url(#c)">
-<rect width="{W}" height="{h}" fill="{t["card"]}"/>
-<g filter="url(#b)" opacity="{t["blob"]}">
-<circle class="drift" cx="60" cy="300" r="120" fill="#2997ff"/>
-<circle class="drift2" cx="820" cy="30" r="120" fill="#bf5af2"/>
-<circle class="drift" cx="560" cy="330" r="90" fill="#ff375f"/>
-</g>
-</g>
-<text class="up d1" x="46" y="122"><tspan font-size="66" font-weight="800" letter-spacing="-1.5" fill="{t["text"]}">{HEAD["name"]}</tspan><tspan dx="14" font-size="26" font-weight="600" letter-spacing="-.3" fill="{t["muted"]}">{HEAD["en"]}</tspan></text>
-<text class="up d2" x="48" y="170" font-size="21" font-weight="600" letter-spacing="-.3" fill="{t["text"]}">{escape(HEAD["line"])}</text>
-<g class="up d3">
-{chr(10).join(cs)}
-</g>
-{pose_card(t, 564, 25)}'''
-    label = f'{HEAD["name"]} {HEAD["en"]} — {HEAD["line"]} ' + " · ".join(HEAD["chips"])
-    return svg(W, h, label, body, defs)
+<rect width="{W}" height="{h}" fill="#07090f"/>
+<g filter="url(#blur)"><circle cx="580" cy="230" r="150" fill="#1c5fff" opacity=".36"/><circle cx="860" cy="30" r="110" fill="#8f3bff" opacity=".3"/><circle cx="10" cy="470" r="120" fill="#ff375f" opacity=".15"/></g>
+{hero.skeleton(s, still)}
+<text x="48" y="70" font-size="13" font-weight="600" letter-spacing="3" fill="{hero.CYAN}">{HEAD["en"]}</text>
+<text x="45" y="140" font-size="64" font-weight="800" letter-spacing="-1.5" fill="{hero.INK}">{HEAD["name"]}</text>
+<text x="48" y="198" font-size="27" font-weight="600" letter-spacing="-.5" fill="{hero.INK}">{HEAD["lines"][0]}<tspan x="48" dy="37">{HEAD["lines"][1]}</tspan></text>
+<text x="48" y="275" font-size="16" fill="{hero.DIM}">{HEAD["sub"][0]}<tspan x="48" dy="24">{HEAD["sub"][1]}</tspan></text>
+<text x="832" y="70" text-anchor="end" font-size="12.5" fill="{hero.DIM}">webcam · mirrored · 30 FPS</text>
+{hero.label(832, 102, 25, MONO, still, "end")}
+<text x="48" y="356" font-size="12" font-weight="600" fill="{hero.INK}">{HEAD["source"]}<tspan dx="10" font-weight="400" fill="{hero.DIM}">MediaPipe Pose → 1D-CNN → 7 classes</tspan></text>
+<text x="832" y="356" text-anchor="end" font-size="12" fill="{hero.DIM}">{HEAD["spec"]}</text>
+{hero.timeline(48, 370, 784, 13, MONO, still)}
+</g>'''
+    label = f'{HEAD["name"]} {HEAD["en"]}. {" ".join(HEAD["lines"])} {" ".join(HEAD["sub"])}'
+    return svg(W, h, label, body, hero.defs(W, h))
 
 
-# ---------- 대표 프로젝트 카드 ----------
+# ---------- 대표 프로젝트 ----------
 PROJECTS = [
-    dict(slug="body-hero", no="01", emoji="🥊", color="pink", eyebrow="POSE ESTIMATION · GAME",
-         title="Body Hero", badges=["팀장", "졸업작품"],
-         lines=["웹캠 하나로 펀치 · 어퍼컷 · 가드 · 스쿼트를 인식해", "몬스터와 싸우는 2D 복싱 게임입니다."],
-         tags=["MediaPipe Pose", "1D-CNN", "TensorFlow", "Godot 4.6"],
-         stats=[("99.03", "%", "동작 7가지 분류 정확도"), ("30", "FPS", "GPU 없이 실시간 인식")]),
-    dict(slug="store", no="02", emoji="🏪", color="indigo", eyebrow="ACTION RECOGNITION · WEB SERVICE",
-         title="무인 상점 이상행동 인식", badges=["개인 프로젝트"],
-         lines=["CCTV를 가정해 2D 자세 시퀀스로 이상행동 17가지를", "구분하고, Django · FastAPI 웹 서비스로 제공합니다."],
-         tags=["YOLO11 Pose", "PyTorch", "Django", "FastAPI", "Celery"],
-         stats=[("90.2", "%", "처음 보는 사람(Test) 정확도"), ("4.3", "초", "8초 영상 분석 · RTX 3060")]),
-    dict(slug="beans", no="03", emoji="🌱", color="green", eyebrow="VISION AI · MODEL SERVING",
-         title="콩잎 질병 분류 API", badges=[],
-         lines=["콩잎 사진을 정상 · 각진잎반점병 · 녹병으로 나누는", "ResNet-18 모델을 FastAPI로 서빙합니다."],
-         tags=["PyTorch", "FastAPI", "Celery", "Redis", "PostgreSQL"],
-         stats=[("97.7", "%", "Test 정확도 · 기준선 71.9%"), ("22", "ms", "동기 API 응답 시간")]),
+    dict(slug="body-hero", eyebrow="POSE ESTIMATION · REAL-TIME", title="Body Hero", role="팀장 · 3인 팀",
+         lines=["웹캠 하나로 하는 2D 복싱 게임.", "주먹을 뻗으면 화면 속 글러브가 나갑니다."],
+         tags="MediaPipe · TensorFlow · Godot 4.6 · UDP",
+         stats=[("99.03", "%", "녹화 단위 홀드아웃"), ("87–91", "%", "처음 보는 녹화"), ("59", "개", "GUT 테스트")],
+         view="cover"),
+    dict(slug="store", eyebrow="ACTION RECOGNITION · FULL STACK", title="무인 상점 이상행동 인식", role="개인",
+         lines=["CCTV 영상에서 사람별 행동 17가지를 구분하고", "기록과 통계까지 보여 주는 웹 서비스."],
+         tags="YOLO11 Pose · PyTorch · Django · FastAPI · Celery",
+         stats=[("90.2", "%", "처음 보는 사람"), ("4.3", "초", "8초 영상 분석"), ("44", "개", "CI 단위 테스트")],
+         view="window"),
+    dict(slug="coinfloat", eyebrow="ANDROID · WEB · LIVE", title="CoinFloat", role="개인 · 운영 중",
+         lines=["다른 앱 위에 떠 있는 실시간 시세와", "앱과 웹이 함께 쓰는 고급 차트."],
+         tags="Kotlin · Compose · JavaScript · WebSocket",
+         stats=[("350+", "", "릴리스 태그"), ("0", "대", "자체 서버"), ("5", "곳", "체결 수신 거래소")],
+         view="phone"),
+    dict(slug="keyflow", eyebrow="WINDOWS · DEVELOPER TOOL", title="KeyFlow", role="개인 · 배포 중",
+         lines=["키보드와 마우스 입력을 녹화하고", "글자로 고쳐 반복하는 자동화 도구."],
+         tags="C# · WinForms · Win32 Hook · Template Matching",
+         stats=[("약 100", "KB", "실행 파일 하나"), ("0", "개", "설치할 의존성"), ("MIT", "", "오픈소스")],
+         view="app"),
 ]
+H = 312
 
 
-def live_chart(t, c, x, y, w, h):
-    """CoinFloat 오른쪽 칸: 움직이는 시세 선 그림 (실제 가격이 아니라 그림이라 숫자는 넣지 않는다)."""
-    vals = [.28, .34, .31, .40, .36, .45, .42, .38, .49, .46, .55, .51, .60, .56, .64, .61, .70, .66, .75, .80]
-    x0, x1 = x + 22, x + w - 22
-    top, bot = y + 52, y + h - 40
-    pts = [(x0 + (x1 - x0) * i / (len(vals) - 1), bot - (bot - top) * v) for i, v in enumerate(vals)]
-    d = "M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in pts)
-    length = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
-    area = d + f" L{x1:.1f} {bot:.1f} L{x0:.1f} {bot:.1f} Z"
-    lx, ly = pts[-1]
-    return f'''<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="{c}" stop-opacity=".26"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></linearGradient></defs>
-<circle class="pulse" cx="{x + 28}" cy="{y + 26}" r="4" fill="{t["live"]}"/><circle cx="{x + 28}" cy="{y + 26}" r="4" fill="{t["live"]}"/>
-<text x="{x + 40}" y="{y + 30.5}" font-size="12" font-weight="700" letter-spacing=".5" fill="{t["text"]}">LIVE</text>
-<text x="{x + w - 22}" y="{y + 30.5}" text-anchor="end" font-size="12.5" fill="{t["muted"]}">Android · Web</text>
-<path d="{area}" fill="url(#fade)"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.55;1" dur="2.4s"/></path>
-<path d="{d}" fill="none" stroke="{c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{length:.0f}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="{length:.0f};0" keyTimes="0;1" calcMode="spline" keySplines=".2 .7 .2 1" dur="1.8s"/></path>
-<circle class="pulse" cx="{lx:.1f}" cy="{ly:.1f}" r="4.5" fill="{c}"/><circle cx="{lx:.1f}" cy="{ly:.1f}" r="4.5" fill="{c}"/>
-<text x="{x + 22}" y="{y + h - 16}" font-size="12.5" fill="{t["muted"]}">WebSocket으로 받는 실시간 체결가</text>'''
+def visual(t, p):
+    """카드 오른쪽의 실제 제품 화면. 오른쪽과 아래로 흘러 나가게 자른다."""
+    src = shot(p["slug"])
+    frame = (f'fill="none" stroke="{t["edge"]}" stroke-opacity="{t["edge_op"]}"')
+    if p["view"] == "cover":
+        return (f'<image href="{src}" x="440" y="0" width="440" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
+                f'<rect x="439" y="0" width="150" height="{H}" fill="url(#fade)"/>')
+    if p["view"] == "app":  # 화면 캡처에 창 제목줄이 이미 있다
+        return (f'<clipPath id="app"><rect x="484" y="44" width="480" height="363" rx="12"/></clipPath>'
+                f'<g class="up d2"><rect x="484" y="44" width="480" height="363" rx="12" fill="#0b0d12" filter="url(#sh)"/>'
+                f'<image href="{src}" x="484" y="44" width="480" height="363" clip-path="url(#app)"/>'
+                f'<rect x="484.5" y="44.5" width="479" height="362" rx="11.5" {frame}/></g>')
+    if p["view"] == "window":
+        return (f'<g class="up d2"><rect x="484" y="38" width="430" height="420" rx="14" fill="{t["tile"]}" filter="url(#sh)"/>'
+                f'<g fill="{t["track"]}"><circle cx="502" cy="53" r="4"/><circle cx="516" cy="53" r="4"/><circle cx="530" cy="53" r="4"/></g>'
+                f'<image href="{src}" x="484" y="68" width="430" height="405"/>'
+                f'<rect x="484.5" y="38.5" width="429" height="419" rx="13.5" {frame}/></g>')
+    return (f'<g class="up d2"><rect x="562" y="30" width="236" height="440" rx="30" fill="#0b0d12" filter="url(#sh)"/>'
+            f'<clipPath id="ph"><rect x="570" y="38" width="220" height="424" rx="23"/></clipPath>'
+            f'<image href="{src}" x="570" y="42" width="220" height="412" clip-path="url(#ph)"/>'
+            f'<rect x="562.5" y="30.5" width="235" height="439" rx="29.5" {frame}/></g>')
 
 
 def project(t, p):
-    c, h = t[p["color"]], 220
-    px, pw = 600, 252
-    out = [f'<rect width="{W}" height="{h}" rx="28" fill="{t["card"]}"/>',
-           '<g class="up d1">',
-           f'<rect x="28" y="28" width="64" height="64" rx="18" fill="{t["tile"]}"/>',
-           emoji(60, 71, 32, p["emoji"]),
-           f'<text x="112" y="45" font-size="12.5" font-weight="700" letter-spacing=".9" fill="{c}">'
-           f'{p["no"]}  ·  {escape(p["eyebrow"])}</text>',
-           f'<text x="111" y="82" font-size="30" font-weight="700" letter-spacing="-.6" fill="{t["text"]}">'
-           f'{escape(p["title"])}</text>']
-    bx = 112 + text_width(p["title"], 30, True) + 10
-    for b in p["badges"]:
-        bw = text_width(b, 13, True) + 22
-        out.append(f'<rect x="{bx:.0f}" y="61" width="{bw:.0f}" height="26" rx="13" fill="{c}" fill-opacity=".14"/>'
-                   f'<text x="{bx + bw / 2:.0f}" y="78.5" text-anchor="middle" font-size="13" font-weight="700" '
-                   f'fill="{c}">{escape(b)}</text>')
-        bx += bw + 6
-    for i, line in enumerate(p["lines"]):
-        out.append(f'<text x="112" y="{120 + i * 23}" font-size="15.5" fill="{t["muted"]}">{escape(line)}</text>')
-    out.append(chips(p["tags"], 112, 164, t, px - 20))
-    out.append('</g>\n<g class="up d2">')
-    out.append(f'<rect x="{px}" y="20" width="{pw}" height="{h - 40}" rx="22" fill="{t["tile"]}"/>')
-    if p["stats"]:
-        (v1, u1, l1), (v2, u2, l2) = p["stats"]
-        out += [big(v1, u1, 46, c, px + 24, 80),
-                f'<text x="{px + 25}" y="104" font-size="13.5" font-weight="500" fill="{t["muted"]}">{escape(l1)}</text>',
-                f'<rect x="{px + 24}" y="122" width="{pw - 48}" height="1" fill="{t["line"]}"/>',
-                big(v2, u2, 30, t["text"], px + 24, 162),
-                f'<text x="{px + 25}" y="185" font-size="13.5" font-weight="500" fill="{t["muted"]}">{escape(l2)}</text>']
-        stat_alt = f' {l1} {v1}{u1}, {l2} {v2} {u2}'
-    else:
-        out.append(live_chart(t, c, px, 20, pw, h - 40))
-        stat_alt = ""
-    out.append('</g>')
-    badges = f' ({" · ".join(p["badges"])})' if p["badges"] else ""
-    alt = f'{p["no"]} {p["title"]}{badges}: {" ".join(p["lines"])}{stat_alt}'
-    return svg(W, h, alt, "\n".join(out))
+    stats, x = [], 40
+    for v, u, label in p["stats"]:
+        stats.append(big(v, u, 27, t["text"], x, 246)
+                     + f'<text x="{x}" y="268" font-size="12.5" fill="{t["muted"]}">{escape(label)}</text>')
+        x += 134
+    tx = 40 + text_width(p["title"], 31, True) + 12
+    role = (f'<text x="{tx:.0f}" y="92" font-size="13.5" font-weight="500" fill="{t["muted"]}">{escape(p["role"])}</text>')
+    body = f'''<g clip-path="url(#c)">
+<rect width="{W}" height="{H}" fill="{t["card"]}"/>
+{visual(t, p)}
+</g>
+<g class="up d1">
+<text x="40" y="52" font-size="12" font-weight="700" letter-spacing="1.2" fill="{t["blue"]}">{escape(p["eyebrow"])}</text>
+<text x="39" y="92" font-size="31" font-weight="700" letter-spacing="-.7" fill="{t["text"]}">{escape(p["title"])}</text>
+{role}
+<text x="40" y="126" font-size="16" fill="{t["text"]}">{escape(p["lines"][0])}<tspan x="40" dy="24">{escape(p["lines"][1])}</tspan></text>
+<text x="40" y="180" font-size="13" fill="{t["muted"]}">{escape(p["tags"])}</text>
+<rect x="40" y="202" width="384" height="1" fill="{t["line"]}"/>
+{"".join(stats)}
+</g>'''
+    defs = f'''<clipPath id="c"><rect width="{W}" height="{H}" rx="28"/></clipPath>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{t["card"]}"/><stop offset="1" stop-color="{t["card"]}" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="{t["shadow"]}"/></filter>'''
+    nums = ", ".join(f"{label} {v}{u}" for v, u, label in p["stats"])
+    return svg(W, H, f'{p["title"]} ({p["role"]}): {" ".join(p["lines"])} {nums}', body, defs)
 
 
-# ---------- 그 밖의 프로젝트 (반쪽 카드 두 장을 나란히) ----------
+# ---------- 그 밖의 프로젝트 (반쪽 카드) ----------
+# bars: (이름, 값, 막대 길이 0~1, 강조 여부). 같은 카드 안에서는 길이의 기준(0~100%)이 같다.
 OTHERS = [
-    dict(slug="kimchi", emoji="🥬", color="teal", title="조각김치 이물 검출", status="팀원 · 라벨링 · 데이터 검수 · 완료",
-         live=False,
-         lines=["직접 만든 라벨링 도구로 사진 900장을", "교차검수하고 YOLO11 검출 성능을 높였습니다."],
-         stat=("0.470 → 0.749", "Validation mAP50–95 · Test 0.639")),
-    dict(slug="coinfloat", emoji="🪙", color="orange", title="CoinFloat", status="Android · Web · 운영 중", live=True,
-         lines=["다른 앱 위에 떠 있는 작은 실시간 시세 창.", "직접 쓰면서 계속 고쳐 배포하고 있습니다."],
-         stat=("WebSocket", "실시간 체결 수신 · 자동 재연결")),
+    dict(slug="beans", title="콩잎 질병 분류", role="모델 개선 · 서빙 측정",
+         lines=["ResNet-18 미세조정과 원인 분석으로", "Test 128장 중 125장을 맞혔습니다."],
+         tags="PyTorch · FastAPI · Celery · Redis", metric="Test 정확도",
+         bars=[("출력층만 학습", "71.9%", .719, False), ("미세조정", "97.7%", .977, True)]),
+    dict(slug="kimchi", title="조각김치 이물 검출", role="팀 · 라벨링 도구 · 데이터 검수",
+         lines=["직접 만든 도구로 사진 900장을 교차검수하고", "잘못된 라벨 235개를 고쳤습니다."],
+         tags="YOLO11 · Python · Data QA", metric="Validation mAP50–95 · 최종 Test 0.639",
+         bars=[("첫 모델", "0.470", .470, False), ("최종 모델", "0.749", .749, True)]),
 ]
-OW = 430
+OW, OH = 430, 330
 
 
 def other(t, o):
-    c, h = t[o["color"]], 206
-    dot = t["live"] if o["live"] else t["muted"]
-    out = [f'<rect width="{OW}" height="{h}" rx="26" fill="{t["card"]}"/>',
-           '<g class="up d1">',
-           f'<rect x="24" y="24" width="54" height="54" rx="16" fill="{t["tile"]}"/>',
-           emoji(51, 60, 27, o["emoji"]),
-           f'<text x="94" y="47" font-size="20" font-weight="700" letter-spacing="-.4" fill="{t["text"]}">'
-           f'{escape(o["title"])}</text>']
-    if o["live"]:
-        out.append(f'<circle class="pulse" cx="98" cy="66" r="3.5" fill="{dot}"/>')
-    out.append(f'<circle cx="98" cy="66" r="3.5" fill="{dot}"/>'
-               f'<text x="108" y="70.5" font-size="13" font-weight="500" fill="{t["muted"]}">{escape(o["status"])}</text>')
-    for i, line in enumerate(o["lines"]):
-        out.append(f'<text x="24" y="{114 + i * 23}" font-size="15" fill="{t["muted"]}">{escape(line)}</text>')
-    v, label = o["stat"]
-    out.append(f'<text x="24" y="182" font-size="22" font-weight="700" letter-spacing="-.4" fill="{c}">{escape(v)}'
-               f'<tspan dx="10" font-size="13" font-weight="500" letter-spacing="0" fill="{t["muted"]}">'
-               f'{escape(label)}</tspan></text>')
-    out.append('</g>')
-    alt = f'{o["title"]} ({o["status"]}): {" ".join(o["lines"])} {label} {v}'
-    return svg(OW, h, alt, "\n".join(out))
+    top = 156
+    out = [f'<g clip-path="url(#c)"><rect width="{OW}" height="{OH}" fill="{t["card"]}"/>']
+    out.append("</g>")
+    if o.get("bars"):
+        out.append(f'<text x="28" y="46" font-size="13" font-weight="600" fill="{t["muted"]}">{escape(o["metric"])}</text>')
+        for i, (name, v, r, on) in enumerate(o["bars"]):
+            y = 66 + i * 46
+            out.append(f'<text x="28" y="{y + 12}" font-size="13" fill="{t["muted"]}">{escape(name)}</text>'
+                       f'<text x="{OW - 28}" y="{y + 13}" text-anchor="end" font-size="{21 if on else 15}" font-weight="700" fill="{t["text"] if on else t["muted"]}">{v}</text>'
+                       f'<rect x="28" y="{y + 21}" width="{OW - 56}" height="8" rx="4" fill="{t["tile"]}"/>'
+                       f'<rect class="grow" x="28" y="{y + 21}" width="{(OW - 56) * r:.1f}" height="8" rx="4" fill="{t["blue"] if on else t["track"]}"/>')
+    out.append(f'''<g class="up d1">
+<text x="28" y="202" font-size="21" font-weight="700" letter-spacing="-.4" fill="{t["text"]}">{escape(o["title"])}</text>
+<text x="28" y="224" font-size="13" font-weight="500" fill="{t["blue"]}">{escape(o["role"])}</text>
+<text x="28" y="254" font-size="14.5" fill="{t["text"]}">{escape(o["lines"][0])}<tspan x="28" dy="21">{escape(o["lines"][1])}</tspan></text>
+<text x="28" y="304" font-size="12.5" fill="{t["muted"]}">{escape(o["tags"])}</text>
+</g>''')
+    defs = (f'<clipPath id="c"><rect width="{OW}" height="{OH}" rx="26"/></clipPath>')
+    nums = ", ".join(f"{n} {v}" for n, v, *_ in o.get("bars", []))
+    alt = f'{o["title"]} ({o["role"]}): {" ".join(o["lines"])}' + (f' {o["metric"]}: {nums}' if nums else "")
+    return svg(OW, OH, alt, "\n".join(out), defs)
 
 
 # ---------- 기술 스택 (프로젝트에서 실제로 쓴 것만) ----------
 STACK = [
-    ("AI · Vision", [("Python", "#3776ab"), ("PyTorch", "#ee4c2c"), ("TensorFlow", "#ff8f00"),
-                     ("MediaPipe", "#0097a7"), ("YOLO Pose", "#7b61ff"), ("OpenCV", "#5c3ee8")]),
-    ("Serving", [("FastAPI", "#009688"), ("Celery", "#37814a"), ("Redis", "#dc382d"),
-                 ("PostgreSQL", "#4169e1"), ("Docker", "#2496ed")]),
-    ("App · Game", [("Godot 4", "#478cbf"), ("Kotlin", "#7f52ff"), ("JavaScript", "#e2b800"),
-                    ("WebSocket", "#8e8e93")]),
+    ("Vision", "Python · PyTorch · TensorFlow · MediaPipe · YOLO · OpenCV"),
+    ("Backend", "FastAPI · Django · Celery · Redis · PostgreSQL · Docker"),
+    ("Client", "Kotlin · JavaScript · Godot 4 · C# · WebSocket"),
 ]
 
 
 def stack(t):
-    h = 198
+    h = 168
     out = [f'<rect width="{W}" height="{h}" rx="28" fill="{t["card"]}"/>']
     for i, (label, items) in enumerate(STACK):
-        y = 24 + i * 58
-        out.append(f'<g class="up d{i + 1}">')
-        out.append(f'<text x="32" y="{y + 22}" font-size="15.5" font-weight="700" fill="{t["text"]}">{escape(label)}</text>')
-        out.append(chips(items, 160, y + 1, t, W - 28, size=13.5, h=32, gap=8, color=t["text"]))
-        out.append('</g>')
-        if i < len(STACK) - 1:
-            out.append(f'<rect x="32" y="{y + 45}" width="{W - 64}" height="1" fill="{t["line"]}"/>')
-    alt = " / ".join(f"{s[0]}: {', '.join(n for n, _ in s[1])}" for s in STACK)
-    return svg(W, h, alt, "\n".join(out))
+        y = 47 + i * 42
+        out.append(f'<g class="up d{i + 1}"><text x="40" y="{y}" font-size="15" font-weight="700" fill="{t["blue"]}">{label}</text>'
+                   f'<text x="160" y="{y}" font-size="16" font-weight="500" fill="{t["text"]}">{escape(items)}</text></g>')
+    return svg(W, h, " / ".join(f"{a}: {b}" for a, b in STACK), "\n".join(out))
 
 
 # ---------- 알약 버튼 ----------
@@ -357,25 +266,17 @@ def icon(kind, color):
     raise ValueError(kind)
 
 
-BUTTONS = [  # 파일 이름, 글자, 아이콘, 종류 (ink 검정 · blue 파랑 · ghost 연회색 메뉴)
-    ("github", "GitHub", "github", "ink"),
+BUTTONS = [  # 파일 이름, 글자, 아이콘, 종류 (ink 검정 · blue 파랑 · ghost 연회색)
+    ("code", "Code", "github", "ghost"),
     ("download", "Download", "download", "blue"),
-    ("website", "Website", "globe", "blue"),
+    ("live", "Open web app", "globe", "blue"),
     ("home", "byhyesung.com", "globe", "blue"),
     ("email", "hello@byhyesung.com", "mail", "ink"),
-    ("nav-projects", "Projects", None, "ghost"),
-    ("nav-stack", "Tech Stack", None, "ghost"),
 ]
 
 
 def button(t, label, ico, kind):
-    if kind == "ghost":
-        w = round(text_width(label, 16, True) + 40)
-        body = (f'<rect width="{w}" height="40" rx="20" fill="{t["card"]}"/>'
-                f'<text x="{w / 2}" y="26" text-anchor="middle" font-size="16" font-weight="600" '
-                f'fill="{t["text"]}">{escape(label)}</text>')
-        return svg(w, 40, label, body)
-    fill, fg = (t["text"], t["card"]) if kind == "ink" else (t["blue"], "#ffffff")
+    fill, fg = {"ink": (t["text"], t["card"]), "blue": (t["blue"], "#ffffff"), "ghost": (t["card"], t["text"])}[kind]
     w = round(18 + 20 + 9 + text_width(label, 16, True) + 20)
     body = f'''<rect width="{w}" height="40" rx="20" fill="{fill}"/>
 <g transform="translate(18 10)">{icon(ico, fg)}</g>
@@ -384,9 +285,8 @@ def button(t, label, ico, kind):
 
 
 def main():
-    files = {}
+    files = {"header.svg": header(), "header-still.svg": header(still=True)}
     for name, t in THEMES.items():
-        files[f"header-{name}.svg"] = header(t)
         files[f"stack-{name}.svg"] = stack(t)
         for p in PROJECTS:
             files[f"project-{p['slug']}-{name}.svg"] = project(t, p)
