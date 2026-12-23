@@ -82,11 +82,11 @@ HEAD = dict(
 def header(theme, still=False):
     hero.use(theme)
     h = 480
-    s = hero.Scene(572, 316, 43)
+    s = hero.Scene(572, 312, 48)
     body = f'''<g clip-path="url(#c)">
-{hero.backdrop(W, h, [(580, 230, 150), (860, 30, 110), (10, 470, 120)])}
+{hero.backdrop(W, h, 572, 200, 330)}
 {hero.skeleton(s, still)}
-<text x="48" y="70" font-size="13" font-weight="600" letter-spacing="3" fill="{hero.CYAN}">{HEAD["en"]}</text>
+<text x="48" y="70" font-size="13" font-weight="600" letter-spacing="3" fill="{hero.DIM}">{HEAD["en"]}</text>
 <text x="45" y="140" font-size="64" font-weight="800" letter-spacing="-1.5" fill="{hero.INK}">{HEAD["name"]}</text>
 <text x="48" y="198" font-size="27" font-weight="600" letter-spacing="-.5" fill="{hero.INK}">{HEAD["lines"][0]}<tspan x="48" dy="37">{HEAD["lines"][1]}</tspan></text>
 <text x="48" y="275" font-size="16" fill="{hero.DIM}">{HEAD["sub"][0]}<tspan x="48" dy="24">{HEAD["sub"][1]}</tspan></text>
