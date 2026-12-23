@@ -6,8 +6,9 @@
 - 좌표: 플레이 중 저장된 MediaPipe Pose 관절 33개 (experiments/realplay, 2026-10-18)
 - 확률: 게임에 들어 있는 분류 모델(tools/pose_classifier_seq_len4.keras)을 같은 기록에 다시 돌린 값
 - 편집: 준비 자세에서 시작해 준비 자세로 돌아오는 기록만 골라 잇고, 팔을 뻗은 채 멈춰 있는 가운데는 덜어 냈다.
-- 보정: 몸통 길이로 크기를 통일하고, 두 발을 바닥에 고정하고, 정강이 길이를 바로잡고, 옆으로 쏠리는 폭과 떨림을 줄였다. 모델 입력에는 쓰지 않는다.
-결과는 scripts/pose_reel.json. 그림은 make_assets.py가 이 파일로 만든다.
+- 3D: 관절이 향한 방향(x, y, 깊이)만 가져와 비율이 일정한 사람 골격에 옮긴다. 모션 캡처에서 쓰는 방식과 같다.
+  발은 바닥에 고정하고 무릎은 엉덩이와 발목 위치로 계산한다. 옆으로 쏠리는 폭과 떨림은 줄였다. 모델 입력에는 쓰지 않는다.
+결과는 scripts/pose_reel.json. 그림은 render_hero.py가 이 파일로 만든다.
 """
 import csv
 import gzip
@@ -23,12 +24,13 @@ import numpy as np
 CLASSES = ["none", "guard", "punch_l", "punch_r", "upper_l", "upper_r", "squat"]
 # (블록, 기록 이름, 보여 줄 동작, 동작을 보여 줄 최대 길이(초))
 CLIPS = [("combo", "combo-7", ("punch_l", "punch_r"), 2.0), ("angle", "angle-10", ("upper_r",), 0.45),
-         ("cued", "cued-23", ("upper_l",), 0.45), ("cued", "cued-36", ("squat",), 0.9)]
-JOINTS = [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]
-RAW, FPS = 30, 20
+         ("cued", "cued-20", ("guard",), 0.6), ("cued", "cued-23", ("upper_l",), 0.45), ("cued", "cued-36", ("squat",), 0.9)]
+RAW = 30
 PAD = 0.38   # 동작 앞뒤 준비 자세(초)
 BLEND = 5    # 이음매를 겹쳐 잇는 프레임 수(30 FPS 기준)
-HEIGHT = 4.2  # 준비 자세에서 발목부터 코까지의 높이. 그림의 단위
+DEPTH = 0.42  # MediaPipe 깊이 배율. 이 값에서 팔 길이가 모든 프레임에서 가장 일정하다
+# 골격 치수(m)
+SPINE, SHOULDER, HIP, UPPER, FORE, THIGH, SHIN, ANKLE = 0.47, 0.185, 0.095, 0.285, 0.255, 0.43, 0.42, 0.085
 
 
 def load_model(path):
@@ -66,6 +68,52 @@ def join(parts):
     return np.concatenate([out[-BLEND:] * (1 - w) + out[:BLEND] * w, out[BLEND:-BLEND]])
 
 
+def unit(v):
+    return v / np.linalg.norm(v, axis=-1, keepdims=True)
+
+
+def retarget(fast, slow, rest):
+    """관절 방향을 일정한 골격에 옮긴다. 팔은 fast(빠른 움직임 유지), 몸통은 slow(떨림 제거)."""
+    n = len(fast)
+    hip, sho = slow[:, 23:25].mean(1), slow[:, 11:13].mean(1)
+    leg = THIGH + SHIN
+    x = (hip[:, 0] - np.median(hip[rest, 0])) * SPINE * 0.7
+    y = ANKLE + leg * 0.965 * np.minimum(hip[:, 1] / np.median(hip[rest, 1]), 1.02)
+    squat = np.clip(1 - y / np.median(y), 0, 1)
+    pelvis = np.stack([x, y, -0.35 * squat], 1)
+    up = sho - hip
+    up = unit(np.stack([(up[:, 0] - np.median(up[rest, 0])) * 0.7, up[:, 1], 0.12 + 1.1 * squat], 1))
+    chest = pelvis + up * SPINE
+    across = slow[:, 11] - slow[:, 12]  # 화면 오른쪽이 +x
+    across = unit(across - np.median(across[rest], 0) * [0, 1, 0.5])
+    line = unit((slow[:, 23] - slow[:, 24]) * [1, 1, 0.5] + across * 0.3)
+    front = unit(np.cross(across, up))
+    look = unit(front * 0.45 + [0, 0, 1])  # 시선은 상대(카메라)에 둔다
+    out = dict(pelvis=pelvis, chest=chest, head=chest + up * 0.13 + np.array([0, 0.09, 0]) + look * 0.035, look=look, front=front)
+    for side, s, e, w, i, k, h, a, sign in (("r", 11, 13, 15, 19, 17, 23, 27, 1), ("l", 12, 14, 16, 20, 18, 24, 28, -1)):
+        shoulder = chest + across * SHOULDER * sign - up * 0.045
+        d1, d2 = unit(fast[:, e] - fast[:, s]), unit(fast[:, w] - fast[:, e])
+        elbow = shoulder + d1 * UPPER
+        wrist = elbow + d2 * FORE
+        grip = unit(d2 + unit(slow[:, i] - slow[:, w]) * 0.25)  # 글러브가 향하는 쪽: 팔뚝 방향에 손 방향을 조금 섞는다
+        thumb = slow[:, i] - slow[:, k] + np.array([-0.05 * sign, 0.06, 0])
+        thumb = unit(thumb - grip * (thumb * grip).sum(1, keepdims=True))
+        out |= {f"shoulder_{side}": shoulder, f"elbow_{side}": elbow, f"wrist_{side}": wrist, f"grip_{side}": grip, f"thumb_{side}": thumb}
+        foot = np.median(slow[:, a], 0)
+        ankle = np.tile([foot[0] * SPINE * 1.15, ANKLE, 0.07 * -sign], (n, 1))
+        root = pelvis + line * HIP * sign - [0, 0.03, 0]
+        # 두 마디 IK: 무릎은 앞쪽, 조금 바깥쪽으로 굽는다
+        v = ankle - root
+        d = np.minimum(np.linalg.norm(v, axis=1, keepdims=True), leg * 0.999)
+        t = (THIGH**2 - SHIN**2 + d**2) / (2 * d)
+        v = unit(v)
+        pole = np.array([0.45 * sign, 0, 1.0])
+        pole = unit(pole - v * (v @ pole)[:, None])
+        knee = root + v * t + pole * np.sqrt(np.maximum(THIGH**2 - t**2, 0))
+        out |= {f"hip_{side}": root, f"knee_{side}": knee, f"ankle_{side}": ankle}
+    return out
+
+
 def main():
     repo = Path(sys.argv[1])
     session = repo / "experiments/realplay/results/20261018_212037_P1"
@@ -87,7 +135,7 @@ def main():
         near = lambda times: [int(np.abs(t[idx] - s).argmin()) for s in times]
         a, b = on[0], on[-1]
         times = np.arange(a - PAD, b + PAD, 1 / RAW)
-        pose, prob = x[idx].reshape(-1, 33, 3)[near(times)][:, JOINTS], p[near(times)]
+        pose, prob = x[idx].reshape(-1, 33, 3)[near(times)], p[near(times)]
         cut = int(round((b - a - hold) * RAW))  # 멈춰 있는 가운데에서 덜어 낼 프레임 수
         if cut > 0:
             m = int((PAD + hold * 0.55) * RAW)
@@ -99,40 +147,21 @@ def main():
         probs.append(prob)
         print(name, moves, round(b - a, 2), "s ->", len(pose), "frames")
 
-    # 저장 좌표는 어깨너비로 나눈 값이라 몸을 틀면 온몸이 커진다. 몸통 길이가 늘 같도록 다시 맞춘다.
+    # 저장 좌표는 어깨너비로 나눈 값이라 몸을 틀면 온몸이 커진다. 몸통 길이가 늘 1이 되게 다시 맞춘다.
     for i, pose in enumerate(clips):
-        torso = np.hypot(*(pose[:, 7:9].mean(1) - pose[:, 1:3].mean(1))[:, :2].T)
+        torso = np.hypot(*(pose[:, 23:25].mean(1) - pose[:, 11:13].mean(1))[:, :2].T)
         torso = np.convolve(np.pad(torso, 4, "edge"), np.ones(9) / 9, "valid")
-        pose = pose / torso[:, None, None]
-        ankle = pose[:, -2:].mean(1, keepdims=True)
-        clips[i] = pose - ankle * [1, 1, 0]
+        pose = pose / torso[:, None, None] * [1, -1, -DEPTH]  # 위가 +y, 카메라 쪽이 +z
+        clips[i] = pose - pose[:, 27:29].mean(1, keepdims=True) * [1, 1, 0]
     pts, probs = join(clips), join(probs)
-    pts = blur(pts, 1.1)
+    rest = probs[:, 0] > 0.9
+    rig = retarget(blur(pts, 1.0), blur(pts, 2.2), rest)
 
-    # 발은 바닥에 고정하고 무릎은 그 절반만 따라간다.
-    feet = np.median(pts[:, -2:], 0)
-    feet[:, 1] = 0
-    off = feet - pts[:, -2:]
-    pts[:, -2:] += off
-    pts[:, -4:-2, :2] += off[:, :, :2] * 0.5
-    shin = np.median(pts[:, -4:-2, 1], 0) * 0.8  # 스쿼트에서 정강이가 지나치게 짧아지는 추정 오차를 막는다
-    pts[:, -4:-2, 1] = np.minimum(pts[:, -4:-2, 1], shin)
-    # 상체가 옆으로 쏠리는 폭을 반으로 줄인다. 발은 그대로, 위로 갈수록 많이 당기고 팔다리 모양은 유지한다.
-    mid = pts[:, 1:3].mean(1)
-    pts[:, :, 0] -= (mid[:, :1] - np.median(mid[:, 0])) * 0.5 * np.clip(pts[:, :, 1] / mid[:, 1:2], 0, 1)
-    pts *= HEIGHT / -np.median(pts[probs[:, 0] > 0.9][:, 0, 1])
-
-    n = int(len(pts) * FPS / RAW)  # 그림의 프레임 수로 줄인다
-    at = np.arange(n) * len(pts) / n
-    lo, w = at.astype(int), at % 1
-    take = lambda v: (v[lo].T * (1 - w) + v[(lo + 1) % len(v)].T * w).T
-    pts, probs = take(pts), take(probs)
-
-    out = dict(fps=FPS, classes=CLASSES, joints=JOINTS,
-               points=np.round(pts, 3).tolist(), probs=np.round(probs, 3).tolist())
+    out = dict(fps=RAW, classes=CLASSES, probs=np.round(probs, 3).tolist(),
+               bones=list(rig), rig=np.round(np.stack(list(rig.values()), 1), 4).tolist())
     path = Path(__file__).with_name("pose_reel.json")
     path.write_text(json.dumps(out, separators=(",", ":")))
-    print(n, "frames", round(n / FPS, 1), "s", path.stat().st_size, "bytes")
+    print(len(pts), "frames", round(len(pts) / RAW, 1), "s", path.stat().st_size, "bytes")
     print([CLASSES[i] for i in probs.argmax(1)])
 
 
