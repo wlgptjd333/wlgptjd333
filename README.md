@@ -1,82 +1,94 @@
-<!-- GitHub Profile README | wlgptjd333/wlgptjd333 · 이미지는 scripts/make_assets.py로 만든다 -->
+<!-- 이미지는 scripts/make_assets.py로 만든다. 머리 그림은 Body Hero 실제 플레이 기록 재생 (scripts/hero.py) -->
 
-<div align="center">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/e8abeee8/header-still.svg"/><img src="assets/e8abeee8/header.svg" width="100%" alt="지혜성 Hyesung Ji. 카메라 속 움직임을 읽는 AI를 만듭니다. Body Hero 실제 플레이 기록에서 관절 좌표와 모델이 낸 동작 확률을 재생하는 그림"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/header-dark.svg"/><img src="assets/6487d936/header-light.svg" width="100%" alt="지혜성 Hyesung Ji — 사람의 동작을 인식하는 비전 AI를 만듭니다. Pose Estimation · Action Recognition · Model Serving"/></picture>
+<p align="center"><sub>손으로 그린 동작이 아니라, 실제 플레이에서 저장한 관절 좌표와 게임 모델의 출력입니다. (동작 6개 발췌)</sub></p>
 
-<a href="#-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-nav-projects-dark.svg"/><img src="assets/6487d936/btn-nav-projects-light.svg" height="36" alt="Projects"/></picture></a> <a href="#-tech-stack"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-nav-stack-dark.svg"/><img src="assets/6487d936/btn-nav-stack-light.svg" height="36" alt="Tech Stack"/></picture></a> <a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-home-dark.svg"/><img src="assets/6487d936/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a>
+## Selected Work
 
-</div>
+<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/project-body-hero-dark.svg"/><img src="assets/e8abeee8/project-body-hero-light.svg" width="100%" alt="Body Hero: 웹캠 하나로 하는 2D 복싱 게임"/></picture></a>
 
-<br/>
-
-## 🚀 Projects
-
-<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/project-body-hero-dark.svg"/><img src="assets/6487d936/project-body-hero-light.svg" width="100%" alt="01 Body Hero (팀장 · 졸업작품): 웹캠 하나로 펀치 · 어퍼컷 · 가드 · 스쿼트를 인식해 몬스터와 싸우는 2D 복싱 게임입니다. 동작 7가지 분류 정확도 99.03%, GPU 없이 30 FPS"/></picture></a>
-
-<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-github-dark.svg"/><img src="assets/6487d936/btn-github-light.svg" height="36" alt="GitHub"/></picture></a> <a href="https://github.com/wlgptjd333/body-hero/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-download-dark.svg"/><img src="assets/6487d936/btn-download-light.svg" height="36" alt="Download"/></picture></a>
+<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-code-dark.svg"/><img src="assets/e8abeee8/btn-code-light.svg" height="34" alt="Code"/></picture></a> <a href="https://github.com/wlgptjd333/body-hero/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-download-dark.svg"/><img src="assets/e8abeee8/btn-download-light.svg" height="34" alt="Download"/></picture></a>
 
 <details>
-<summary><b>자세히 보기</b></summary>
+<summary><b>설계와 결과</b></summary>
 <br/>
 <table>
-<tr><td width="80" nowrap><b>역할</b></td><td><b>팀장</b> · 동작 인식 모델과 게임 대부분 개발</td></tr>
-<tr><td nowrap><b>문제</b></td><td>전용 컨트롤러나 VR 장비 없이, 일반 웹캠 하나로 펀치 · 어퍼컷 · 가드 · 스쿼트 인식</td></tr>
-<tr><td nowrap><b>한 일</b></td><td>MediaPipe Pose 33개 관절 → 어깨 중심 정규화 → <b>4프레임 Conv1D</b> 경량 모델로 7가지 동작 분류 → 4단계 후처리(EMA · 히스테리시스 · 어퍼컷 게이팅 · 쿨다운) → UDP로 Godot 게임에 전달</td></tr>
-<tr><td nowrap><b>결과</b></td><td>분류 정확도 <b>99.03%</b>(녹화 단위 홀드아웃) · 파라미터 19,783개 · 프레임당 약 11 ms로 <b>GPU 없이 30 FPS</b> · v1.1에서 어퍼컷 인식 <b>37.3% → 91.0%</b>, 다른 공격이 먼저 나간 비율 24.8% → 4.0%</td></tr>
-<tr><td nowrap><b>한계</b></td><td>어퍼컷 수치는 실험자 1명의 플레이 기록 재생 결과 · 처음 보는 녹화 묶음(5겹 교차검증)에서는 정확도 87~91%</td></tr>
+<tr><td width="72" nowrap><b>역할</b></td><td>팀장. 동작 인식 모델과 게임 대부분을 개발</td></tr>
+<tr><td width="72" nowrap><b>설계</b></td><td>MediaPipe Pose 관절 33개 → 어깨 중심 정규화 → 4프레임 1D-CNN → 4단계 후처리 → UDP → Godot. 모델은 파라미터 <b>19,783개, 269 KB</b></td></tr>
+<tr><td width="72" nowrap><b>결과</b></td><td>녹화 단위 홀드아웃 <b>99.03%</b>, 프레임당 약 11 ms. v1.1에서 어퍼컷 인식을 <b>37.3% → 91.0%</b>로 개선</td></tr>
+<tr><td width="72" nowrap><b>한계</b></td><td>처음 보는 녹화 묶음에서는 87–91%. 어퍼컷 수치는 실험자 1명의 플레이 기록 기준</td></tr>
 </table>
 </details>
 
 <br/>
 
-<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/project-store-dark.svg"/><img src="assets/6487d936/project-store-light.svg" width="100%" alt="02 무인 상점 이상행동 인식 (개인 프로젝트): CCTV를 가정해 2D 자세 시퀀스로 이상행동 17가지를 구분하고, Django · FastAPI 웹 서비스로 제공합니다. 처음 보는 사람(Test) 정확도 90.2%, 8초 영상 분석 4.3초(RTX 3060)"/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/project-store-dark.svg"/><img src="assets/e8abeee8/project-store-light.svg" width="100%" alt="무인 상점 이상행동 인식: 사람별 행동 17가지를 구분하는 웹 서비스"/></picture></a>
 
-<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-github-dark.svg"/><img src="assets/6487d936/btn-github-light.svg" height="36" alt="GitHub"/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-code-dark.svg"/><img src="assets/e8abeee8/btn-code-light.svg" height="34" alt="Code"/></picture></a>
 
 <details>
-<summary><b>자세히 보기</b></summary>
+<summary><b>설계와 결과</b></summary>
 <br/>
 <table>
-<tr><td width="80" nowrap><b>역할</b></td><td><b>개인 작업</b> · 모델 학습부터 웹 서비스까지 혼자 개발 · 학습 영상은 5명의 동작을 직접 촬영</td></tr>
-<tr><td nowrap><b>문제</b></td><td>무인 상점 영상 속 기물 파손 · 폭력 · 장시간 머묾 · 도난 의심 · 쓰러짐 등 이상행동을 사람별로 구분하고 기록 · 통계로 관리</td></tr>
-<tr><td nowrap><b>한 일</b></td><td>촬영 영상 255개 → <code>YOLO11m Pose</code> 관절 17개 → 몸 크기 정규화 → 30단계 시퀀스 + 현장식 증강 → <b>ExtraTrees + 1D-CNN</b> · 서비스: <b>Django + DRF</b> → <b>Celery · Redis</b> 대기열 → <b>FastAPI(GPU)</b> 추론 → PostgreSQL · 대시보드 · Docker Compose 서비스 5개 · IP Webcam 실시간 보기</td></tr>
-<tr><td nowrap><b>결과</b></td><td>다른 날 찍은 처음 보는 사람(Test S05) 정확도 <b>90.2%</b> · 현장처럼 바꾼 영상 73.7% → <b>88.2%</b> · 8초 영상 분석 약 <b>4.3초</b>(RTX 3060), 실시간 보기 약 25 fps · 단위 테스트 44개 push마다 CI 실행</td></tr>
-<tr><td nowrap><b>한계</b></td><td>학습 데이터가 5명 · 한 장소뿐이라 다른 사람 · 장소 · 카메라 높이에서 성능 저하 가능 · 17개 중 하나를 반드시 고르는 구조라 "정상 행동"은 판정 불가(신뢰도 30% 미만은 판단 불확실로 표시)</td></tr>
+<tr><td width="72" nowrap><b>역할</b></td><td>모델 학습, 추론 서버, 웹 서비스까지 단독 개발. 5명의 동작을 촬영한 영상 255개로 학습</td></tr>
+<tr><td width="72" nowrap><b>설계</b></td><td>YOLO11m Pose + ByteTrack → 30단계 관절 시퀀스 → ExtraTrees + 1D-CNN 앙상블. 추론은 Celery 대기열로 분리해 웹 요청을 막지 않음</td></tr>
+<tr><td width="72" nowrap><b>결과</b></td><td>다른 날 찍은 처음 보는 사람에서 <b>90.2%</b>. 현장처럼 바꾼 영상은 <b>73.7% → 88.2%</b>. 8초 영상을 약 4.3초에 분석(RTX 3060)</td></tr>
+<tr><td width="72" nowrap><b>한계</b></td><td>데이터가 5명, 한 장소. 17가지 중 하나를 고르는 구조라 "정상"은 따로 판정하지 않음</td></tr>
 </table>
 </details>
 
 <br/>
 
-<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/project-beans-dark.svg"/><img src="assets/6487d936/project-beans-light.svg" width="100%" alt="03 콩잎 질병 분류 API: 콩잎 사진을 정상 · 각진잎반점병 · 녹병으로 나누는 ResNet-18 모델을 FastAPI로 서빙합니다. Test 정확도 97.7%(기준선 71.9%), 동기 API 응답 22 ms"/></picture></a>
+<a href="https://github.com/wlgptjd333/coin-float"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/project-coinfloat-dark.svg"/><img src="assets/e8abeee8/project-coinfloat-light.svg" width="100%" alt="CoinFloat: 다른 앱 위에 떠 있는 실시간 시세와 고급 차트"/></picture></a>
 
-<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-github-dark.svg"/><img src="assets/6487d936/btn-github-light.svg" height="36" alt="GitHub"/></picture></a>
+<a href="https://github.com/wlgptjd333/coin-float"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-code-dark.svg"/><img src="assets/e8abeee8/btn-code-light.svg" height="34" alt="Code"/></picture></a> <a href="https://coinfloat.byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-live-dark.svg"/><img src="assets/e8abeee8/btn-live-light.svg" height="34" alt="Open web app"/></picture></a> <a href="https://github.com/wlgptjd333/coin-float/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-download-dark.svg"/><img src="assets/e8abeee8/btn-download-light.svg" height="34" alt="Download"/></picture></a>
 
 <details>
-<summary><b>자세히 보기</b></summary>
+<summary><b>설계와 결과</b></summary>
 <br/>
 <table>
-<tr><td width="80" nowrap><b>문제</b></td><td>출력층만 학습한 기준선의 Test 정확도 71.9%</td></tr>
-<tr><td nowrap><b>한 일</b></td><td><code>ResNet-18</code> Fine-tuning 실험 3종 비교(학습 범위 · Epoch · 학습률) · <b>Validation으로만</b> 모델 선택, Test는 1회만 평가 · API 응답 시간 · 캐시 · 동기/비동기 측정</td></tr>
-<tr><td nowrap><b>결과</b></td><td>Test 정확도 <b>71.9% → 97.7%</b>(128장 중 125장) · 녹병 재현율(Validation) 64.4% → 95.6% · 동기 응답 <b>22 ms</b>(캐시 1.4 ms) · 기능 테스트 18 / 18 통과</td></tr>
-<tr><td nowrap><b>한계</b></td><td>실험마다 학습 1회라 시드별 분산 미측정 · Worker 수를 늘린 부하 시험 미실시</td></tr>
+<tr><td width="72" nowrap><b>역할</b></td><td>기획, 개발, 배포, 운영 전부</td></tr>
+<tr><td width="72" nowrap><b>설계</b></td><td>차트는 웹 표준 JS로 한 번만 만들고 Android와 웹이 같이 사용. 시세는 거래소 WebSocket에서 기기로 직접 수신</td></tr>
+<tr><td width="72" nowrap><b>운영</b></td><td><code>main</code>에 합치면 CI가 테스트하고 서명된 APK와 웹을 함께 배포</td></tr>
 </table>
 </details>
 
 <br/>
 
-## 🧩 More
+<a href="https://github.com/wlgptjd333/key-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/project-keyflow-dark.svg"/><img src="assets/e8abeee8/project-keyflow-light.svg" width="100%" alt="KeyFlow: 키보드와 마우스 입력을 녹화하고 글자로 고쳐 반복하는 자동화 도구"/></picture></a>
 
-<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/other-kimchi-dark.svg"/><img src="assets/6487d936/other-kimchi-light.svg" width="49%" alt="조각김치 이물 검출 (팀원 · 라벨링 · 데이터 검수 · 완료): 직접 만든 라벨링 도구로 사진 900장을 교차검수하고 YOLO11 검출 성능을 높였습니다. Validation mAP50–95 0.470 → 0.749 · 최종 Test 0.639"/></picture></a> <a href="https://github.com/wlgptjd333/coin-float"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/other-coinfloat-dark.svg"/><img src="assets/6487d936/other-coinfloat-light.svg" width="49%" alt="CoinFloat (Android · Web · 운영 중): 다른 앱 위에 떠 있는 작은 실시간 시세 창. 직접 쓰면서 계속 고쳐 배포하고 있습니다. WebSocket 실시간 체결 수신 · 자동 재연결"/></picture></a>
+<a href="https://github.com/wlgptjd333/key-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-code-dark.svg"/><img src="assets/e8abeee8/btn-code-light.svg" height="34" alt="Code"/></picture></a> <a href="https://github.com/wlgptjd333/key-flow/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-download-dark.svg"/><img src="assets/e8abeee8/btn-download-light.svg" height="34" alt="Download"/></picture></a>
+
+<details>
+<summary><b>설계와 결과</b></summary>
+<br/>
+<table>
+<tr><td width="72" nowrap><b>역할</b></td><td>기획, 개발, 배포 전부</td></tr>
+<tr><td width="72" nowrap><b>설계</b></td><td>녹화한 입력을 읽을 수 있는 스크립트로 변환. <code>press</code>, <code>wait</code>, <code>loop</code>, <code>if</code>와 화면 이미지 조건을 지원하는 언어와 편집기를 직접 구현</td></tr>
+<tr><td width="72" nowrap><b>선택</b></td><td>Windows에 기본으로 있는 .NET Framework만 사용. 최신 런타임 대신 설치 없는 100 KB 파일을 택함</td></tr>
+<tr><td width="72" nowrap><b>한계</b></td><td>백그라운드 입력은 일반 프로그램에서만 동작. 코드 서명이 없어 첫 실행 때 Windows 경고가 뜸</td></tr>
+</table>
+</details>
 
 <br/>
 
-## 🛠 Tech Stack
+## More
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/stack-dark.svg"/><img src="assets/6487d936/stack-light.svg" width="100%" alt="AI · Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO Pose, OpenCV / Serving: FastAPI, Celery, Redis, PostgreSQL, Docker / App · Game: Godot 4, Kotlin, JavaScript, WebSocket"/></picture>
+<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/other-beans-dark.svg"/><img src="assets/e8abeee8/other-beans-light.svg" width="49.5%" alt="콩잎 질병 분류: Test 정확도 71.9%에서 97.7%로"/></picture></a> <a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/other-kimchi-dark.svg"/><img src="assets/e8abeee8/other-kimchi-light.svg" width="49.5%" alt="조각김치 이물 검출: Validation mAP50–95 0.470에서 0.749로, 최종 Test 0.639"/></picture></a>
 
-<br/>
+[vision-ai-lab](https://github.com/wlgptjd333/vision-ai-lab): 추론 모니터링, 모션캡처 웹, 합성 데이터 등 비전 AI 실험 모음
 
-## 📫 Contact
+## How I Work
 
-<a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-home-dark.svg"/><img src="assets/6487d936/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a> <a href="mailto:hello@byhyesung.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/6487d936/btn-email-dark.svg"/><img src="assets/6487d936/btn-email-light.svg" height="36" alt="hello@byhyesung.com"/></picture></a>
+- **처음 보는 데이터로 평가합니다.** 같은 사람, 같은 녹화가 학습과 평가에 섞이지 않게 나눕니다.
+- **Test는 최종 확인에만 씁니다.** 모델과 기준값은 Validation으로 고릅니다.
+- **한계도 숫자로 적습니다.** 잘된 수치 옆에 안 되는 조건을 함께 둡니다.
+
+## Stack
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/stack-dark.svg"/><img src="assets/e8abeee8/stack-light.svg" width="100%" alt="Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO, OpenCV / Backend: FastAPI, Django, Celery, Redis, PostgreSQL, Docker / Client: Kotlin, JavaScript, Godot 4, C#, WebSocket"/></picture>
+
+## Contact
+
+<a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-home-dark.svg"/><img src="assets/e8abeee8/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a> <a href="mailto:hello@byhyesung.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/e8abeee8/btn-email-dark.svg"/><img src="assets/e8abeee8/btn-email-light.svg" height="36" alt="hello@byhyesung.com"/></picture></a>
