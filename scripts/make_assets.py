@@ -105,7 +105,7 @@ def big(value, unit, size, color, x, y):
 # ---------- 머리 배너 ----------
 HEAD = dict(
     name="지혜성", en="Hyesung Ji",
-    line="사람의 동작을 인식하는 비전 AI를 만듭니다.",
+    line="비전 AI를 만들고, 서비스로 완성합니다.",
     chips=["Pose Estimation", "Action Recognition", "Model Serving"],
 )
 
@@ -193,25 +193,25 @@ def header(t):
 # ---------- 대표 프로젝트 카드 ----------
 PROJECTS = [
     dict(slug="body-hero", no="01", emoji="🥊", color="pink", eyebrow="POSE ESTIMATION · GAME",
-         title="Body Hero", badges=["팀장", "졸업작품"],
-         lines=["웹캠 하나로 펀치 · 어퍼컷 · 가드 · 스쿼트를 인식해", "몬스터와 싸우는 2D 복싱 게임입니다."],
+         title="Body Hero", badges=["3인 팀 · 팀장"],
+         lines=["웹캠 하나로 펀치 · 어퍼컷 · 가드 · 스쿼트를 인식하는", "2D 복싱 게임. GPU 없이 실시간으로 동작합니다."],
          tags=["MediaPipe Pose", "1D-CNN", "TensorFlow", "Godot 4.6"],
-         stats=[("99.03", "%", "동작 7가지 분류 정확도"), ("30", "FPS", "GPU 없이 실시간 인식")]),
+         stats=[("99.03", "%", "동작 7가지 분류 · 홀드아웃"), ("11", "ms", "프레임당 처리 · 30 FPS")]),
     dict(slug="store", no="02", emoji="🏪", color="indigo", eyebrow="ACTION RECOGNITION · WEB SERVICE",
-         title="무인 상점 이상행동 인식", badges=["개인 프로젝트"],
-         lines=["CCTV를 가정해 2D 자세 시퀀스로 이상행동 17가지를", "구분하고, Django · FastAPI 웹 서비스로 제공합니다."],
+         title="무인 상점 이상행동 감지", badges=["단독 개발"],
+         lines=["영상 속 사람마다 이상행동 17가지를 구분합니다.", "데이터 · 학습 · 추론 서버 · 웹 서비스까지 한 저장소에."],
          tags=["YOLO11 Pose", "PyTorch", "Django", "FastAPI", "Celery"],
-         stats=[("90.2", "%", "처음 보는 사람(Test) 정확도"), ("4.3", "초", "8초 영상 분석 · RTX 3060")]),
-    dict(slug="beans", no="03", emoji="🌱", color="green", eyebrow="VISION AI · MODEL SERVING",
-         title="콩잎 질병 분류 API", badges=[],
-         lines=["콩잎 사진을 정상 · 각진잎반점병 · 녹병으로 나누는", "ResNet-18 모델을 FastAPI로 서빙합니다."],
-         tags=["PyTorch", "FastAPI", "Celery", "Redis", "PostgreSQL"],
-         stats=[("97.7", "%", "Test 정확도 · 기준선 71.9%"), ("22", "ms", "동기 API 응답 시간")]),
+         stats=[("90.2", "%", "처음 보는 사람 1명 (Test)"), ("4.3", "초", "8초 영상 분석 · RTX 3060")]),
+    dict(slug="coinfloat", no="03", emoji="🪙", color="orange", eyebrow="ANDROID · WEB · REAL-TIME",
+         title="CoinFloat", badges=["운영 중"],
+         lines=["다른 앱 위에 떠 있는 실시간 코인 시세와 차트.", "Android 앱과 웹이 차트 코드 한 벌을 함께 씁니다."],
+         tags=["Kotlin", "Jetpack Compose", "JavaScript", "WebSocket"],
+         stats=[]),
 ]
 
 
 def live_chart(t, c, x, y, w, h):
-    """CoinFloat 오른쪽 칸: 움직이는 시세 선 그림 (실제 가격이 아니라 그림이라 숫자는 넣지 않는다)."""
+    """CoinFloat 카드 오른쪽 칸: 움직이는 시세 선 그림 (실제 가격이 아니라 그림이라 숫자는 넣지 않는다)."""
     vals = [.28, .34, .31, .40, .36, .45, .42, .38, .49, .46, .55, .51, .60, .56, .64, .61, .70, .66, .75, .80]
     x0, x1 = x + 22, x + w - 22
     top, bot = y + 52, y + h - 40
@@ -273,13 +273,20 @@ def project(t, p):
 
 # ---------- 그 밖의 프로젝트 (반쪽 카드 두 장을 나란히) ----------
 OTHERS = [
-    dict(slug="kimchi", emoji="🥬", color="teal", title="조각김치 이물 검출", status="팀원 · 라벨링 · 데이터 검수 · 완료",
+    dict(slug="beans", emoji="🌱", color="green", title="콩잎 질병 분류 API", status="PyTorch · FastAPI · Celery", live=False,
+         lines=["ResNet-18을 미세조정하고 동기 · 비동기", "API로 서빙합니다. 응답 22 ms, 캐시 1.4 ms."],
+         stat=("71.9 → 97.7%", "Test 정확도")),
+    dict(slug="machine-vision", emoji="🔍", color="indigo", title="Machine Vision Pipeline", status="OpenCV · PyTorch · FastAPI",
          live=False,
-         lines=["직접 만든 라벨링 도구로 사진 900장을", "교차검수하고 YOLO11 검출 성능을 높였습니다."],
-         stat=("0.470 → 0.749", "Validation mAP50–95 · Test 0.639")),
-    dict(slug="coinfloat", emoji="🪙", color="orange", title="CoinFloat", status="Android · Web · 운영 중", live=True,
-         lines=["다른 앱 위에 떠 있는 작은 실시간 시세 창.", "직접 쓰면서 계속 고쳐 배포하고 있습니다."],
-         stat=("WebSocket", "실시간 체결 수신 · 자동 재연결")),
+         lines=["제조 외관 검사를 규칙, OCR, 이상 탐지로", "구현하고 실패한 조건까지 기록했습니다."],
+         stat=("92.8%", "이상 탐지 정확도 · MVTec bottle")),
+    dict(slug="keyflow", emoji="⌨️", color="pink", title="KeyFlow", status="Windows · C# · 배포 중", live=True,
+         lines=["키보드 · 마우스 입력을 녹화하고 글자로 고쳐", "반복하는 자동화 도구. 설치가 필요 없습니다."],
+         stat=("122 KB", "실행 파일 하나")),
+    dict(slug="kimchi", emoji="🥬", color="teal", title="조각김치 이물 검출", status="팀 프로젝트 · 라벨링 도구 · 데이터 검수",
+         live=False,
+         lines=["라벨링 도구를 만들어 사진 900장을", "교차검수하고 YOLO11 성능을 높였습니다."],
+         stat=("0.470 → 0.749", "Val mAP50–95 · Test 0.639")),
 ]
 OW = 430
 
@@ -312,9 +319,9 @@ def other(t, o):
 STACK = [
     ("AI · Vision", [("Python", "#3776ab"), ("PyTorch", "#ee4c2c"), ("TensorFlow", "#ff8f00"),
                      ("MediaPipe", "#0097a7"), ("YOLO Pose", "#7b61ff"), ("OpenCV", "#5c3ee8")]),
-    ("Serving", [("FastAPI", "#009688"), ("Celery", "#37814a"), ("Redis", "#dc382d"),
+    ("Serving", [("FastAPI", "#009688"), ("Django", "#0c7a53"), ("Celery", "#37814a"), ("Redis", "#dc382d"),
                  ("PostgreSQL", "#4169e1"), ("Docker", "#2496ed")]),
-    ("App · Game", [("Godot 4", "#478cbf"), ("Kotlin", "#7f52ff"), ("JavaScript", "#e2b800"),
+    ("App · Game", [("Godot 4", "#478cbf"), ("Kotlin", "#7f52ff"), ("C#", "#512bd4"), ("JavaScript", "#e2b800"),
                     ("WebSocket", "#8e8e93")]),
 ]
 
@@ -357,24 +364,16 @@ def icon(kind, color):
     raise ValueError(kind)
 
 
-BUTTONS = [  # 파일 이름, 글자, 아이콘, 종류 (ink 검정 · blue 파랑 · ghost 연회색 메뉴)
+BUTTONS = [  # 파일 이름, 글자, 아이콘, 종류 (ink 검정 · blue 파랑)
     ("github", "GitHub", "github", "ink"),
     ("download", "Download", "download", "blue"),
     ("website", "Website", "globe", "blue"),
     ("home", "byhyesung.com", "globe", "blue"),
     ("email", "hello@byhyesung.com", "mail", "ink"),
-    ("nav-projects", "Projects", None, "ghost"),
-    ("nav-stack", "Tech Stack", None, "ghost"),
 ]
 
 
 def button(t, label, ico, kind):
-    if kind == "ghost":
-        w = round(text_width(label, 16, True) + 40)
-        body = (f'<rect width="{w}" height="40" rx="20" fill="{t["card"]}"/>'
-                f'<text x="{w / 2}" y="26" text-anchor="middle" font-size="16" font-weight="600" '
-                f'fill="{t["text"]}">{escape(label)}</text>')
-        return svg(w, 40, label, body)
     fill, fg = (t["text"], t["card"]) if kind == "ink" else (t["blue"], "#ffffff")
     w = round(18 + 20 + 9 + text_width(label, 16, True) + 20)
     body = f'''<rect width="{w}" height="40" rx="20" fill="{fill}"/>

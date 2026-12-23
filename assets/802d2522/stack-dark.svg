@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 198" width="880" height="198" role="img" aria-label="AI · Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO Pose, OpenCV / Serving: FastAPI, Celery, Redis, PostgreSQL, Docker / App · Game: Godot 4, Kotlin, JavaScript, WebSocket">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 198" width="880" height="198" role="img" aria-label="AI · Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO Pose, OpenCV / Serving: FastAPI, Django, Celery, Redis, PostgreSQL, Docker / App · Game: Godot 4, Kotlin, C#, JavaScript, WebSocket">
 <defs><style>
 .up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
 .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
@@ -40,18 +40,21 @@
 <rect x="160" y="83" width="94" height="32" rx="16" fill="#2c2c2e"/>
 <circle cx="175.5" cy="99.0" r="4" fill="#009688"/>
 <text x="214.2" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">FastAPI</text>
-<rect x="262" y="83" width="80" height="32" rx="16" fill="#2c2c2e"/>
-<circle cx="277.9" cy="99.0" r="4" fill="#37814a"/>
-<text x="309.2" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">Celery</text>
-<rect x="350" y="83" width="72" height="32" rx="16" fill="#2c2c2e"/>
-<circle cx="365.5" cy="99.0" r="4" fill="#dc382d"/>
-<text x="393.2" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">Redis</text>
-<rect x="430" y="83" width="116" height="32" rx="16" fill="#2c2c2e"/>
-<circle cx="445.8" cy="99.0" r="4" fill="#4169e1"/>
-<text x="495.4" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">PostgreSQL</text>
-<rect x="555" y="83" width="83" height="32" rx="16" fill="#2c2c2e"/>
-<circle cx="570.1" cy="99.0" r="4" fill="#2496ed"/>
-<text x="603.1" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">Docker</text>
+<rect x="262" y="83" width="83" height="32" rx="16" fill="#2c2c2e"/>
+<circle cx="277.9" cy="99.0" r="4" fill="#0c7a53"/>
+<text x="311.0" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">Django</text>
+<rect x="354" y="83" width="80" height="32" rx="16" fill="#2c2c2e"/>
+<circle cx="369.0" cy="99.0" r="4" fill="#37814a"/>
+<text x="400.3" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">Celery</text>
+<rect x="441" y="83" width="72" height="32" rx="16" fill="#2c2c2e"/>
+<circle cx="456.6" cy="99.0" r="4" fill="#dc382d"/>
+<text x="484.2" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">Redis</text>
+<rect x="521" y="83" width="116" height="32" rx="16" fill="#2c2c2e"/>
+<circle cx="536.9" cy="99.0" r="4" fill="#4169e1"/>
+<text x="586.5" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">PostgreSQL</text>
+<rect x="646" y="83" width="83" height="32" rx="16" fill="#2c2c2e"/>
+<circle cx="661.2" cy="99.0" r="4" fill="#2496ed"/>
+<text x="694.2" y="103.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">Docker</text>
 </g>
 <rect x="32" y="127" width="816" height="1" fill="#3a3a3c"/>
 <g class="up d3">
@@ -62,12 +65,15 @@
 <rect x="256" y="141" width="76" height="32" rx="16" fill="#2c2c2e"/>
 <circle cx="271.7" cy="157.0" r="4" fill="#7f52ff"/>
 <text x="301.3" y="161.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">Kotlin</text>
-<rect x="340" y="141" width="110" height="32" rx="16" fill="#2c2c2e"/>
-<circle cx="355.8" cy="157.0" r="4" fill="#e2b800"/>
-<text x="402.3" y="161.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">JavaScript</text>
-<rect x="458" y="141" width="106" height="32" rx="16" fill="#2c2c2e"/>
-<circle cx="473.9" cy="157.0" r="4" fill="#8e8e93"/>
-<text x="518.5" y="161.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">WebSocket</text>
+<rect x="340" y="141" width="54" height="32" rx="16" fill="#2c2c2e"/>
+<circle cx="355.8" cy="157.0" r="4" fill="#512bd4"/>
+<text x="374.3" y="161.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">C#</text>
+<rect x="402" y="141" width="110" height="32" rx="16" fill="#2c2c2e"/>
+<circle cx="417.7" cy="157.0" r="4" fill="#e2b800"/>
+<text x="464.3" y="161.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">JavaScript</text>
+<rect x="520" y="141" width="106" height="32" rx="16" fill="#2c2c2e"/>
+<circle cx="535.8" cy="157.0" r="4" fill="#8e8e93"/>
+<text x="580.5" y="161.9" text-anchor="middle" font-size="13.5" font-weight="500" fill="#f5f5f7">WebSocket</text>
 </g>
 </g>
 </svg>
