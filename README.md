@@ -75,7 +75,7 @@
 
 ## More
 
-<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/14486740/other-beans-dark.svg"/><img src="assets/14486740/other-beans-light.svg" width="49.5%" alt="콩잎 질병 분류: Test 정확도 71.9%에서 97.7%로"/></picture></a> <a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/14486740/other-kimchi-dark.svg"/><img src="assets/14486740/other-kimchi-light.svg" width="49.5%" alt="조각김치 이물 검출: Validation mAP50–95 0.470에서 0.749로, 최종 Test 0.639"/></picture></a>
+<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/14486740/other-beans-dark.svg"/><img src="assets/14486740/other-beans-light.svg" width="49%" alt="콩잎 질병 분류: Test 정확도 71.9%에서 97.7%로"/></picture></a> <a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/14486740/other-kimchi-dark.svg"/><img src="assets/14486740/other-kimchi-light.svg" width="49%" alt="조각김치 이물 검출: Validation mAP50–95 0.470에서 0.749로, 최종 Test 0.639"/></picture></a>
 
 [vision-ai-lab](https://github.com/wlgptjd333/vision-ai-lab): 추론 모니터링, 모션캡처 웹, 합성 데이터 등 비전 AI 실험 모음
 
