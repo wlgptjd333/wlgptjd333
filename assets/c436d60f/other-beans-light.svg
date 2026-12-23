@@ -5,6 +5,6 @@
 <text x="40" y="58" font-size="22" font-weight="700" letter-spacing="-.4" fill="#1d1d1f">콩잎 질병 분류</text><text x="40" y="88" font-size="15" fill="#1d1d1f">ResNet-18 미세조정. Test 128장 중 125장을 맞혔습니다.</text><text x="40" y="114" font-size="13" fill="#6e6e73">PyTorch · FastAPI · Celery · Redis</text>
 <text x="488" y="44" font-size="13" font-weight="600" fill="#6e6e73">Test 정확도</text>
 <text x="488" y="78" font-size="13.5" fill="#1d1d1f">출력층만 학습</text><rect x="584" y="68" width="208" height="10" rx="5" fill="#ffffff"/><rect x="584" y="68" width="149.6" height="10" rx="5" fill="#d5d5db"/><text x="840" y="78" text-anchor="end" font-size="13.5" font-weight="600" fill="#6e6e73">71.9%</text>
-<text x="488" y="112" font-size="13.5" fill="#1d1d1f">미세조정</text><rect x="584" y="102" width="208" height="10" rx="5" fill="#ffffff"/><rect x="584" y="102" width="203.2" height="10" rx="5" fill="#0071e3"/><text x="840" y="112" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">97.7%</text>
+<text x="488" y="112" font-size="13.5" fill="#1d1d1f">미세조정</text><rect x="584" y="102" width="208" height="10" rx="5" fill="#ffffff"/><rect x="584" y="102" width="203.2" height="10" rx="5" fill="#0066cc"/><text x="840" y="112" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">97.7%</text>
 </g>
 </svg>

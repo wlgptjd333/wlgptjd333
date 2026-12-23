@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 40" width="145" height="40" role="img" aria-label="Download">
 <defs></defs>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Pretendard Variable', Pretendard, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-<rect width="145" height="40" rx="20" fill="#0a84ff"/>
+<rect width="145" height="40" rx="20" fill="#0066cc"/>
 <g transform="translate(18 10)"><path fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M10 2.5v10.5M5.5 9l4.5 4.5L14.5 9M3.5 17.5h13"/></g>
 <text x="47" y="26" font-size="16" font-weight="600" fill="#ffffff">Download</text>
 </g>

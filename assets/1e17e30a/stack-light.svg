@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 168" width="880" height="168" role="img" aria-label="Vision: Python · PyTorch · TensorFlow · MediaPipe · YOLO · OpenCV / Backend: FastAPI · Django · Celery · Redis · PostgreSQL · Docker / Client: Kotlin · JavaScript · Godot 4 · C# · WebSocket">
-<defs></defs>
-<g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Pretendard Variable', Pretendard, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-<rect width="880" height="168" rx="28" fill="#f5f5f7"/>
-<g><text x="40" y="47" font-size="15" font-weight="700" fill="#0071e3">Vision</text><text x="160" y="47" font-size="16" font-weight="500" fill="#1d1d1f">Python · PyTorch · TensorFlow · MediaPipe · YOLO · OpenCV</text></g>
-<g><text x="40" y="89" font-size="15" font-weight="700" fill="#0071e3">Backend</text><text x="160" y="89" font-size="16" font-weight="500" fill="#1d1d1f">FastAPI · Django · Celery · Redis · PostgreSQL · Docker</text></g>
-<g><text x="40" y="131" font-size="15" font-weight="700" fill="#0071e3">Client</text><text x="160" y="131" font-size="16" font-weight="500" fill="#1d1d1f">Kotlin · JavaScript · Godot 4 · C# · WebSocket</text></g>
-</g>
-</svg>

@@ -13,7 +13,21 @@ N, DUR = len(PTS), f'{len(PTS) / REEL["fps"]:.2f}s'
 J = {j: i for i, j in enumerate(REEL["joints"])}
 STILL = 9  # 움직임을 줄인 화면에서 보여 줄 프레임
 
-INK, DIM, FAINT, CYAN, HOT = "#f5f5f7", "#8e95a3", "#2b3140", "#4cc2ff", "#ff4d6d"
+HOT = "#ff4d6d"
+PALETTES = {
+    "dark": dict(INK="#f5f5f7", DIM="#8e95a3", FAINT="#2b3140", CYAN="#4cc2ff", BG="#07090f", HEAD="#0b0e16",
+                 JOINT="#ffffff", BONE="#e8f7ff", REST="#46506a", GLOW=(.36, .30, .15)),
+    "light": dict(INK="#1d1d1f", DIM="#6e6e73", FAINT="#d9dce5", CYAN="#0066cc", BG="#f5f5f7", HEAD="#ffffff",
+                  JOINT="#12306e", BONE="#1b4fd6", REST="#b9c0d0", GLOW=(.20, .16, .10)),
+}
+
+
+def use(theme):
+    """아래 함수들이 쓰는 색(INK, DIM, …)을 밝은 화면용이나 어두운 화면용으로 바꾼다."""
+    globals().update(PALETTES[theme])
+
+
+use("dark")
 
 
 class Scene:
@@ -105,7 +119,7 @@ def skeleton(s, still):
                       + anim("cy", [f"{p[1]:.1f}" for p in at + at[:1]], still) + "</circle>"
                       for r, o in ((17, .22), (7, 1)))
             + "</g>")
-    head = (f'<circle cx="{heads[STILL][0]:.1f}" cy="{heads[STILL][1]:.1f}" r="{s.scale * .42:.1f}" fill="#0b0e16" '
+    head = (f'<circle cx="{heads[STILL][0]:.1f}" cy="{heads[STILL][1]:.1f}" r="{s.scale * .42:.1f}" fill="{HEAD}" '
             f'stroke="url(#bone)" stroke-width="4">'
             + anim("cx", [f"{p[0]:.1f}" for p in heads + heads[:1]], still)
             + anim("cy", [f"{p[1]:.1f}" for p in heads + heads[:1]], still) + "</circle>")
@@ -116,7 +130,7 @@ def skeleton(s, still):
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <use href="#bn" stroke="{CYAN}" stroke-width="17" opacity=".13"/>
 <g stroke="url(#bone)" stroke-width="5">{moving("bn", lambda f: bones(s, f), still)}</g>
-<g stroke="#ffffff" stroke-width="7.5">{moving("jt", lambda f: joints(s, f), still)}</g>
+<g stroke="{JOINT}" stroke-width="7.5">{moving("jt", lambda f: joints(s, f), still)}</g>
 </g>
 {head}
 {"".join(hands)}'''
@@ -155,7 +169,7 @@ def timeline(x, y, w, row, mono, still):
     run = lambda attr, a, b: "" if still else (
         f'<animate attributeName="{attr}" values="{a};{b}" dur="{DUR}" repeatCount="indefinite"/>')
     return f'''{"".join(names)}
-<path d="{rest}{d}" fill="#46506a" opacity=".6"/>
+<path d="{rest}{d}" fill="{REST}" opacity=".6"/>
 <clipPath id="past"><rect x="{x0}" y="{y - 4}" width="{px - x0:.1f}" height="{row * 7 + 8}">{run("width", 0, span)}</rect></clipPath>
 <path d="{d}" fill="url(#prob)" clip-path="url(#past)"/>
 <rect x="{px:.1f}" y="{y - 4}" width="2" height="{row * 7 + 6}" rx="1" fill="{INK}">{run("x", x0, x + w)}</rect>'''
@@ -164,5 +178,12 @@ def timeline(x, y, w, row, mono, still):
 def defs(w, h):
     return f'''<clipPath id="c"><rect width="{w}" height="{h}" rx="30"/></clipPath>
 <filter id="blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="60"/></filter>
-<linearGradient id="bone" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="320"><stop offset="0" stop-color="#e8f7ff"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
+<linearGradient id="bone" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="320"><stop offset="0" stop-color="{BONE}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
 <linearGradient id="prob" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="{w - 40}" y2="0"><stop offset="0" stop-color="#2997ff"/><stop offset=".55" stop-color="#8f6bff"/><stop offset="1" stop-color="{HOT}"/></linearGradient>'''
+
+
+def backdrop(w, h, spots):
+    """배경과 번지는 빛. spots: 파랑, 보라, 빨강 순서의 (x, y, 반지름)."""
+    glow = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" opacity="{o}"/>'
+                   for (x, y, r), c, o in zip(spots, ("#1c5fff", "#8f3bff", "#ff375f"), GLOW))
+    return f'<rect width="{w}" height="{h}" fill="{BG}"/><g filter="url(#blur)">{glow}</g>'
