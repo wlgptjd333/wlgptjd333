@@ -23,8 +23,9 @@ import numpy as np
 
 CLASSES = ["none", "guard", "punch_l", "punch_r", "upper_l", "upper_r", "squat"]
 # (블록, 기록 이름, 보여 줄 동작, 동작을 보여 줄 최대 길이(초))
-CLIPS = [("combo", "combo-7", ("punch_l", "punch_r"), 2.0), ("angle", "angle-10", ("upper_r",), 0.45),
-         ("cued", "cued-20", ("guard",), 0.6), ("cued", "cued-23", ("upper_l",), 0.45), ("cued", "cued-36", ("squat",), 0.9)]
+# 모델이 앞뒤로 다른 동작과 헷갈리지 않았고 게임도 맞게 판정한 기록만 쓴다
+CLIPS = [("combo", "combo-4", ("punch_l", "punch_r"), 2.0), ("cued", "cued-44", ("upper_r",), 0.45),
+         ("cued", "cued-20", ("guard",), 0.6), ("cued", "cued-18", ("upper_l",), 0.45), ("cued", "cued-36", ("squat",), 0.9)]
 RAW = 30
 PAD = 0.38   # 동작 앞뒤 준비 자세(초)
 BLEND = 5    # 이음매를 겹쳐 잇는 프레임 수(30 FPS 기준)
@@ -124,7 +125,7 @@ def main():
     x = np.array([r["d"] for r in rows], dtype=float)
     cues = {(r["block"], r["idx"]): r for r in csv.DictReader(open(session / "cues.csv"))}
 
-    clips, probs = [], []
+    clips, probs, acts = [], [], []
     for block, name, moves, hold in CLIPS:
         cue = cues[block, name]
         want = [CLASSES.index(m) for m in moves]
@@ -145,6 +146,7 @@ def main():
             prob = np.concatenate([prob[:m], prob[m:m + BLEND] * (1 - u) + prob[m + cut:m + cut + BLEND] * u, prob[m + cut + BLEND:]])
         clips.append(pose)
         probs.append(prob)
+        acts.append(prob * np.isin(np.arange(len(CLASSES)), want))  # 이 기록에서 실제로 한 동작만 남긴 확률
         print(name, moves, round(b - a, 2), "s ->", len(pose), "frames")
 
     # 저장 좌표는 어깨너비로 나눈 값이라 몸을 틀면 온몸이 커진다. 몸통 길이가 늘 1이 되게 다시 맞춘다.
@@ -153,11 +155,11 @@ def main():
         torso = np.convolve(np.pad(torso, 4, "edge"), np.ones(9) / 9, "valid")
         pose = pose / torso[:, None, None] * [1, -1, -DEPTH]  # 위가 +y, 카메라 쪽이 +z
         clips[i] = pose - pose[:, 27:29].mean(1, keepdims=True) * [1, 1, 0]
-    pts, probs = join(clips), join(probs)
+    pts, probs, acts = join(clips), join(probs), join(acts)
     rest = probs[:, 0] > 0.9
     rig = retarget(blur(pts, 1.0), blur(pts, 2.2), rest)
 
-    out = dict(fps=RAW, classes=CLASSES, probs=np.round(probs, 3).tolist(),
+    out = dict(fps=RAW, classes=CLASSES, probs=np.round(probs, 3).tolist(), acts=np.round(acts, 3).tolist(),
                bones=list(rig), rig=np.round(np.stack(list(rig.values()), 1), 4).tolist())
     path = Path(__file__).with_name("pose_reel.json")
     path.write_text(json.dumps(out, separators=(",", ":")))

@@ -30,7 +30,7 @@ A = ap.parse_args()
 
 REEL = json.loads((HERE / "pose_reel.json").read_text())
 RIG = {n: np.array(REEL["rig"])[:, i] for i, n in enumerate(REEL["bones"])}
-PROBS, CLS, N = np.array(REEL["probs"]), REEL["classes"], len(REEL["rig"])
+PROBS, ACTS, CLS, N = np.array(REEL["probs"]), np.array(REEL["acts"]), REEL["classes"], len(REEL["rig"])
 rng = np.random.default_rng(3)
 unit = lambda v: v / np.linalg.norm(v)
 B = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)  # y 위 → z 위
@@ -42,10 +42,10 @@ scene = bpy.context.scene
 
 # ---------- 동작 ----------
 def ease(names, sigma=2.5):
-    """동작 확률을 부드러운 0~1 곡선으로 바꾼다. 처음과 끝도 이어진다."""
-    p = PROBS[:, [CLS.index(n) for n in names]].sum(1)
+    """실제로 한 동작을 부드러운 0~1 곡선으로 바꾼다. 모델이 잠깐 헷갈린 순간에는 끌려가지 않는다."""
+    p = ACTS[:, [CLS.index(n) for n in names]].sum(1)
     k = np.exp(-.5 * (np.arange(-9, 10) / sigma) ** 2)
-    p = np.clip((np.convolve(np.pad(p, 9, "wrap"), k / k.sum(), "valid") - .08) / .6, 0, 1)
+    p = np.clip((np.convolve(np.pad(p, 9, "wrap"), k / k.sum(), "valid") - .15) / .7, 0, 1)
     return p * p * (3 - 2 * p)
 
 
@@ -63,7 +63,6 @@ def basis(right, up):
 
 PUNCH = {"r": ease(["punch_r"]), "l": ease(["punch_l"])}
 UPPER = {"r": ease(["upper_r"]), "l": ease(["upper_l"])}
-ACT = {"r": ease(["punch_r", "upper_r"]), "l": ease(["punch_l", "upper_l"])}
 
 
 def arm_dirs(f, s, chest, head):
@@ -71,7 +70,9 @@ def arm_dirs(f, s, chest, head):
     g = {k: RIG[f"{k}_{s}"][f] for k in ("shoulder", "elbow", "wrist", "grip", "thumb")}
     sign = 1 if s == "r" else -1
     d1, d2 = unit(g["elbow"] - g["shoulder"]), unit(g["wrist"] - g["elbow"])
-    w = .8 * (1 - ACT[s][f])
+    reach = np.clip(((g["wrist"] - g["shoulder"])[2] / .54 - .50) / .28, 0, 1)
+    k = PUNCH[s][f] * reach * reach * (3 - 2 * reach)  # 뻗은 정도. 주먹을 거두면 바로 가드로 돌아온다
+    w = .8 * (1 - max(UPPER[s][f], k))
     lead = .12 if s == "l" else 0  # 앞손은 조금 더 앞에
     base = slerp(chest, head, .55)  # 몸이 돌아도 가드는 얼굴 앞에 남는다
     g1, g2 = base @ unit([.10 * sign, -.86, .46 + lead]), base @ unit([-.36 * sign, .80, .50 + lead])
@@ -80,8 +81,6 @@ def arm_dirs(f, s, chest, head):
     u = .78 * UPPER[s][f] * np.clip((d2[1] - .2) / .5, 0, 1)
     d1, d2 = unit(d1 * (1 - u) + np.array([.10 * sign, -.42, .90]) * u), unit(d2 * (1 - u) + np.array([-.22 * sign, .92, .34]) * u)
     # 뻗는 순간에는 주먹이 상대(카메라)의 얼굴 높이로 곧게 가게 모은다
-    reach = np.clip(((g["wrist"] - g["shoulder"])[2] / .54 - .50) / .28, 0, 1)
-    k = PUNCH[s][f] * reach * reach * (3 - 2 * reach)
     aim_at = unit(np.array([.16, 1.50, 1.45]) - g["shoulder"] - [0, 1.40 - RIG["chest"][f][1], 0])
     d1, d2 = unit(d1 * (1 - .80 * k) + aim_at * .80 * k), unit(d2 * (1 - .92 * k) + aim_at * .92 * k)
     grip = unit(d2 + (g["grip"] - unit(g["wrist"] - g["elbow"])) * .5 * (1 - w) * (1 - k))
@@ -130,9 +129,10 @@ def pose(f):
         # 팔이 짧은 캐릭터라 치는 순간에는 팔을 늘려 뻗는다
         hit, rise = PUNCH[s][f] * np.clip((d2[2] - .3) / .5, 0, 1), UPPER[s][f] * np.clip((d2[1] - .1) / .5, 0, 1)
         long = 1 + 1.25 * hit + .55 * rise
-        d2 = unit(d2 + np.array([sg * .15, -.04, 0]) * hit)  # 얼굴을 가리지 않게 옆으로
+        d2 = unit(d2 + np.array([sg * .26, .03, 0]) * hit)  # 얼굴을 가리지 않게 옆으로
+        d1 = unit(d1 + np.array([sg * .06, .03, 0]) * hit)
         hand = sh + d1 * ARM1 * long + d2 * ARM2 * long + np.array([sg * .085, .085, 0]) * rise
-        hand = hand + chest @ np.array([sg * .050, .022, 0]) * (1 - ACT[s][f])
+        hand = hand + chest @ np.array([sg * .050, .022, 0]) * (1 - max(hit, rise))
         # 머리가 크므로 글러브가 얼굴을 뚫지 않게 바깥으로 민다
         fist = hand + grip * .085
         rel = head.T @ (fist - q["head"])
@@ -382,6 +382,8 @@ def make_head():
         head_put("brim", np.array(br), [f[::-1] for f in grid(len(L_), nb, wrap=False)], M["red2"], solid=.010)
         head_put("button", egg(np.array([0, .302, 0]), np.array([.022, .012, .022]), rows=10, cols=16), grid(10, 16), M["red2"])
     if ROBOT:
+        for i, (y_, r_) in enumerate(((-.232, .072), (-.262, .062))):
+            head_put(f"neck{i}", egg(np.array([0, y_, -.005]), np.array([r_, .030, r_]), 2.6, 14, 28), grid(14, 28), M["joint"])
         w = egg(np.array([0, -.005, .140]), np.array([.222, .165, .090]), 4.0, 34, 48)
         head_put("screen", w, grid(34, 48), M["screen"], uv=front_uv(w, .444, -.170, .160, .15))
         for i, sx in enumerate((-1, 1)):
