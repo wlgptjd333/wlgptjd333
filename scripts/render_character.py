@@ -127,7 +127,11 @@ def pose(f):
     for s, sg in (("r", 1), ("l", -1)):
         d1, d2, grip, thumb = arm_dirs(f, s, chest, head)
         sh = neck + chest @ np.array([sg * SHOULDER, -.045, 0])
-        hand = sh + d1 * ARM1 + d2 * ARM2
+        # 팔이 짧은 캐릭터라 치는 순간에는 팔을 늘려 뻗는다
+        hit, rise = PUNCH[s][f] * np.clip((d2[2] - .3) / .5, 0, 1), UPPER[s][f] * np.clip((d2[1] - .1) / .5, 0, 1)
+        long = 1 + 1.25 * hit + .55 * rise
+        d2 = unit(d2 + np.array([sg * .15, -.04, 0]) * hit)  # 얼굴을 가리지 않게 옆으로
+        hand = sh + d1 * ARM1 * long + d2 * ARM2 * long + np.array([sg * .085, .085, 0]) * rise
         hand = hand + chest @ np.array([sg * .050, .022, 0]) * (1 - ACT[s][f])
         # 머리가 크므로 글러브가 얼굴을 뚫지 않게 바깥으로 민다
         fist = hand + grip * .085
@@ -138,7 +142,7 @@ def pose(f):
             out = rel / rad / max(k, .3)
             out[2] = max(out[2], .35)
             hand = hand + (q["head"] + head @ (unit(out) * rad) - fist)
-        el, hand = solve(sh, hand, ARM1, ARM2, unit(d1 - d2 * .6 + np.array([sg * .4, -.5, 0])))
+        el, hand = solve(sh, hand, ARM1 * long, ARM2 * long, unit(d1 - d2 * .6 + np.array([sg * .4, -.5, 0])))
         q[s] = dict(sh=sh, el=el, hand=hand, grip=grip, thumb=thumb)
         hp = base + pelvis @ np.array([sg * HIP, -.01, 0])
         an = np.array([sg * .125, ANKLE, -.075 * sg])
@@ -169,7 +173,7 @@ def material(name, color, rough=.5, sss=0.0, glow=0.0, metal=0.0, coat=0.0, imag
         mix.inputs[6].default_value = (*color, 1)
         t.links.new(img.outputs["Color"], mix.inputs[7])
         t.links.new(mix.outputs[2], n.inputs["Base Color"])
-        if image == "robot":
+        if image.startswith("robot"):
             t.links.new(img.outputs["Color"], n.inputs["Emission Color"])
             t.links.new(img.outputs["Alpha"], n.inputs["Emission Strength"])
     return m
@@ -247,12 +251,21 @@ def limb(pts, radii, n=20, cap=True):
 # ---------- 캐릭터 ----------
 SKIN, INK, RED, WHITE, CREAM = (.95, .64, .47), (.020, .017, .020), (.70, .030, .022), (.86, .86, .84), (.88, .80, .66)
 LOOK = {
-    "burger": dict(skin=SKIN, shirt=CREAM, pants=(.050, .055, .075), shoe=WHITE, sole=RED, sleeve=True),
+    "burger": dict(skin=SKIN, shirt=CREAM, pants=(.62, .45, .27), shoe=WHITE, sole=RED, sleeve=True),
     "kid": dict(skin=SKIN, shirt=(.10, .16, .36), pants=(.10, .16, .36), shoe=WHITE, sole=RED, sleeve=False),
     "robot": dict(skin=(.80, .82, .86), shirt=(.80, .82, .86), pants=(.045, .05, .065), shoe=(.80, .82, .86), sole=(.05, .055, .07), sleeve=False),
     "tiger": dict(skin=(.90, .36, .055), shirt=(.90, .36, .055), pants=(.055, .10, .26), shoe=(.90, .36, .055), sole=CREAM, sleeve=False),
 }[A.who]
 ROBOT, HUMAN = A.who == "robot", A.who in ("burger", "kid")
+# 모델이 그 순간 인식한 동작에 따라 표정을 바꾼다
+MOOD = {"none": "none", "guard": "guard", "punch_l": "hit", "punch_r": "hit", "upper_l": "hit", "upper_r": "hit", "squat": "squat"}
+SEEN = [CLS[int(p.argmax())] for p in PROBS]
+
+
+def face_name(cls):
+    return {"robot": f"robot_{cls}", "burger": f"burger_{MOOD[cls]}"}.get(A.who, A.who)
+
+
 M = {
     "skin": material("skin", LOOK["skin"], .30 if ROBOT else .55, sss=.12 if HUMAN else 0, coat=.4 if ROBOT else 0),
     "shirt": material("shirt", LOOK["shirt"], .75, image="stripes" if A.who == "burger" else "belly" if A.who == "tiger" else None),
@@ -270,12 +283,14 @@ M = {
     "apron": material("apron", (.045, .05, .07), .8, image="logo"),
     "strap": material("strap", (.045, .05, .07), .8),
     "cap": material("cap", RED, .6, image="logo"),
-    "face": material("face", LOOK["skin"], .50, sss=.12, image=A.who if HUMAN or A.who == "tiger" else None),
+    "face": material("face", LOOK["skin"], .50, sss=.12, image=face_name("none") if not ROBOT else None),
     "ear": material("ear", tuple(c * .88 for c in LOOK["skin"]), .55),
     "ear2": material("ear2", (.80, .42, .36), .6),
-    "screen": material("screen", (.010, .012, .020), .12, coat=1, image="robot" if ROBOT else None),
+    "screen": material("screen", (.010, .012, .020), .12, coat=1, image=face_name("none") if ROBOT else None),
     "led": material("led", (.15, .85, 1), .4, glow=3),
 }
+FACE = M["screen" if ROBOT else "face"].node_tree.nodes["Image Texture"]
+FACES = {c: bpy.data.images.load(str(A.faces / f"{face_name(c)}.png"), check_existing=True) for c in CLS}
 HEADS = []  # 머리 좌표계의 물체들
 
 
@@ -468,6 +483,7 @@ def curve(t, keys):
 
 def show(f):
     q = pose(f)
+    FACE.image = FACES[SEEN[f]]
     fwd = [g[::-1] for g in grid(22, 48)]
     bare = A.who in ("tiger", "robot")
     v, uv = torso(q, -.14, 1.02, 0)
@@ -593,9 +609,9 @@ scene.world.node_tree.nodes["Background"].inputs[0].default_value = (.9, .93, 1,
 scene.world.node_tree.nodes["Background"].inputs[1].default_value = .42
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
 scene.collection.objects.link(cam)
-cam.location = Vector(to_b((.30, .92, 3.6)))
+cam.location = Vector(to_b((.24, .98, 2.7)))
 aim(cam, (0, .755, 0))
-cam.data.lens, cam.data.sensor_width = 78, 36
+cam.data.lens, cam.data.sensor_width = 58, 36
 scene.camera = cam
 
 r = scene.render

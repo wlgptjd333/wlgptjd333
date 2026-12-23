@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="-500 0 1000 1000">
+<!-- 얼굴 그림. 머리 앞에서 비추듯 입힌다 -->
+<defs><g id="eye"><path d="M232 512 L146 556 L232 598" fill="none" stroke="#1d1413" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path id="brow" d="M116 452 Q184 424 258 402" fill="none" stroke="#1d1615" stroke-width="24" stroke-linecap="round"/></defs>
+<ellipse cx="-262" cy="672" rx="62" ry="36" fill="#f0705c" opacity=".42"/><ellipse cx="262" cy="672" rx="62" ry="36" fill="#f0705c" opacity=".42"/>
+<use xlink:href="#eye"/><use xlink:href="#eye" transform="scale(-1 1)"/><use xlink:href="#brow"/><use xlink:href="#brow" transform="scale(-1 1)"/>
+<path d="M-14 648 Q0 660 14 648" fill="none" stroke="#b4553c" stroke-width="11" stroke-linecap="round"/>
+<path d="M-48 734 q24 -22 48 0 t48 0" fill="none" stroke="#7a2a22" stroke-width="14" stroke-linecap="round"/>
+</svg>
