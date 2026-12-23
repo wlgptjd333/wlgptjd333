@@ -1,9 +1,11 @@
-"""프로필 머리 그림, Body Hero README 배너, 사이트 카드를 만든다. 세 그림 모두 같은 3D 복서를 쓴다.
+"""프로필 머리 그림, Body Hero README 배너, 사이트 카드를 만든다. 프로필과 사이트는 로봇, Body Hero는 버거집 직원.
 
-    python3 scripts/render_boxer.py <mpfb2 경로> <프레임 폴더>
+    node scripts/character/to_png.js <PNG 폴더>
+    python3 scripts/render_character.py robot <프레임 폴더>/robot --faces <PNG 폴더>
+    python3 scripts/render_character.py burger <프레임 폴더>/burger --faces <PNG 폴더>
     python3 scripts/render_hero.py <프레임 폴더> [profile|body-hero|site …] [--root 저장소들이 있는 폴더]
 
-복서의 움직임은 실제 플레이 기록, 아래 그래프는 게임에 들어 있는 모델이 같은 순간에 낸 확률이다(pose_reel.json).
+캐릭터의 움직임은 실제 플레이 기록, 그래프와 로봇 얼굴에 뜨는 이름은 게임에 들어 있는 모델이 같은 순간에 낸 확률이다(pose_reel.json).
 좌표가 거울 화면(좌우반전) 기준이라 오른손이 보는 사람의 오른쪽에 있다. 그래서 "mirrored"라고 적는다.
 합성은 Playwright(node), 저장은 Pillow로 한다. 움직이는 WebP와 멈춘 WebP(움직임 줄이기 설정용)를 만든다.
 """
@@ -23,7 +25,7 @@ from make_assets import FONT, MONO, ROOT
 REEL = json.loads(Path(__file__).with_name("pose_reel.json").read_text())
 CLASSES, PROBS = REEL["classes"], REEL["probs"]
 N, DUR = len(PROBS), f'{len(PROBS) / REEL["fps"]:.3f}s'
-STILL = 10  # 움직임을 줄인 화면에서 보여 줄 프레임: 왼손 스트레이트
+STILL = 32  # 움직임을 줄인 화면에서 보여 줄 프레임: 오른손 스트레이트
 
 HOT = "#ff3b2f"
 PALETTES = {
@@ -162,7 +164,8 @@ def build(layout, theme, frames, target, still, step=1):
         print(target, target.stat().st_size // 1024, "KB")
 
 
-QUALITY = 74
+QUALITY = 82
+WHO = {"profile": "robot", "site": "robot", "body-hero": "burger"}
 
 
 def main():
@@ -182,7 +185,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         stem = "header" if kind == "profile" else "pose-replay"
         for theme in PALETTES:
-            build(layout, theme, frames, out / f"{stem}-{theme}.webp", out / f"{stem}-still-{theme}.webp")
+            build(layout, theme, frames / WHO[kind], out / f"{stem}-{theme}.webp", out / f"{stem}-still-{theme}.webp")
         if kind == "profile":
             version = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(out.iterdir()))).hexdigest()[:8]
             for old in out.parent.iterdir():
