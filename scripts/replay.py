@@ -20,8 +20,8 @@ def wrap(w, h, body, label):
 
 
 def body_hero(still):
-    return wrap(880, 440, f'''{H.backdrop(880, 440, [(580, 200, 150), (860, 30, 110), (10, 430, 120)])}
-{H.skeleton(H.Scene(572, 276, 38), still)}
+    return wrap(880, 440, f'''{H.backdrop(880, 440, 572, 170, 310)}
+{H.skeleton(H.Scene(572, 280, 45), still)}
 <text x="46" y="112" font-size="56" font-weight="800" letter-spacing="-1.5" fill="{H.INK}">Body Hero</text>
 <text x="48" y="156" font-size="23" font-weight="600" letter-spacing="-.3" fill="{H.INK}">당신의 주먹이 곧 조이패드.</text>
 <text x="48" y="192" font-size="15.5" fill="{H.DIM}">웹캠 하나로 하는 2D 복싱 게임<tspan x="48" dy="24">GPU 없이 30 FPS 실시간 동작 인식</tspan></text>
@@ -32,8 +32,8 @@ def body_hero(still):
 
 
 def site(still):
-    return wrap(400, 460, f'''{H.backdrop(400, 460, [(210, 190, 130), (400, 10, 90)])}
-{H.skeleton(H.Scene(200, 296, 38), still)}
+    return wrap(400, 460, f'''{H.backdrop(400, 460, 200, 190, 270)}
+{H.skeleton(H.Scene(200, 304, 47), still)}
 <text x="372" y="38" text-anchor="end" font-size="12.5" fill="{H.DIM}">webcam · mirrored · 30 FPS</text>
 {H.label(28, 44, 22, MONO, still)}
 {H.timeline(28, 346, 344, 13, MONO, still)}''', "Recorded Body Hero gameplay: a mirrored 3D skeleton with the class probabilities from the shipped model")
