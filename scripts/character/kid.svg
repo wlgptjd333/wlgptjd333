@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="-500 0 1000 1000">
+<!-- 얼굴 그림. 머리 앞에서 비추듯 입힌다 -->
+<defs><g id="eye"><ellipse cx="188" cy="560" rx="43" ry="60" fill="#1d1413"/><ellipse cx="188" cy="584" rx="29" ry="30" fill="#5a3422"/><circle cx="203" cy="535" r="17" fill="#fff"/><circle cx="174" cy="592" r="8" fill="#fff" opacity=".85"/>
+<path d="M136 518 Q188 474 242 512" fill="none" stroke="#1d1413" stroke-width="13" stroke-linecap="round"/></g>
+<path id="brow" d="M112 462 Q180 428 262 400" fill="none" stroke="#1d1615" stroke-width="24" stroke-linecap="round"/></defs>
+<ellipse cx="-262" cy="672" rx="62" ry="36" fill="#f0705c" opacity=".42"/><ellipse cx="262" cy="672" rx="62" ry="36" fill="#f0705c" opacity=".42"/>
+<use xlink:href="#eye"/><use xlink:href="#eye" transform="translate(-376 0)"/><use xlink:href="#brow"/><use xlink:href="#brow" transform="scale(-1 1)"/>
+<path d="M-14 648 Q0 660 14 648" fill="none" stroke="#b4553c" stroke-width="11" stroke-linecap="round"/>
+<path d="M-46 738 Q4 722 52 738" fill="none" stroke="#7a2a22" stroke-width="14" stroke-linecap="round"/><path d="M196 628 l62 26 M206 660 l40 -34" stroke="#fff" stroke-width="0"/><rect x="214" y="636" width="104" height="36" rx="14" fill="#f6e3c8" transform="rotate(18 266 654)"/>
+</svg>

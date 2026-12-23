@@ -2,7 +2,7 @@
 
     pip install bpy numpy          # Blender 엔진
     pip download anny --no-deps    # 인체 데이터(MakeHuman, CC0). 압축을 풀어 anny/data/mpfb2 경로를 넘긴다
-    python3 scripts/render_boxer.py <mpfb2 경로> <출력 폴더> [시작 끝 간격] [--size 640] [--samples 32]
+    python3 scripts/render_boxer.py <mpfb2 경로> <출력 폴더> [시작 끝 간격] [--size 900] [--samples 32]
 
 관절이 향한 방향과 타이밍은 기록에서 가져오고, 뼈 길이는 인체 모델의 것을 쓴다.
 보기 좋게 다듬은 곳: 쉬는 손의 가드, 펀치가 향하는 높이, 어퍼컷의 팔꿈치 각도(arm_dirs).
@@ -21,7 +21,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("data", type=Path)
 ap.add_argument("out", type=Path)
 ap.add_argument("frames", type=int, nargs="*")
-ap.add_argument("--size", type=int, default=640)
+ap.add_argument("--size", type=int, default=900, help="세로 픽셀")
 ap.add_argument("--samples", type=int, default=32)
 ap.add_argument("--shot", default="hero", choices=["hero", "face"])
 A = ap.parse_args()
@@ -406,11 +406,38 @@ BODY, TIGHTS = FACES["body"], FACES["helper-tights"]
 handy = W[:, [i for i, b in enumerate(BONES) if any(k in b for k in ("hand", "thumb", "index", "middle", "ring", "pinky"))]].sum(1)
 y = V[:, 1] - FLOOR
 knee_y, waist_y = HEAD0["calf_l"][1] - FLOOR, HEAD0["spine_01"][1] - FLOOR + .035
-hem_y = knee_y + .10
+hem_y = knee_y + .085
 flare = np.interp(y, [hem_y, HEAD0["thigh_l"][1] - FLOOR, waist_y], [.030, .016, .006])
 between = lambda faces, lo, hi: [f for f in faces if lo < y[f].mean() < hi and abs(V[f][:, 0]).max() < .30]
 armless = lambda faces: [f for f in faces if W[f][:, [BONES.index(b) for b in ("upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r")]].sum() + handy[f].sum() < .5]
-def cut(faces, lo, hi, drop=0.0):
+
+
+def drape(v, w):
+    """반바지 통: 허벅지 축에서 수평으로 벌려 밑단으로 갈수록 넓어지는 일자 핏을 만든다."""
+    for s_ in "lr":
+        a, b = HEAD0[f"thigh_{s_}"], HEAD0[f"calf_{s_}"]
+        sg = np.sign(a[0])
+        me = v[:, 0] * sg > 0
+        t = np.clip((a[1] - .02 - v[:, 1]) / (a[1] - .02 - (hem_y + FLOOR)), 0, 1)
+        k = np.clip((a[1] - v[:, 1]) / (a[1] - b[1]), 0, 1)[:, None]
+        axis = a + (b - a) * k
+        d = v - axis
+        d[:, 1] = 0
+        rad = np.linalg.norm(d, axis=1, keepdims=True)
+        want = .098 + .022 * t[:, None]  # 원통에 가까운 통
+        out = axis + d / np.maximum(rad, 1e-6) * np.maximum(rad * 1.04, want)
+        m = (t * t * (3 - 2 * t))[:, None] ** .6 * me[:, None]
+        nx = v * (1 - m) + out * m
+        nx[:, 1] = v[:, 1]
+        nx[me, 0] = sg * np.maximum(nx[me, 0] * sg, .003)
+        v[me] = nx[me]
+        # 밑단은 허벅지만 따라간다
+        ti, ci = BONES.index(f"thigh_{s_}"), BONES.index(f"calf_{s_}")
+        w[me, ti] += w[me, ci]
+        w[me, ci] = 0
+
+
+def cut(faces, lo, hi, loose=False):
     """면을 복사해 위아래 경계를 lo, hi 높이로 반듯하게 맞춘다."""
     global V, W, y, flare
     pick = [f for f in armless(faces) if y[f].max() > lo and y[f].min() < hi and abs(V[f][:, 0]).max() < .32]
@@ -418,7 +445,10 @@ def cut(faces, lo, hi, drop=0.0):
     lut = {v: len(V) + i for i, v in enumerate(idx)}
     nv = V[idx].copy()
     nv[:, 1] = np.clip(nv[:, 1], lo + FLOOR, hi + FLOOR)
-    V, W = np.vstack([V, nv]), np.vstack([W, W[idx]])
+    nw = W[idx].copy()
+    if loose:
+        drape(nv, nw)
+    V, W = np.vstack([V, nv]), np.vstack([W, nw])
     y = V[:, 1] - FLOOR
     out = [[lut[i] for i in f] for f in pick]
     ALL_FACES.extend(out)
@@ -426,10 +456,10 @@ def cut(faces, lo, hi, drop=0.0):
 
 
 ALL_FACES = BODY + TIGHTS
-shorts, band = cut(TIGHTS, hem_y, waist_y - .02), cut(TIGHTS, waist_y - .025, waist_y + .022)
-boots, sole = cut(TIGHTS, .012, knee_y * .50), cut(TIGHTS, -.02, .016)
-trim = cut(TIGHTS, hem_y - .002, hem_y + .016)
-flare = np.interp(y, [hem_y, hem_y + .12, HEAD0["thigh_l"][1] - FLOOR, waist_y], [.036, .024, .013, .006])
+shorts, band = cut(TIGHTS, hem_y, waist_y - .02, True), cut(TIGHTS, waist_y - .025, waist_y + .022)
+boots, sole = cut(TIGHTS, .012, knee_y * .46), cut(TIGHTS, -.02, .016)
+trim = cut(TIGHTS, hem_y - .002, hem_y + .020, True)
+flare = np.interp(y, [hem_y, HEAD0["thigh_l"][1] - FLOOR, waist_y], [.004, .012, .006])
 PARTS = [
     Part("body", [f for f in BODY if handy[f].mean() < .75], SKIN, subdiv=1),
     Part("shorts", shorts, CLOTH, push=flare, subdiv=2, solid=.004),
@@ -743,9 +773,9 @@ scene.world.color = (.05, .058, .07)
 
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
 scene.collection.objects.link(cam)
-cam.location = (.34, -2.55, 1.20)
-aim(cam, (0, 0, 1.31))
-cam.data.lens, cam.data.sensor_width = 95, 36
+cam.location = (.36, -3.35, 1.12)
+aim(cam, (0, 0, 1.005))
+cam.data.lens, cam.data.sensor_width = 57, 36
 scene.camera = cam
 if A.shot == "face":
     show(A.frames[0])
@@ -756,7 +786,7 @@ if A.shot == "face":
 
 r = scene.render
 r.engine = "CYCLES"
-r.resolution_x = r.resolution_y = A.size
+r.resolution_x, r.resolution_y = (A.size if A.shot == 'face' else round(A.size * .72)), A.size
 r.film_transparent = True
 r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGBA"
 r.use_persistent_data = True

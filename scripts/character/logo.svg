@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 400 320">
+<!-- 모자와 앞치마에 넣는 버거 그림. 특정 브랜드의 로고가 아니다 -->
+<circle cx="200" cy="160" r="156" fill="#fff6e6"/>
+<path d="M96 148 C96 82 146 54 200 54 S304 82 304 148 Q304 158 294 158 H106 Q96 158 96 148Z" fill="#e8963c"/>
+<path d="M122 122 C132 90 164 76 196 74" fill="none" stroke="#f7bd74" stroke-width="10" stroke-linecap="round"/>
+<g fill="#fff1d2"><ellipse cx="172" cy="104" rx="9" ry="6"/><ellipse cx="212" cy="88" rx="9" ry="6"/><ellipse cx="250" cy="110" rx="9" ry="6"/><ellipse cx="208" cy="124" rx="9" ry="6"/></g>
+<path d="M88 166 H312 Q318 184 300 184 Q288 198 272 184 Q256 198 240 184 Q224 198 208 184 Q192 198 176 184 Q160 198 144 184 Q128 198 114 184 Q84 186 88 166Z" fill="#5fae3f"/>
+<rect x="96" y="194" width="208" height="28" rx="14" fill="#6b3420"/>
+<path d="M130 192 H270 L238 214 L206 192Z" fill="#ffc83d"/>
+<path d="M100 228 H300 V236 Q300 264 272 264 H128 Q100 264 100 236Z" fill="#e8963c"/>
+</svg>
