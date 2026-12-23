@@ -20,7 +20,7 @@ from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser()
-ap.add_argument("who", choices=["burger", "kid", "robot", "tiger"])
+ap.add_argument("who", choices=["robot", "burger"], help="robot: 프로필과 사이트, burger: Body Hero")
 ap.add_argument("out", type=Path)
 ap.add_argument("frames", type=int, nargs="*")
 ap.add_argument("--size", type=int, default=900, help="세로 픽셀")
@@ -252,26 +252,24 @@ def limb(pts, radii, n=20, cap=True):
 SKIN, INK, RED, WHITE, CREAM = (.95, .64, .47), (.020, .017, .020), (.70, .030, .022), (.86, .86, .84), (.88, .80, .66)
 LOOK = {
     "burger": dict(skin=SKIN, shirt=CREAM, pants=(.62, .45, .27), shoe=WHITE, sole=RED, sleeve=True),
-    "kid": dict(skin=SKIN, shirt=(.10, .16, .36), pants=(.10, .16, .36), shoe=WHITE, sole=RED, sleeve=False),
     "robot": dict(skin=(.80, .82, .86), shirt=(.80, .82, .86), pants=(.045, .05, .065), shoe=(.80, .82, .86), sole=(.05, .055, .07), sleeve=False),
-    "tiger": dict(skin=(.90, .36, .055), shirt=(.90, .36, .055), pants=(.055, .10, .26), shoe=(.90, .36, .055), sole=CREAM, sleeve=False),
 }[A.who]
-ROBOT, HUMAN = A.who == "robot", A.who in ("burger", "kid")
+ROBOT, HUMAN = A.who == "robot", A.who == "burger"
 # 모델이 그 순간 인식한 동작에 따라 표정을 바꾼다
 MOOD = {"none": "none", "guard": "guard", "punch_l": "hit", "punch_r": "hit", "upper_l": "hit", "upper_r": "hit", "squat": "squat"}
 SEEN = [CLS[int(p.argmax())] for p in PROBS]
 
 
 def face_name(cls):
-    return {"robot": f"robot_{cls}", "burger": f"burger_{MOOD[cls]}"}.get(A.who, A.who)
+    return f"robot_{cls}" if ROBOT else f"burger_{MOOD[cls]}"
 
 
 M = {
     "skin": material("skin", LOOK["skin"], .30 if ROBOT else .55, sss=.12 if HUMAN else 0, coat=.4 if ROBOT else 0),
-    "shirt": material("shirt", LOOK["shirt"], .75, image="stripes" if A.who == "burger" else "belly" if A.who == "tiger" else None),
+    "shirt": material("shirt", LOOK["shirt"], .75, image="stripes" if HUMAN else None),
     "sleeve": material("sleeve", RED if A.who == "burger" else LOOK["shirt"], .75),
     "pants": material("pants", LOOK["pants"], .75),
-    "band": material("band", RED if A.who != "kid" else WHITE, .6),
+    "band": material("band", RED, .6),
     "shoe": material("shoe", LOOK["shoe"], .45),
     "sole": material("sole", LOOK["sole"], .6),
     "glove": material("glove", RED, .28, coat=.6),
@@ -285,7 +283,6 @@ M = {
     "cap": material("cap", RED, .6, image="logo"),
     "face": material("face", LOOK["skin"], .50, sss=.12, image=face_name("none") if not ROBOT else None),
     "ear": material("ear", tuple(c * .88 for c in LOOK["skin"]), .55),
-    "ear2": material("ear2", (.80, .42, .36), .6),
     "screen": material("screen", (.010, .012, .020), .12, coat=1, image=face_name("none") if ROBOT else None),
     "led": material("led", (.15, .85, 1), .4, glow=3),
 }
@@ -349,7 +346,7 @@ def make_head():
     if HUMAN:
         for i, sx in enumerate((-1, 1)):
             head_put(f"ear{i}", egg(np.array([sx * .246, -.035, -.012]), np.array([.022, .044, .034]), rows=14, cols=18), grid(14, 18), M["ear"])
-        shell("sides", [(0, .15 if A.who == 'kid' else .09), (40, .14 if A.who == 'kid' else .08), (58, .05), (72, -.01), (84, -.045), (92, .0), (104, .0), (122, -.10), (180, -.15)], .022, M["hair"])
+        shell("sides", [(0, .09), (40, .08), (58, .05), (72, -.01), (84, -.045), (92, .0), (104, .0), (122, -.10), (180, -.15)], .022, M["hair"])
     if A.who == "burger":
         for i, (a, b, l, w, bd) in enumerate((
             ((.055, .110, .20), (-.110, .050, .21), .006, .034, (0, .012, 0)), ((.045, .110, .21), (-.030, .062, .23), .005, .028, (-.01, .01, 0)),
@@ -384,16 +381,6 @@ def make_head():
         nb = len(A_)
         head_put("brim", np.array(br), [f[::-1] for f in grid(len(L_), nb, wrap=False)], M["red2"], solid=.010)
         head_put("button", egg(np.array([0, .302, 0]), np.array([.022, .012, .022]), rows=10, cols=16), grid(10, 16), M["red2"])
-    if A.who == "kid":
-        # 위로 살짝 세워 넘긴 머리와 머리띠
-        for i, q in enumerate(np.linspace(0, 1, 7)):
-            lock(f"top{i}", (.07 - .02 * q, .17 + .06 * min(1, 2 * q), .165 - .30 * q), (-.20, .115 + .02 * math.sin(math.pi * q), .115 - .23 * q), .075 - .025 * q, .062, (0, .10, .02))
-            lock(f"right{i}", (.07 - .02 * q, .17 + .06 * min(1, 2 * q), .165 - .30 * q), (.215, .12, .10 - .21 * q), .038, .052, (0, .05, .01))
-        for i, (a, b) in enumerate((((.06, .19, .16), (-.095, .125, .205)), ((.05, .19, .16), (-.155, .110, .175)), ((.06, .19, .16), (.02, .135, .225)))):
-            lock(f"fr{i}", a, b, .045, .036, (-.02, .04, .02), tip=.02)
-        pts = np.array([on([math.sin(a) * .24, .085 - .03 * (1 - math.cos(a)) / 2, math.cos(a) * .24], .020) for a in np.linspace(0, math.tau, 48, False)])
-        ring = np.vstack([pts * [1 + o, 1, 1 + o] + [0, h, 0] for h, o in ((-.022, 0), (-.018, .02), (.018, .02), (.022, 0))])
-        head_put("headband", ring, grid(4, 48, caps=False), M["red"])
     if ROBOT:
         w = egg(np.array([0, -.005, .140]), np.array([.222, .165, .090]), 4.0, 34, 48)
         head_put("screen", w, grid(34, 48), M["screen"], uv=front_uv(w, .444, -.170, .160, .15))
@@ -403,14 +390,6 @@ def make_head():
         p, f_ = limb([(0, .20, 0), (0, .25, 0), (0, .29, 0)], [.010, .008, .008])
         head_put("ant", p, f_, M["joint"])
         head_put("tip", egg(np.array([0, .305, 0]), np.array([.026] * 3), rows=14, cols=20), grid(14, 20), M["red"])
-    if A.who == "tiger":
-        for i, sx in enumerate((-1, 1)):
-            tilt = np.array([[math.cos(.5), sx * math.sin(.5), 0], [-sx * math.sin(.5), math.cos(.5), 0], [0, 0, 1]])
-            head_put(f"ear{i}", egg(np.array([sx * .175, .205, -.01]), np.array([.072, .080, .034]), 2.1, 18, 28, tilt), grid(18, 28), M["skin"])
-            head_put(f"in{i}", egg(np.array([sx * .175, .203, .016]), np.array([.045, .052, .020]), 2.1, 16, 24, tilt), grid(16, 24), M["ear2"])
-            head_put(f"muz{i}", egg(np.array([sx * .038, -.090, .205]), np.array([.056, .044, .040]), rows=18, cols=26), grid(18, 26), M["cuff"])
-        head_put("nose", egg(np.array([0, -.058, .244]), np.array([.026, .018, .016]), 2.4, 14, 20), grid(14, 20), M["hair"])
-        pts = [(0, -.098, .238), (0, -.112, .240), (0, -.124, .236)]
 
 
 make_head()
@@ -484,13 +463,8 @@ def curve(t, keys):
 def show(f):
     q = pose(f)
     FACE.image = FACES[SEEN[f]]
-    fwd = [g[::-1] for g in grid(22, 48)]
-    bare = A.who in ("tiger", "robot")
     v, uv = torso(q, -.14, 1.02, 0)
-    put("torso", v, [g[::-1] for g in grid(22, 48)], M["shirt" if A.who in ("burger", "tiger") else "skin"], uv=uv)
-    if A.who == "kid":
-        v, uv = torso(q, -.05, .90, .008)
-        put("tank", v, [g[::-1] for g in grid(22, 48, caps=False)], M["shirt"], solid=.004)
+    put("torso", v, [g[::-1] for g in grid(22, 48)], M["shirt" if HUMAN else "skin"], uv=uv)
     v, _ = torso(q, -.145, .16, .012, 12)
     put("hips", v, [g[::-1] for g in grid(12, 48)], M["pants"])
     v, _ = torso(q, .10, .20, .017, 5)
@@ -528,9 +502,6 @@ def show(f):
             a, b = p["knee"] + (p["ankle"] - p["knee"]) * .25, p["knee"] + (p["ankle"] - p["knee"]) * .95
             v, fc = limb([a, b], [.052, .060])
             put(f"shin{s}", v, fc, M["skin"])
-        elif A.who == "kid":
-            v, fc = limb([p["ankle"] + (p["knee"] - p["ankle"]) * x for x in (0, .15, .30)], [.060, .060, .061], cap=False)
-            put(f"sock{s}", v, fc, M["cuff"], solid=.004)
         t = math.radians(p["toe"])
         R = np.array([[math.cos(t), 0, math.sin(t)], [0, 1, 0], [-math.sin(t), 0, math.cos(t)]])
         c = np.array([p["ankle"][0], 0, p["ankle"][2]])
@@ -574,11 +545,6 @@ def show(f):
             put(f"strap{i}", v, fc, M["strap"])
         v, _ = torso(q, .93, 1.0, .010, 4)
         put("collar", v, [g[::-1] for g in grid(4, 48, caps=False)], M["sleeve"], solid=.006)
-    if A.who == "tiger":
-        b = q["pelvis"] + q["R_pelvis"] @ np.array([0, .0, -.11])
-        v, fc = limb(np.array([b, b + [.10, -.06, -.08], b + [.20, .0, -.10], b + [.26, .12, -.08], b + [.24, .20, -.06]]), [.026, .028, .028, .028, .028])
-        put("tail", v, fc, M["skin"])
-        put("tailtip", egg(b + np.array([.236, .215, -.056]), np.array([.034, .042, .034]), rows=14, cols=20), grid(14, 20), M["hair"])
     T = np.eye(4)
     T[:3, :3], T[:3, 3] = B @ q["R_head"] @ B.T, to_b(q["head"])
     for o in HEADS:
