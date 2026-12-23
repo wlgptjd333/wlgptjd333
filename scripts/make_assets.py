@@ -3,7 +3,7 @@
     python3 scripts/make_assets.py
 
 - 머리 그림: scripts/hero.py가 Body Hero 실제 플레이 기록(scripts/pose_reel.json)을 재생한다.
-- 카드: 실제 제품 화면(scripts/shots)과 측정값. 숫자는 각 프로젝트 저장소 README에 적힌 값만 쓴다.
+- 카드: scripts/make_shots.py가 프로젝트 원본에서 만든 그림(scripts/shots)과 측정값. 숫자는 각 프로젝트 저장소 README에 적힌 값만 쓴다.
 
 assets/<내용 해시>/ 아래에 이미지마다 -light.svg, -dark.svg 두 개씩 만들고 README의 이미지 경로도 함께 바꾼다.
 SVG를 직접 고치지 말고 이 파일의 문구와 숫자를 고친다.
@@ -27,9 +27,9 @@ MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 THEMES = {
     "light": dict(card="#f5f5f7", tile="#ffffff", text="#1d1d1f", muted="#6e6e73", blue="#0071e3",
-                  track="#d5d5db", line="#dcdce1", edge="#000000", edge_op=.10, shadow=.16),
+                  track="#d5d5db", line="#dcdce1"),
     "dark": dict(card="#161a22", tile="#222834", text="#f5f5f7", muted="#9aa1ad", blue="#0a84ff",
-                 track="#434b5a", line="#2a303c", edge="#ffffff", edge_op=.12, shadow=.5),
+                 track="#434b5a", line="#2a303c"),
 }
 
 
@@ -111,45 +111,31 @@ PROJECTS = [
          lines=["카메라 영상에서 사람별 행동 17가지를 구분하고", "기록과 통계까지 보여 주는 웹 서비스."],
          tags="YOLO11 Pose · PyTorch · Django · FastAPI · Celery",
          stats=[("90.2", "%", "처음 보는 사람"), ("4.3", "초", "8초 영상 분석"), ("44", "개", "CI 단위 테스트")],
-         view="window"),
-    dict(slug="coinfloat", eyebrow="ANDROID · WEB · LIVE", title="CoinFloat", role="개인 · 운영 중",
-         lines=["다른 앱 위에 떠 있는 실시간 시세와", "앱과 웹이 함께 쓰는 고급 차트."],
-         tags="Kotlin · Compose · JavaScript · WebSocket",
-         stats=[("350+", "", "릴리스 태그"), ("0", "대", "자체 서버"), ("5", "곳", "체결 수신 거래소")],
-         view="phone"),
-    dict(slug="keyflow", eyebrow="WINDOWS · DEVELOPER TOOL", title="KeyFlow", role="개인 · 배포 중",
-         lines=["키보드와 마우스 입력을 녹화하고", "글자로 고쳐 반복하는 자동화 도구."],
-         tags="C# · WinForms · Win32 Hook · Template Matching",
-         stats=[("약 100", "KB", "실행 파일 하나"), ("0", "개", "설치할 의존성"), ("MIT", "", "오픈소스")],
-         view="app"),
+         view="poses"),
 ]
 H = 312
 
 
-def visual(t, p):
-    """카드 오른쪽의 실제 제품 화면. 오른쪽과 아래로 흘러 나가게 자른다."""
-    src = shot(p["slug"])
-    frame = (f'fill="none" stroke="{t["edge"]}" stroke-opacity="{t["edge_op"]}"')
+POSES = [("push", "밀치기", "폭력"), ("sit", "바닥에 앉기", "장시간 머묾"), ("fall", "뒤로 넘어지기", "응급")]
+
+
+def visual(t, p, theme):
+    """카드 오른쪽 그림."""
     if p["view"] == "cover":
-        return (f'<image href="{src}" x="440" y="0" width="440" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
-                f'<rect x="439" y="0" width="150" height="{H}" fill="url(#fade)"/>')
-    if p["view"] == "app":  # 화면 캡처에 창 제목줄이 이미 있다
-        return (f'<clipPath id="app"><rect x="484" y="44" width="480" height="363" rx="12"/></clipPath>'
-                f'<g><rect x="484" y="44" width="480" height="363" rx="12" fill="#0b0d12" filter="url(#sh)"/>'
-                f'<image href="{src}" x="484" y="44" width="480" height="363" clip-path="url(#app)"/>'
-                f'<rect x="484.5" y="44.5" width="479" height="362" rx="11.5" {frame}/></g>')
-    if p["view"] == "window":
-        return (f'<g><rect x="484" y="38" width="430" height="420" rx="14" fill="{t["tile"]}" filter="url(#sh)"/>'
-                f'<g fill="{t["track"]}"><circle cx="502" cy="53" r="4"/><circle cx="516" cy="53" r="4"/><circle cx="530" cy="53" r="4"/></g>'
-                f'<image href="{src}" x="484" y="68" width="430" height="405"/>'
-                f'<rect x="484.5" y="38.5" width="429" height="419" rx="13.5" {frame}/></g>')
-    return (f'<g><rect x="562" y="30" width="236" height="440" rx="30" fill="#0b0d12" filter="url(#sh)"/>'
-            f'<clipPath id="ph"><rect x="570" y="38" width="220" height="424" rx="23"/></clipPath>'
-            f'<image href="{src}" x="570" y="42" width="220" height="412" clip-path="url(#ph)"/>'
-            f'<rect x="562.5" y="30.5" width="235" height="439" rx="29.5" {frame}/></g>')
+        return (f'<image href="{shot(p["slug"])}" x="400" y="0" width="480" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
+                f'<rect x="399" y="0" width="170" height="{H}" fill="url(#fade)"/>')
+    out = []  # 동작마다 왼쪽에서 오른쪽으로 시간 순서인 관절 그림 네 개
+    for i, (name, action, kind) in enumerate(POSES):
+        y = 24 + i * 90
+        out.append(f'<text x="488" y="{y + 14}" font-size="12.5" font-weight="600" fill="{t["text"]}">{action}'
+                   f'<tspan x="488" dy="18" font-weight="400" fill="{t["muted"]}">{kind}</tspan></text>'
+                   f'<image href="{shot(f"store-{name}-{theme}")}" x="556" y="{y - 5}" width="284" height="85"/>')
+        if i:
+            out.append(f'<rect x="488" y="{y - 8}" width="352" height="1" fill="{t["line"]}"/>')
+    return "".join(out)
 
 
-def project(t, p):
+def project(t, p, theme):
     stats, x = [], 40
     for v, u, label in p["stats"]:
         stats.append(big(v, u, 27, t["text"], x, 246)
@@ -159,7 +145,7 @@ def project(t, p):
     role = (f'<text x="{tx:.0f}" y="92" font-size="13.5" font-weight="500" fill="{t["muted"]}">{escape(p["role"])}</text>')
     body = f'''<g clip-path="url(#c)">
 <rect width="{W}" height="{H}" fill="{t["card"]}"/>
-{visual(t, p)}
+{visual(t, p, theme)}
 </g>
 <g>
 <text x="40" y="52" font-size="12" font-weight="700" letter-spacing="1.2" fill="{t["blue"]}">{escape(p["eyebrow"])}</text>
@@ -171,8 +157,7 @@ def project(t, p):
 {"".join(stats)}
 </g>'''
     defs = f'''<clipPath id="c"><rect width="{W}" height="{H}" rx="28"/></clipPath>
-<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{t["card"]}"/><stop offset="1" stop-color="{t["card"]}" stop-opacity="0"/></linearGradient>
-<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="{t["shadow"]}"/></filter>'''
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{t["card"]}"/><stop offset="1" stop-color="{t["card"]}" stop-opacity="0"/></linearGradient>'''
     nums = ", ".join(f"{label} {v}{u}" for v, u, label in p["stats"])
     return svg(W, H, f'{p["title"]} ({p["role"]}): {" ".join(p["lines"])} {nums}', body, defs)
 
@@ -260,7 +245,6 @@ def icon(kind, color):
 BUTTONS = [  # 파일 이름, 글자, 아이콘, 종류 (ink 검정 · blue 파랑 · ghost 연회색)
     ("code", "Code", "github", "ghost"),
     ("download", "Download", "download", "blue"),
-    ("live", "Open web app", "globe", "blue"),
     ("home", "byhyesung.com", "globe", "blue"),
     ("email", "hello@byhyesung.com", "mail", "ink"),
 ]
@@ -280,7 +264,7 @@ def main():
     for name, t in THEMES.items():
         files[f"stack-{name}.svg"] = stack(t)
         for p in PROJECTS:
-            files[f"project-{p['slug']}-{name}.svg"] = project(t, p)
+            files[f"project-{p['slug']}-{name}.svg"] = project(t, p, name)
         for o in OTHERS:
             files[f"other-{o['slug']}-{name}.svg"] = other(t, o)
         for slug, *rest in BUTTONS:
