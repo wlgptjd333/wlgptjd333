@@ -168,6 +168,30 @@ QUALITY = 82
 WHO = {"profile": "robot", "site": "robot", "body-hero": "burger"}
 
 
+def digest(files):
+    return hashlib.sha256(b"".join(p.read_bytes() for p in sorted(files))).hexdigest()[:8]
+
+
+def rewrite(path, pattern, new):
+    t = path.read_text(encoding="utf-8")
+    t, n = re.subn(pattern, new, t)
+    if not n:
+        raise SystemExit(f"{path}에서 그림 경로를 찾지 못함")
+    path.write_text(t, encoding="utf-8")
+
+
+def stamp(folder, page):
+    """그림 이름에 내용의 해시를 넣고 쓰는 쪽의 경로도 바꾼다. 이름이 같으면 브라우저가 예전 그림을 계속 보여 준다."""
+    new = [p for p in folder.glob("pose-replay-*.webp") if re.fullmatch(r"pose-replay-(still-)?(dark|light)", p.stem)]
+    version = digest(new)
+    for old in folder.glob("pose-replay-*.webp"):
+        if old not in new:
+            old.unlink()
+    for p in new:
+        p.rename(folder / p.name.replace("pose-replay-", f"pose-replay-{version}-"))
+    rewrite(page, r"pose-replay-(?:[0-9a-f]{8}-)?(?=still-|dark|light|')", f"pose-replay-{version}-")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("frames", type=Path)
@@ -187,14 +211,14 @@ def main():
         for theme in PALETTES:
             build(layout, theme, frames / WHO[kind], out / f"{stem}-{theme}.webp", out / f"{stem}-still-{theme}.webp")
         if kind == "profile":
-            version = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(out.iterdir()))).hexdigest()[:8]
+            version = digest(out.iterdir())
             for old in out.parent.iterdir():
                 if old != out:
                     shutil.rmtree(old)
             out.rename(out.parent / version)
-            readme = ROOT / "README.md"
-            t = readme.read_text(encoding="utf-8")
-            readme.write_text(re.sub(r"(?:assets|hero)/[0-9a-f]{8}/(header[a-z-]*)\.(?:svg|webp)", rf"hero/{version}/\1.webp", t), encoding="utf-8")
+            rewrite(ROOT / "README.md", r"hero/[0-9a-f]{8}/(?=header)", f"hero/{version}/")
+        else:
+            stamp(out, a.root / {"body-hero": "body-hero/README.md", "site": "wlgptjd333.github.io/_includes/pose-card.html"}[kind])
 
 
 if __name__ == "__main__":
