@@ -1,7 +1,7 @@
 """실제 플레이 기록 재생 그림을 다른 저장소용 크기로 만든다. 뼈대와 확률은 머리 그림과 같다(hero.py).
 
-사용: python3 scripts/replay.py body-hero <저장소 경로>   → docs/images/pose-replay{,-still}.svg
-      python3 scripts/replay.py site <저장소 경로>        → assets/img/pose-replay{,-still}.svg
+사용: python3 scripts/replay.py body-hero <저장소 경로>   → docs/images/pose-replay{,-still}-{light,dark}.svg
+      python3 scripts/replay.py site <저장소 경로>        → assets/img/pose-replay{,-still}-{light,dark}.svg
 """
 import sys
 from pathlib import Path
@@ -14,14 +14,13 @@ def wrap(w, h, body, label):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}">
 <!-- 생성 코드: github.com/wlgptjd333/wlgptjd333 scripts/replay.py -->
 <defs>{H.defs(w, h)}</defs><g font-family="{FONT}" clip-path="url(#c)">
-<rect width="{w}" height="{h}" fill="#07090f"/>
 {body}
 </g></svg>
 '''
 
 
 def body_hero(still):
-    return wrap(880, 440, f'''<g filter="url(#blur)"><circle cx="580" cy="200" r="150" fill="#1c5fff" opacity=".36"/><circle cx="860" cy="30" r="110" fill="#8f3bff" opacity=".3"/><circle cx="10" cy="430" r="120" fill="#ff375f" opacity=".15"/></g>
+    return wrap(880, 440, f'''{H.backdrop(880, 440, [(580, 200, 150), (860, 30, 110), (10, 430, 120)])}
 {H.skeleton(H.Scene(572, 276, 38), still)}
 <text x="46" y="112" font-size="56" font-weight="800" letter-spacing="-1.5" fill="{H.INK}">Body Hero</text>
 <text x="48" y="156" font-size="23" font-weight="600" letter-spacing="-.3" fill="{H.INK}">당신의 주먹이 곧 조이패드.</text>
@@ -33,7 +32,7 @@ def body_hero(still):
 
 
 def site(still):
-    return wrap(400, 460, f'''<g filter="url(#blur)"><circle cx="210" cy="190" r="130" fill="#1c5fff" opacity=".4"/><circle cx="400" cy="10" r="90" fill="#8f3bff" opacity=".32"/></g>
+    return wrap(400, 460, f'''{H.backdrop(400, 460, [(210, 190, 130), (400, 10, 90)])}
 {H.skeleton(H.Scene(200, 296, 38), still)}
 <text x="372" y="38" text-anchor="end" font-size="12.5" fill="{H.DIM}">webcam · mirrored · 30 FPS</text>
 {H.label(28, 44, 22, MONO, still)}
@@ -44,5 +43,8 @@ if __name__ == "__main__":
     kind, root = sys.argv[1], Path(sys.argv[2])
     make, folder = {"body-hero": (body_hero, "docs/images"), "site": (site, "assets/img")}[kind]
     (root / folder).mkdir(parents=True, exist_ok=True)
-    for still in (False, True):
-        (root / folder / f"pose-replay{'-still' if still else ''}.svg").write_text(make(still), encoding="utf-8")
+    for theme in H.PALETTES:
+        H.use(theme)
+        for still in (False, True):
+            name = f"pose-replay{'-still' if still else ''}-{theme}.svg"
+            (root / folder / name).write_text(make(still), encoding="utf-8")

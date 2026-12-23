@@ -26,7 +26,7 @@ FONT = ("-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Pretendard Variab
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 THEMES = {
-    "light": dict(card="#f5f5f7", tile="#ffffff", text="#1d1d1f", muted="#6e6e73", blue="#0071e3",
+    "light": dict(card="#f5f5f7", tile="#ffffff", text="#1d1d1f", muted="#6e6e73", blue="#0066cc",
                   track="#d5d5db", line="#dcdce1"),
     "dark": dict(card="#161a22", tile="#222834", text="#f5f5f7", muted="#9aa1ad", blue="#0a84ff",
                  track="#434b5a", line="#2a303c"),
@@ -79,12 +79,12 @@ HEAD = dict(
 )
 
 
-def header(still=False):
+def header(theme, still=False):
+    hero.use(theme)
     h = 480
     s = hero.Scene(572, 316, 43)
     body = f'''<g clip-path="url(#c)">
-<rect width="{W}" height="{h}" fill="#07090f"/>
-<g filter="url(#blur)"><circle cx="580" cy="230" r="150" fill="#1c5fff" opacity=".36"/><circle cx="860" cy="30" r="110" fill="#8f3bff" opacity=".3"/><circle cx="10" cy="470" r="120" fill="#ff375f" opacity=".15"/></g>
+{hero.backdrop(W, h, [(580, 230, 150), (860, 30, 110), (10, 470, 120)])}
 {hero.skeleton(s, still)}
 <text x="48" y="70" font-size="13" font-weight="600" letter-spacing="3" fill="{hero.CYAN}">{HEAD["en"]}</text>
 <text x="45" y="140" font-size="64" font-weight="800" letter-spacing="-1.5" fill="{hero.INK}">{HEAD["name"]}</text>
@@ -255,7 +255,7 @@ BUTTONS = [  # 파일 이름, 글자, 아이콘, 종류 (ink 검정 · blue 파�
 
 
 def button(t, label, ico, kind):
-    fill, fg = {"ink": (t["text"], t["card"]), "blue": (t["blue"], "#ffffff"), "ghost": (t["card"], t["text"])}[kind]
+    fill, fg = {"ink": (t["text"], t["card"]), "blue": ("#0066cc", "#ffffff"), "ghost": (t["card"], t["text"])}[kind]
     w = round(18 + 20 + 9 + text_width(label, 16, True) + 26)
     body = f'''<rect width="{w}" height="40" rx="20" fill="{fill}"/>
 <g transform="translate(18 10)">{icon(ico, fg)}</g>
@@ -264,8 +264,10 @@ def button(t, label, ico, kind):
 
 
 def main():
-    files = {"header.svg": header(), "header-still.svg": header(still=True)}
+    files = {}
     for name, t in THEMES.items():
+        files[f"header-{name}.svg"] = header(name)
+        files[f"header-still-{name}.svg"] = header(name, still=True)
         files[f"stack-{name}.svg"] = stack(t)
         for p in PROJECTS:
             files[f"project-{p['slug']}-{name}.svg"] = project(t, p, name)
