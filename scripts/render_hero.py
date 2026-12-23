@@ -96,41 +96,46 @@ CAM = "webcam · mirrored · 30 FPS"
 PIPE = "MediaPipe Pose → 1D-CNN → 7 classes"
 
 
-# 그림마다: 크기, 복서 상자(가운데 x, 위 y, 한 변), 글자
+REC = "Body Hero 실제 플레이 기록"
+
+
+# 그림마다: 크기, 캐릭터 상자(가운데 x, 위 y, 높이), 글자
 def profile():
-    return (880, 480), (588, 0, 336), "".join((
-        text(48, 70, 13, "HYESUNG JI", DIM, 600, 'letter-spacing="3"'),
-        text(45, 140, 64, "지혜성", INK, 800, 'letter-spacing="-1.5"'),
-        text(48, 198, 27, '카메라 속 움직임을 읽는<tspan x="48" dy="37">AI를 만듭니다.</tspan>', INK, 600, 'letter-spacing="-.5"'),
-        text(48, 275, 16, '데이터 수집과 모델 학습부터<tspan x="48" dy="24">서빙과 배포까지 직접 합니다.</tspan>', DIM),
-        text(832, 70, 12.5, CAM, DIM, 400, END), label(832, 102, 25, MONO, False, "end"),
-        text(48, 356, 12, "Body Hero 실제 플레이 기록" + f'<tspan dx="10" font-weight="400" fill="{DIM}">{PIPE}</tspan>', INK, 600),
-        text(832, 356, 12, "19,783 params · 약 11 ms/frame · CPU only", DIM, 400, END),
-        timeline(48, 370, 784, 13, MONO, False)))
+    return (880, 480), (672, -4, 474), "".join((
+        text(48, 62, 13, "HYESUNG JI", DIM, 600, 'letter-spacing="3"'),
+        text(45, 126, 60, "지혜성", INK, 800, 'letter-spacing="-1.5"'),
+        text(48, 176, 25, '카메라 속 움직임을 읽는<tspan x="48" dy="34">AI를 만듭니다.</tspan>', INK, 600, 'letter-spacing="-.5"'),
+        text(48, 244, 15.5, '데이터 수집과 모델 학습부터 서빙과 배포까지 직접 합니다.', DIM),
+        label(48, 312, 23, MONO, False), text(478, 312, 12, CAM, DIM, 400, END),
+        timeline(48, 328, 430, 12.5, MONO, False),
+        text(48, 440, 11.5, REC + f'<tspan dx="8" font-weight="400" fill="{DIM}">{PIPE}</tspan>', INK, 600)))
 
 
 def body_hero():
-    return (880, 440), (588, 0, 298), "".join((
-        text(46, 112, 56, "Body Hero", INK, 800, 'letter-spacing="-1.5"'),
-        text(48, 156, 23, "당신의 주먹이 곧 컨트롤러.", INK, 600, 'letter-spacing="-.3"'),
-        text(48, 192, 15.5, '웹캠 하나로 하는 2D 복싱 게임<tspan x="48" dy="24">GPU 없이 30 FPS 실시간 동작 인식</tspan>', DIM),
-        text(832, 62, 12.5, CAM, DIM, 400, END), label(832, 94, 25, MONO, False, "end"),
-        text(48, 318, 12, "실제 플레이 기록" + f'<tspan dx="10" font-weight="400" fill="{DIM}">{PIPE}</tspan>', INK, 600),
-        timeline(48, 331, 784, 13, MONO, False)))
+    return (880, 440), (672, -4, 434), "".join((
+        text(46, 96, 56, "Body Hero", INK, 800, 'letter-spacing="-1.5"'),
+        text(48, 140, 23, "당신의 주먹이 곧 컨트롤러.", INK, 600, 'letter-spacing="-.3"'),
+        text(48, 175, 15.5, '웹캠 하나로 하는 2D 복싱 게임<tspan x="48" dy="24">GPU 없이 30 FPS 실시간 동작 인식</tspan>', DIM),
+        label(48, 272, 23, MONO, False), text(478, 272, 12, CAM, DIM, 400, END),
+        timeline(48, 288, 430, 12.5, MONO, False),
+        text(48, 400, 11.5, "실제 플레이 기록" + f'<tspan dx="8" font-weight="400" fill="{DIM}">{PIPE}</tspan>', INK, 600)))
 
 
 def site():
-    return (400, 460), (200, 44, 290), "".join((
-        text(372, 38, 12.5, CAM, DIM, 400, END), label(28, 44, 22, MONO, False), timeline(28, 346, 344, 13, MONO, False)))
+    return (400, 540), (200, 34, 388), "".join((
+        text(372, 40, 12, CAM, DIM, 400, END), label(28, 46, 22, MONO, False), timeline(28, 434, 344, 12, MONO, False)))
 
 
 def page(layout, theme, frames):
     use(theme)
     (w, h), (cx, y, s), overlay = layout()
-    return f'''<!doctype html><style>body{{margin:0;background:transparent}}#c{{position:relative;width:{w}px;height:{h}px;overflow:hidden;border-radius:30px;
-background:radial-gradient(circle {s}px at {cx}px {y + s * .45:.0f}px,{LIT},{BG})}}svg,img{{position:absolute;left:0;top:0}}
-img{{left:{cx - s / 2}px;top:{y}px;width:{s}px;height:{s}px;-webkit-mask-image:linear-gradient(#000 84%,transparent 99%)}}</style>
-<div id="c"><img src="file://{frames}/{STILL:03}.png"/><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">{overlay}</svg></div>''', (w, h)
+    fw = s * .8
+    shade = ".20" if theme == "light" else ".55"
+    return f'''<!doctype html><meta charset="utf-8"><style>body{{margin:0;background:transparent}}#c{{position:relative;width:{w}px;height:{h}px;overflow:hidden;border-radius:30px;
+background:radial-gradient(circle {s * .8:.0f}px at {cx}px {y + s * .45:.0f}px,{LIT},{BG})}}svg,img,i{{position:absolute;left:0;top:0}}
+img{{left:{cx - fw / 2}px;top:{y}px;width:{fw}px;height:{s}px}}
+i{{left:{cx - s * .22}px;top:{y + s * .915}px;width:{s * .44}px;height:{s * .075}px;background:radial-gradient(closest-side,rgba(0,0,0,{shade}),transparent)}}</style>
+<div id="c"><i></i><img src="file://{frames}/{STILL:03}.png"/><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">{overlay}</svg></div>''', (w, h)
 
 
 SHOOT = """const {chromium}=require('playwright');const [,,html,frames,out,w,h,n,fps,from,step]=process.argv;(async()=>{
@@ -140,19 +145,19 @@ const s=document.querySelector('svg');s.pauseAnimations();s.setCurrentTime(t)},[
 await p.screenshot({path:out+'/'+f+'.png',omitBackground:true})}await b.close()})()"""
 
 
-def build(layout, theme, frames, target, still):
+def build(layout, theme, frames, target, still, step=1):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         html, (w, h) = page(layout, theme, frames)
         (tmp / "p.html").write_text(html, encoding="utf-8")
         (tmp / "s.js").write_text(SHOOT)
-        jobs = [subprocess.Popen(["node", tmp / "s.js", tmp / "p.html", frames, tmp, *map(str, (w, h, N, REEL["fps"], k, 2))]) for k in (0, 1)]
+        jobs = [subprocess.Popen(["node", tmp / "s.js", tmp / "p.html", frames, tmp, *map(str, (w, h, N, REEL["fps"], k * step, 2 * step))]) for k in (0, 1)]
         if any(j.wait() for j in jobs):
             raise SystemExit("합성 실패")
-        ims = [Image.open(tmp / f"{f:03}.png").convert("RGBA") for f in range(N)]
-        ims[STILL].save(still, quality=90, method=6)
-        # 33, 33, 34 ms를 되풀이해 정확히 30 FPS로 맞춘다
-        ims[0].save(target, save_all=True, append_images=ims[1:], duration=[33 + (f % 3 == 2) for f in range(N)], loop=0, quality=QUALITY, method=4,
+        ims = [Image.open(tmp / f"{f:03}.png").convert("RGBA") for f in range(0, N, step)]
+        ims[STILL // step].save(still, quality=90, method=6)
+        # 100/3 ms를 정수로 나눠 담아 정확히 30 FPS로 맞춘다
+        ims[0].save(target, save_all=True, append_images=ims[1:], duration=[(100 * (i + 1) * step) // 3 - (100 * i * step) // 3 for i in range(len(ims))], loop=0, quality=QUALITY, method=4,
                     minimize_size=False, kmax=60)
         print(target, target.stat().st_size // 1024, "KB")
 
