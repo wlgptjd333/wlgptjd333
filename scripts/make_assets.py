@@ -107,7 +107,12 @@ PROJECTS = [
          tags="MediaPipe · TensorFlow · Godot 4.6 · UDP",
          stats=[("99.03", "%", "녹화 단위 홀드아웃"), ("87–91", "%", "처음 보는 녹화 묶음"), ("59", "개", "GUT 테스트")],
          view="cover"),
-    dict(slug="store", eyebrow="ACTION RECOGNITION · FULL STACK", title="무인 상점 이상행동 인식", role="개인",
+    dict(slug="kimchi", eyebrow="OBJECT DETECTION · QUALITY INSPECTION", title="조각김치 이물 검출", role="6인 팀 · 진행 중",
+         lines=["김치 사진에서 이물을 찾아 합격·불량을 가리고", "교대별 품질까지 집계하는 검사 시스템."],
+         tags="YOLO11 · Django · FastAPI · Celery · PostgreSQL",
+         stats=[("87.3", "%", "이물 5종 Test mAP"), ("73.7", "%", "갈변 포함 6종 mAP"), ("403/431", "", "찾아낸 이물")],
+         view="classes"),
+    dict(slug="store", eyebrow="ACTION RECOGNITION · FULL STACK", title="무인 상점 이상행동 인식", role="개인 · 진행 중",
          lines=["카메라 영상에서 사람별 행동 17가지를 구분하고", "기록과 통계까지 보여 주는 웹 서비스."],
          tags="YOLO11 Pose · PyTorch · Django · FastAPI · Celery",
          stats=[("90.2", "%", "처음 보는 사람"), ("4.3", "초", "8초 영상 분석"), ("44", "개", "CI 단위 테스트")],
@@ -117,6 +122,8 @@ H = 312
 
 
 POSES = [("push", "밀치기", "폭력"), ("sit", "바닥에 앉기", "장시간 머묾"), ("fall", "뒤로 넘어지기", "응급")]
+# 최종 모델 ens_v10_2의 Test 81장 mAP50-95 (팀 저장소 docs/15_이물검출성능정리.md)
+CLASSES = [("플라스틱", 93.8), ("파·고추", 92.9), ("잎·종이", 92.5), ("벌레", 91.9), ("나뭇가지", 65.2), ("갈변", 5.6)]
 
 
 def visual(t, p, theme):
@@ -124,6 +131,16 @@ def visual(t, p, theme):
     if p["view"] == "cover":
         return (f'<image href="{shot(p["slug"])}" x="400" y="0" width="480" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
                 f'<rect x="399" y="0" width="170" height="{H}" fill="url(#fade)"/>')
+    if p["view"] == "classes":
+        out = [f'<text x="488" y="50" font-size="13" font-weight="600" fill="{t["muted"]}">종류별 Test mAP50–95</text>']
+        for i, (name, v) in enumerate(CLASSES):
+            y = 86 + i * 37
+            on = v >= 50
+            out.append(f'<text x="488" y="{y}" font-size="13.5" fill="{t["text"]}">{name}</text>'
+                       f'<rect x="556" y="{y - 10}" width="236" height="10" rx="5" fill="{t["tile"]}"/>'
+                       f'<rect x="556" y="{y - 10}" width="{236 * v / 100:.1f}" height="10" rx="5" fill="{t["blue"] if on else t["muted"]}"/>'
+                       f'<text x="840" y="{y}" text-anchor="end" font-size="13.5" font-weight="600" fill="{t["text"] if on else t["muted"]}">{v}%</text>')
+        return "".join(out)
     out = []  # 동작마다 왼쪽에서 오른쪽으로 시간 순서인 관절 그림 네 개
     for i, (name, action, kind) in enumerate(POSES):
         y = 24 + i * 90
@@ -162,43 +179,30 @@ def project(t, p, theme):
     return svg(W, H, f'{p["title"]} ({p["role"]}): {" ".join(p["lines"])} {nums}', body, defs)
 
 
-# ---------- 그 밖의 프로젝트 (반쪽 카드) ----------
-# bars: (이름, 값, 막대 길이 0~1, 강조 여부). 같은 카드 안에서는 길이의 기준(0~100%)이 같다.
+# ---------- 그 밖의 프로젝트 (얇은 카드) ----------
+# bars: (이름, 값, 막대 길이 0~1, 강조 여부). 막대 길이의 기준은 0~100%다.
 OTHERS = [
-    dict(slug="beans", title="콩잎 질병 분류", role="모델 개선 · 서빙 측정",
-         lines=["ResNet-18 미세조정과 원인 분석으로", "Test 128장 중 125장을 맞혔습니다."],
+    dict(slug="beans", title="콩잎 질병 분류", line="ResNet-18 미세조정. Test 128장 중 125장을 맞혔습니다.",
          tags="PyTorch · FastAPI · Celery · Redis", metric="Test 정확도",
          bars=[("출력층만 학습", "71.9%", .719, False), ("미세조정", "97.7%", .977, True)]),
-    dict(slug="kimchi", title="조각김치 이물 검출", role="팀 · 라벨링 도구 · 데이터 검수",
-         lines=["직접 만든 도구로 사진 900장을 교차검수하고", "잘못된 라벨 235개를 고쳤습니다."],
-         tags="YOLO11 · Python · Data QA", metric="Validation mAP50–95 · 최종 Test 0.639",
-         bars=[("첫 모델", "0.470", .470, False), ("최종 모델", "0.749", .749, True)]),
 ]
-OW, OH = 430, 330
+OH = 152
 
 
 def other(t, o):
-    top = 156
-    out = [f'<g clip-path="url(#c)"><rect width="{OW}" height="{OH}" fill="{t["card"]}"/>']
-    out.append("</g>")
-    if o.get("bars"):
-        out.append(f'<text x="28" y="46" font-size="13" font-weight="600" fill="{t["muted"]}">{escape(o["metric"])}</text>')
-        for i, (name, v, r, on) in enumerate(o["bars"]):
-            y = 66 + i * 46
-            out.append(f'<text x="28" y="{y + 12}" font-size="13" fill="{t["muted"]}">{escape(name)}</text>'
-                       f'<text x="{OW - 28}" y="{y + 13}" text-anchor="end" font-size="{21 if on else 15}" font-weight="700" fill="{t["text"] if on else t["muted"]}">{v}</text>'
-                       f'<rect x="28" y="{y + 21}" width="{OW - 56}" height="8" rx="4" fill="{t["tile"]}"/>'
-                       f'<rect x="28" y="{y + 21}" width="{(OW - 56) * r:.1f}" height="8" rx="4" fill="{t["blue"] if on else t["track"]}"/>')
-    out.append(f'''<g>
-<text x="28" y="202" font-size="21" font-weight="700" letter-spacing="-.4" fill="{t["text"]}">{escape(o["title"])}</text>
-<text x="28" y="224" font-size="13" font-weight="500" fill="{t["blue"]}">{escape(o["role"])}</text>
-<text x="28" y="254" font-size="14.5" fill="{t["text"]}">{escape(o["lines"][0])}<tspan x="28" dy="21">{escape(o["lines"][1])}</tspan></text>
-<text x="28" y="304" font-size="12.5" fill="{t["muted"]}">{escape(o["tags"])}</text>
-</g>''')
-    defs = (f'<clipPath id="c"><rect width="{OW}" height="{OH}" rx="26"/></clipPath>')
-    nums = ", ".join(f"{n} {v}" for n, v, *_ in o.get("bars", []))
-    alt = f'{o["title"]} ({o["role"]}): {" ".join(o["lines"])}' + (f' {o["metric"]}: {nums}' if nums else "")
-    return svg(OW, OH, alt, "\n".join(out), defs)
+    out = [f'<rect width="{W}" height="{OH}" rx="28" fill="{t["card"]}"/>',
+           f'<text x="40" y="58" font-size="22" font-weight="700" letter-spacing="-.4" fill="{t["text"]}">{escape(o["title"])}</text>'
+           f'<text x="40" y="88" font-size="15" fill="{t["text"]}">{escape(o["line"])}</text>'
+           f'<text x="40" y="114" font-size="13" fill="{t["muted"]}">{escape(o["tags"])}</text>',
+           f'<text x="488" y="44" font-size="13" font-weight="600" fill="{t["muted"]}">{escape(o["metric"])}</text>']
+    for i, (name, v, r, on) in enumerate(o["bars"]):
+        y = 78 + i * 34
+        out.append(f'<text x="488" y="{y}" font-size="13.5" fill="{t["text"]}">{escape(name)}</text>'
+                   f'<rect x="584" y="{y - 10}" width="208" height="10" rx="5" fill="{t["tile"]}"/>'
+                   f'<rect x="584" y="{y - 10}" width="{208 * r:.1f}" height="10" rx="5" fill="{t["blue"] if on else t["track"]}"/>'
+                   f'<text x="840" y="{y}" text-anchor="end" font-size="13.5" font-weight="600" fill="{t["text"] if on else t["muted"]}">{v}</text>')
+    nums = ", ".join(f"{n} {v}" for n, v, *_ in o["bars"])
+    return svg(W, OH, f'{o["title"]}: {o["line"]} {o["metric"]}: {nums}', "\n".join(out))
 
 
 # ---------- 기술 스택 (프로젝트에서 실제로 쓴 것만) ----------
@@ -252,7 +256,7 @@ BUTTONS = [  # 파일 이름, 글자, 아이콘, 종류 (ink 검정 · blue 파�
 
 def button(t, label, ico, kind):
     fill, fg = {"ink": (t["text"], t["card"]), "blue": (t["blue"], "#ffffff"), "ghost": (t["card"], t["text"])}[kind]
-    w = round(18 + 20 + 9 + text_width(label, 16, True) + 20)
+    w = round(18 + 20 + 9 + text_width(label, 16, True) + 26)
     body = f'''<rect width="{w}" height="40" rx="20" fill="{fill}"/>
 <g transform="translate(18 10)">{icon(ico, fg)}</g>
 <text x="47" y="26" font-size="16" font-weight="600" fill="{fg}">{escape(label)}</text>'''
