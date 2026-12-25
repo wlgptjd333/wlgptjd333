@@ -70,7 +70,7 @@ def big(value, unit, size, color, x, y):
 
 # ---------- 대표 프로젝트 ----------
 PROJECTS = [
-    dict(slug="body-hero", eyebrow="POSE ESTIMATION · REAL-TIME", title="Body Hero", role="팀장 · 3인 팀",
+    dict(slug="body-hero", eyebrow="POSE ESTIMATION · REAL-TIME", title="Body Hero", role="3인 팀 · 팀장, 개발 총괄",
          lines=["웹캠 하나로 하는 2D 복싱 게임.", "주먹을 뻗으면 화면 속 글러브가 나갑니다."],
          tags="MediaPipe · TensorFlow · Godot 4.6 · UDP",
          stats=[("99.03", "%", "녹화 단위 홀드아웃"), ("89.5", "%", "처음 보는 녹화 묶음"), ("59", "개", "GUT 테스트")],
