@@ -64,6 +64,10 @@
 - [CoinFloat](https://github.com/wlgptjd333/coin-float): 다른 앱 위에 떠 있는 실시간 코인 시세와 차트. Android 앱과 [웹](https://coinfloat.byhyesung.com/)으로 운영 중
 - [KeyFlow](https://github.com/wlgptjd333/key-flow): 키보드와 마우스 입력을 녹화하고 글자로 고쳐 반복하는 Windows 도구
 
+## Writing
+
+- [정확도 99% 모델이 실제로는 20번 중 4번만 맞혔다](https://byhyesung.com/posts/2026/12/24/retraining-125-times/): Body Hero의 약점을 고치려고 125번 학습하고, 결국 모델을 바꾸지 않은 이유
+
 ## How I Work
 
 - **처음 보는 데이터로 평가합니다.** 녹화나 사람 단위로 나눠, 같은 녹화가 학습과 평가에 섞이지 않게 합니다.
