@@ -63,6 +63,7 @@ def basis(right, up):
 
 PUNCH = {"r": ease(["punch_r"]), "l": ease(["punch_l"])}
 UPPER = {"r": ease(["upper_r"]), "l": ease(["upper_l"])}
+GUARD = ease(["guard"])
 
 
 def arm_dirs(f, s, chest, head):
@@ -72,24 +73,30 @@ def arm_dirs(f, s, chest, head):
     d1, d2 = unit(g["elbow"] - g["shoulder"]), unit(g["wrist"] - g["elbow"])
     reach = np.clip(((g["wrist"] - g["shoulder"])[2] / .54 - .50) / .28, 0, 1)
     k = PUNCH[s][f] * reach * reach * (3 - 2 * reach)  # 뻗은 정도. 주먹을 거두면 바로 가드로 돌아온다
-    w = .8 * (1 - max(UPPER[s][f], k))
+    grd = GUARD[f]
+    w = .8 * (1 - max(UPPER[s][f], k, grd))
     lead = .12 if s == "l" else 0  # 앞손은 조금 더 앞에
     base = slerp(chest, head, .55)  # 몸이 돌아도 가드는 얼굴 앞에 남는다
     g1, g2 = base @ unit([.10 * sign, -.86, .46 + lead]), base @ unit([-.36 * sign, .80, .50 + lead])
     d1, d2 = unit(d1 * (1 - w) + g1 * w), unit(d2 * (1 - w) + g2 * w)
+    # 가드 동작은 팔꿈치를 굽혀 앞으로 세우고 글러브를 얼굴 높이까지 끌어올린다
+    gd = .65 * grd
+    hg1, hg2 = base @ unit([.18 * sign, -.40, .89]), base @ unit([-.08 * sign, .94, .32])
+    d1, d2 = unit(d1 * (1 - gd) + hg1 * gd), unit(d2 * (1 - gd) + hg2 * gd)
     # 어퍼컷은 팔꿈치를 굽힌 채 올려친다
     u = .78 * UPPER[s][f] * np.clip((d2[1] - .2) / .5, 0, 1)
     d1, d2 = unit(d1 * (1 - u) + np.array([.10 * sign, -.42, .90]) * u), unit(d2 * (1 - u) + np.array([-.22 * sign, .92, .34]) * u)
     # 뻗는 순간에는 주먹이 상대(카메라)의 얼굴 높이로 곧게 가게 모은다
     aim_at = unit(np.array([.16, 1.50, 1.45]) - g["shoulder"] - [0, 1.40 - RIG["chest"][f][1], 0])
     d1, d2 = unit(d1 * (1 - .80 * k) + aim_at * .80 * k), unit(d2 * (1 - .92 * k) + aim_at * .92 * k)
-    grip = unit(d2 + (g["grip"] - unit(g["wrist"] - g["elbow"])) * .5 * (1 - w) * (1 - k))
+    grip = unit(d2 + (g["grip"] - unit(g["wrist"] - g["elbow"])) * .5 * (1 - w) * (1 - k) * (1 - grd))
     # 가드에서는 엄지가 얼굴 쪽, 뻗은 주먹은 손등이 위로 오게 돈다
     inward = np.array([-sign, 0, 0.0])
     guard, hit = unit(inward * .75 + [0, .1, -.65]), unit(inward + [0, .25, 0])
     up = np.clip((d2[1] - .45) / .4, 0, 1)  # 어퍼컷은 손바닥이 몸 쪽
     hit = unit(hit * (1 - up) + np.array([sign * .8, 0, .2]) * up)
-    thumb = guard * w / .8 + hit * (1 - w / .8)
+    gw = max(w / .8, grd)
+    thumb = guard * gw + hit * (1 - gw)
     return d1, d2, grip, unit(thumb - grip * (thumb @ grip))
 
 
@@ -119,20 +126,22 @@ def pose(f):
     look = unit(g["look"] + [0, -.04, 0])
     head = slerp(basis(np.cross([0, 1, 0], look), np.cross(look, np.cross([0, 1, 0], look))), np.eye(3), .35)
     drop = g["pelvis"][1] / np.median(RIG["pelvis"][:, 1])
-    base = np.array([g["pelvis"][0] * .8, ANKLE + (HIP_Y - ANKLE) * (1 - (1 - drop) * 1.35), g["pelvis"][2] * .8])
+    grd = GUARD[f]
+    amp = 1.35 * (1 - .72 * grd)  # 가드 중에는 무릎이 과장되게 굽혀지지 않게 억제
+    base = np.array([g["pelvis"][0] * .8, ANKLE + (HIP_Y - ANKLE) * (1 - (1 - drop) * amp), g["pelvis"][2] * .8])
     neck = base + up * TORSO
     q = dict(pelvis=base, neck=neck, R_pelvis=pelvis, R_chest=chest, R_head=head, up=up)
     q["head"] = neck + head @ np.array([0, HEAD * .50 + .012, .012])
     for s, sg in (("r", 1), ("l", -1)):
         d1, d2, grip, thumb = arm_dirs(f, s, chest, head)
         sh = neck + chest @ np.array([sg * SHOULDER, -.045, 0])
-        # 팔이 짧은 캐릭터라 치는 순간에는 팔을 늘려 뻗는다
+        # 팔이 짧은 캐릭터라 치거나 가드하는 순간에는 팔을 조금 늘려 표현한다
         hit, rise = PUNCH[s][f] * np.clip((d2[2] - .3) / .5, 0, 1), UPPER[s][f] * np.clip((d2[1] - .1) / .5, 0, 1)
-        long = 1 + 1.25 * hit + .55 * rise
+        long = 1 + 1.25 * hit + .55 * rise + .48 * grd
         d2 = unit(d2 + np.array([sg * .26, .03, 0]) * hit)  # 얼굴을 가리지 않게 옆으로
         d1 = unit(d1 + np.array([sg * .06, .03, 0]) * hit)
-        hand = sh + d1 * ARM1 * long + d2 * ARM2 * long + np.array([sg * .085, .085, 0]) * rise
-        hand = hand + chest @ np.array([sg * .050, .022, 0]) * (1 - max(hit, rise))
+        hand = sh + d1 * ARM1 * long + d2 * ARM2 * long + np.array([sg * .085, .085, 0]) * rise + chest @ np.array([sg * .055, .042, .072]) * grd
+        hand = hand + chest @ np.array([sg * .050, .022, 0]) * (1 - max(hit, rise, grd))
         # 머리가 크므로 글러브가 얼굴을 뚫지 않게 바깥으로 민다
         fist = hand + grip * .085
         rel = head.T @ (fist - q["head"])
@@ -142,7 +151,8 @@ def pose(f):
             out = rel / rad / max(k, .3)
             out[2] = max(out[2], .35)
             hand = hand + (q["head"] + head @ (unit(out) * rad) - fist)
-        el, hand = solve(sh, hand, ARM1 * long, ARM2 * long, unit(d1 - d2 * .6 + np.array([sg * .4, -.5, 0])))
+        el_pole = unit(d1 - d2 * .6 + np.array([sg * (.4 - .15 * grd), -.5 - .35 * grd, .25 * grd]))
+        el, hand = solve(sh, hand, ARM1 * long, ARM2 * long, el_pole)
         q[s] = dict(sh=sh, el=el, hand=hand, grip=grip, thumb=thumb)
         hp = base + pelvis @ np.array([sg * HIP, -.01, 0])
         an = np.array([sg * .125, ANKLE, -.075 * sg])

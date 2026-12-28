@@ -137,13 +137,14 @@ def page(layout, theme, frames):
 background:radial-gradient(circle {s * .8:.0f}px at {cx}px {y + s * .45:.0f}px,{LIT},{BG})}}svg,img,i{{position:absolute;left:0;top:0}}
 img{{left:{cx - fw / 2}px;top:{y}px;width:{fw}px;height:{s}px}}
 i{{left:{cx - s * .22}px;top:{y + s * .915}px;width:{s * .44}px;height:{s * .075}px;background:radial-gradient(closest-side,rgba(0,0,0,{shade}),transparent)}}</style>
-<div id="c"><i></i><img src="file://{frames}/{STILL:03}.png"/><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">{overlay}</svg></div>''', (w, h)
+<div id="c"><i></i><img src="{Path(frames).as_uri()}/{STILL:03}.png"/><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">{overlay}</svg></div>''', (w, h)
 
 
-SHOOT = """const {chromium}=require('playwright');const [,,html,frames,out,w,h,n,fps,from,step]=process.argv;(async()=>{
-const b=await chromium.launch();const p=await b.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:2});await p.goto('file://'+html);
+SHOOT = """const {chromium}=require('playwright');const {pathToFileURL}=require('url');const [,,html,frames,out,w,h,n,fps,from,step]=process.argv;(async()=>{
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:2});await p.goto(pathToFileURL(html).href);
+const fbase=pathToFileURL(frames).href;
 for(let i=+from;i<+n;i+=+step){const f=String(i).padStart(3,'0');await p.evaluate(async([src,t])=>{const m=document.querySelector('img');m.src=src;await m.decode();
-const s=document.querySelector('svg');s.pauseAnimations();s.setCurrentTime(t)},['file://'+frames+'/'+f+'.png',(i+.01)/fps]);
+const s=document.querySelector('svg');s.pauseAnimations();s.setCurrentTime(t)},[fbase+'/'+f+'.png',(i+.01)/fps]);
 await p.screenshot({path:out+'/'+f+'.png',omitBackground:true})}await b.close()})()"""
 
 
