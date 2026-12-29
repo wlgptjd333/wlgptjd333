@@ -1,14 +1,14 @@
 <!-- 카드는 scripts/make_assets.py, 머리 그림은 scripts/render_hero.py로 만든다 -->
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="hero/e6cc61ad/header-still-dark.webp"/><source media="(prefers-reduced-motion: reduce)" srcset="hero/e6cc61ad/header-still-light.webp"/><source media="(prefers-color-scheme: dark)" srcset="hero/e6cc61ad/header-dark.webp"/><img src="hero/e6cc61ad/header-light.webp" width="100%" alt="지혜성 Hyesung Ji. 컴퓨터 비전. 복싱 게임부터 김치까지. 실제 플레이 기록으로 움직이는 로봇과 동작 확률 그래프"/></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="hero/e718e314/header-still-dark.webp"/><source media="(prefers-reduced-motion: reduce)" srcset="hero/e718e314/header-still-light.webp"/><source media="(prefers-color-scheme: dark)" srcset="hero/e718e314/header-dark.webp"/><img src="hero/e718e314/header-light.webp" width="100%" alt="지혜성 Hyesung Ji. 소프트웨어 개발자. 복싱 게임부터 김치 검사까지. 실제 플레이 기록으로 움직이는 로봇과 동작 확률 그래프"/></picture>
 
-<p align="center"><sub>Body Hero 실제 플레이 기록입니다. 인식이 잘된 동작 6개를 골라 흔들림을 보정했습니다.</sub></p>
+<p align="center"><sub>Body Hero 실제 플레이 기록 · 인식이 잘된 동작 6개 발췌, 자세와 흔들림 보정</sub></p>
 
 ## Selected Work
 
-<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/project-body-hero-dark.svg"/><img src="assets/babbeffa/project-body-hero-light.svg" width="100%" alt="Body Hero: 웹캠 하나로 하는 2D 복싱 게임"/></picture></a>
+<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/project-body-hero-dark.svg"/><img src="assets/36f34e7e/project-body-hero-light.svg" width="100%" alt="Body Hero: 웹캠 하나로 하는 2D 복싱 게임"/></picture></a>
 
-<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/btn-code-dark.svg"/><img src="assets/babbeffa/btn-code-light.svg" height="34" alt="Code"/></picture></a> <a href="https://github.com/wlgptjd333/body-hero/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/btn-download-dark.svg"/><img src="assets/babbeffa/btn-download-light.svg" height="34" alt="Download"/></picture></a>
+<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-code-dark.svg"/><img src="assets/36f34e7e/btn-code-light.svg" height="34" alt="Code"/></picture></a> <a href="https://github.com/wlgptjd333/body-hero/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-download-dark.svg"/><img src="assets/36f34e7e/btn-download-light.svg" height="34" alt="Download"/></picture></a>
 
 <details>
 <summary><b>설계와 결과</b></summary>
@@ -23,9 +23,9 @@
 
 <br/>
 
-<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/project-kimchi-dark.svg"/><img src="assets/babbeffa/project-kimchi-light.svg" width="100%" alt="조각김치 이물 검출: 김치 사진에서 이물을 찾아 합격과 불량을 가리는 검사 시스템"/></picture></a>
+<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/project-kimchi-dark.svg"/><img src="assets/36f34e7e/project-kimchi-light.svg" width="100%" alt="조각김치 이물 검출: 김치 사진 속 이물 찾기"/></picture></a>
 
-<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/btn-code-dark.svg"/><img src="assets/babbeffa/btn-code-light.svg" height="34" alt="Code"/></picture></a>
+<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-code-dark.svg"/><img src="assets/36f34e7e/btn-code-light.svg" height="34" alt="Code"/></picture></a>
 
 <details>
 <summary><b>설계와 결과</b></summary>
@@ -40,9 +40,9 @@
 
 <br/>
 
-<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/project-store-dark.svg"/><img src="assets/babbeffa/project-store-light.svg" width="100%" alt="무인 상점 이상행동 인식: 사람별 행동 17가지를 구분하는 웹 서비스"/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/project-store-dark.svg"/><img src="assets/36f34e7e/project-store-light.svg" width="100%" alt="무인 상점 이상행동 인식: 카메라 영상 속 이상행동 17종 구분"/></picture></a>
 
-<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/btn-code-dark.svg"/><img src="assets/babbeffa/btn-code-light.svg" height="34" alt="Code"/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-code-dark.svg"/><img src="assets/36f34e7e/btn-code-light.svg" height="34" alt="Code"/></picture></a>
 
 <details>
 <summary><b>설계와 결과</b></summary>
@@ -58,15 +58,15 @@
 
 ## More
 
-<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/other-beans-dark.svg"/><img src="assets/babbeffa/other-beans-light.svg" width="100%" alt="콩잎 질병 분류: Test 정확도 71.9%에서 97.7%로"/></picture></a>
+<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/other-beans-dark.svg"/><img src="assets/36f34e7e/other-beans-light.svg" width="100%" alt="콩잎 질병 분류: Test 정확도 71.9%에서 97.7%로"/></picture></a>
 
-- [vision-ai-lab](https://github.com/wlgptjd333/vision-ai-lab): 추론 모니터링, 모션캡처 웹, 합성 데이터 등 비전 AI 실험 모음
-- [CoinFloat](https://github.com/wlgptjd333/coin-float): 다른 앱 위에 떠 있는 실시간 코인 시세와 차트. Android 앱과 [웹](https://coinfloat.byhyesung.com/)으로 운영 중
-- [KeyFlow](https://github.com/wlgptjd333/key-flow): 키보드와 마우스 입력을 녹화하고 글자로 고쳐 반복하는 Windows 도구
+- [vision-ai-lab](https://github.com/wlgptjd333/vision-ai-lab): 추론 모니터링, 모션캡처, 합성 데이터 실험
+- [CoinFloat](https://github.com/wlgptjd333/coin-float): 다른 앱 위에 떠 있는 실시간 코인 시세. Android 앱, [웹](https://coinfloat.byhyesung.com/)
+- [KeyFlow](https://github.com/wlgptjd333/key-flow): 키보드·마우스 녹화와 반복, Windows
 
 ## Writing
 
-- [정확도 99% 모델이 실제로는 20번 중 4번만 맞혔다](https://byhyesung.com/posts/2026/12/24/retraining-125-times/): Body Hero의 약점을 고치려고 125번 학습하고, 결국 모델을 바꾸지 않은 이유
+- [정확도 99% 모델이 실제로는 20번 중 4번만 맞혔다](https://byhyesung.com/posts/2026/12/24/retraining-125-times/): 125번 학습하고 모델을 바꾸지 않은 이유
 
 ## How I Work
 
@@ -76,8 +76,8 @@
 
 ## Stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/stack-dark.svg"/><img src="assets/babbeffa/stack-light.svg" width="100%" alt="Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO, OpenCV / Backend: FastAPI, Django, Celery, Redis, PostgreSQL, Docker / Client: Kotlin, JavaScript, Godot 4, C#, WebSocket"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/stack-dark.svg"/><img src="assets/36f34e7e/stack-light.svg" width="100%" alt="Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO, OpenCV / Backend: FastAPI, Django, Celery, Redis, PostgreSQL, Docker / Client: Kotlin, JavaScript, Godot 4, C#, WebSocket"/></picture>
 
 ## Contact
 
-<a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/btn-home-dark.svg"/><img src="assets/babbeffa/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a> <a href="mailto:hello@byhyesung.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/babbeffa/btn-email-dark.svg"/><img src="assets/babbeffa/btn-email-light.svg" height="36" alt="hello@byhyesung.com"/></picture></a>
+<a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-home-dark.svg"/><img src="assets/36f34e7e/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a> <a href="mailto:hello@byhyesung.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-email-dark.svg"/><img src="assets/36f34e7e/btn-email-light.svg" height="36" alt="hello@byhyesung.com"/></picture></a>

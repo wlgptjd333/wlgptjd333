@@ -106,7 +106,8 @@ def profile():
     return (880, 480), (672, -4, 474), "".join((
         text(48, 62, 13, "HYESUNG JI", DIM, 600, 'letter-spacing="3"'),
         text(45, 126, 60, "지혜성", INK, 800, 'letter-spacing="-1.5"'),
-        text(48, 184, 25, '컴퓨터 비전.<tspan x="48" dy="36">복싱 게임부터 김치까지.</tspan>', INK, 600, 'letter-spacing="-.5"'),
+        text(48, 180, 15.5, "소프트웨어 개발자", DIM),
+        text(48, 217, 25, "복싱 게임부터 김치 검사까지", INK, 600, 'letter-spacing="-.5"'),
         label(48, 312, 23, MONO, False), text(478, 312, 12, CAM, DIM, 400, END),
         timeline(48, 328, 430, 12.5, MONO, False),
         text(48, 440, 11.5, REC + f'<tspan dx="8" font-weight="400" fill="{DIM}">{PIPE}</tspan>', INK, 600)))

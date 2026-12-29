@@ -71,17 +71,17 @@ def big(value, unit, size, color, x, y):
 # ---------- 대표 프로젝트 ----------
 PROJECTS = [
     dict(slug="body-hero", eyebrow="POSE ESTIMATION · REAL-TIME", title="Body Hero", role="3인 팀 · 팀장, 개발 총괄",
-         lines=["웹캠 하나로 하는 2D 복싱 게임.", "주먹을 뻗으면 화면 속 글러브가 나갑니다."],
+         lines=["웹캠 하나로 하는 2D 복싱 게임", "주먹을 뻗으면 글러브가 나간다"],
          tags="MediaPipe · TensorFlow · Godot 4.6 · UDP",
          stats=[("99.03", "%", "녹화 단위 홀드아웃"), ("89.5", "%", "처음 보는 녹화 묶음"), ("59", "개", "GUT 테스트")],
          view="cover"),
     dict(slug="kimchi", eyebrow="OBJECT DETECTION · QUALITY INSPECTION", title="조각김치 이물 검출", role="6인 팀 · 진행 중",
-         lines=["김치 사진에서 이물을 찾아 합격·불량을 가리고", "교대별 품질까지 집계하는 검사 시스템."],
+         lines=["김치 사진 속 이물 찾기", "합격·불량 판정과 교대별 품질 집계"],
          tags="YOLO11 · Django · FastAPI · Celery · PostgreSQL",
          stats=[("87.3", "%", "이물 5종 Test mAP"), ("73.7", "%", "갈변 포함 6종 mAP"), ("403/431", "", "찾아낸 이물")],
          view="classes"),
     dict(slug="store", eyebrow="ACTION RECOGNITION · FULL STACK", title="무인 상점 이상행동 인식", role="개인 · 진행 중",
-         lines=["카메라 영상에서 사람별 행동 17가지를 구분하고", "기록과 통계까지 보여 주는 웹 서비스."],
+         lines=["카메라 영상 속 이상행동 17종 구분", "사람별 기록과 통계"],
          tags="YOLO11 Pose · PyTorch · Django · FastAPI · Celery",
          stats=[("90.2", "%", "처음 보는 사람"), ("4.3", "초", "8초 영상 분석"), ("44", "개", "CI 단위 테스트")],
          view="poses"),
@@ -150,7 +150,7 @@ def project(t, p, theme):
 # ---------- 그 밖의 프로젝트 (얇은 카드) ----------
 # bars: (이름, 값, 막대 길이 0~1, 강조 여부). 막대 길이의 기준은 0~100%다.
 OTHERS = [
-    dict(slug="beans", title="콩잎 질병 분류", line="ResNet-18 미세조정. Test 128장 중 125장을 맞혔습니다.",
+    dict(slug="beans", title="콩잎 질병 분류", line="ResNet-18 미세조정, Test 128장 중 125장 정답",
          tags="PyTorch · FastAPI · Celery · Redis", metric="Test 정확도",
          bars=[("출력층만 학습", "71.9%", .719, False), ("미세조정", "97.7%", .977, True)]),
 ]
