@@ -106,8 +106,7 @@ def profile():
     return (880, 480), (672, -4, 474), "".join((
         text(48, 62, 13, "HYESUNG JI", DIM, 600, 'letter-spacing="3"'),
         text(45, 126, 60, "지혜성", INK, 800, 'letter-spacing="-1.5"'),
-        text(48, 176, 25, '카메라 속 움직임을 읽는<tspan x="48" dy="34">AI를 만듭니다.</tspan>', INK, 600, 'letter-spacing="-.5"'),
-        text(48, 244, 15.5, '데이터 수집과 모델 학습부터 서빙과 배포까지 직접 합니다.', DIM),
+        text(48, 184, 25, '컴퓨터 비전.<tspan x="48" dy="36">복싱 게임부터 김치까지.</tspan>', INK, 600, 'letter-spacing="-.5"'),
         label(48, 312, 23, MONO, False), text(478, 312, 12, CAM, DIM, 400, END),
         timeline(48, 328, 430, 12.5, MONO, False),
         text(48, 440, 11.5, REC + f'<tspan dx="8" font-weight="400" fill="{DIM}">{PIPE}</tspan>', INK, 600)))
@@ -165,25 +164,6 @@ def build(layout, theme, frames, target, still, step=1):
         print(target, target.stat().st_size // 1024, "KB")
 
 
-def share():
-    """사이트 링크를 공유할 때 뜨는 미리보기 그림. 움직이지 않는다."""
-    return (1200, 630), (905, 4, 610), "".join((
-        text(84, 250, 82, "Hyesung Ji", INK, 800, 'letter-spacing="-2.5"'),
-        text(88, 322, 33, 'I build AI that reads human<tspan x="88" dy="45">motion on camera.</tspan>', INK, 600, 'letter-spacing="-.6"'),
-        text(88, 440, 24, "Pose Estimation · Action Recognition", DIM),
-        text(88, 480, 24, "byhyesung.com", DIM)))
-
-
-def build_share(frames, target):
-    html, (w, h) = page(share, "dark", frames)
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        (tmp / "p.html").write_text(html.replace("border-radius:30px", "border-radius:0"), encoding="utf-8")
-        (tmp / "s.js").write_text(SHOOT.replace("deviceScaleFactor:2", "deviceScaleFactor:1"))
-        subprocess.run(["node", tmp / "s.js", tmp / "p.html", frames, tmp, str(w), str(h), str(STILL + 1), str(REEL["fps"]), str(STILL), "1"], check=True)
-        Image.open(tmp / f"{STILL:03}.png").convert("RGB").save(target, optimize=True)
-
-
 QUALITY = 82
 WHO = {"profile": "robot", "site": "robot", "body-hero": "burger"}
 
@@ -238,8 +218,6 @@ def main():
             out.rename(out.parent / version)
             rewrite(ROOT / "README.md", r"hero/[0-9a-f]{8}/(?=header)", f"hero/{version}/")
         else:
-            if kind == "site":
-                build_share(frames / WHO[kind], out / "share.png")
             stamp(out, a.root / {"body-hero": "body-hero/README.md", "site": "wlgptjd333.github.io/_includes/pose-card.html"}[kind])
 
 

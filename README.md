@@ -1,8 +1,8 @@
 <!-- 카드는 scripts/make_assets.py, 머리 그림은 scripts/render_hero.py로 만든다 -->
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="hero/e2d016d3/header-still-dark.webp"/><source media="(prefers-reduced-motion: reduce)" srcset="hero/e2d016d3/header-still-light.webp"/><source media="(prefers-color-scheme: dark)" srcset="hero/e2d016d3/header-dark.webp"/><img src="hero/e2d016d3/header-light.webp" width="100%" alt="지혜성 Hyesung Ji. 카메라 속 움직임을 읽는 AI를 만듭니다. Body Hero 실제 플레이 기록으로 움직이는 로봇과, 같은 순간 모델이 낸 동작 확률 그래프"/></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="hero/e6cc61ad/header-still-dark.webp"/><source media="(prefers-reduced-motion: reduce)" srcset="hero/e6cc61ad/header-still-light.webp"/><source media="(prefers-color-scheme: dark)" srcset="hero/e6cc61ad/header-dark.webp"/><img src="hero/e6cc61ad/header-light.webp" width="100%" alt="지혜성 Hyesung Ji. 컴퓨터 비전. 복싱 게임부터 김치까지. 실제 플레이 기록으로 움직이는 로봇과 동작 확률 그래프"/></picture>
 
-<p align="center"><sub>로봇은 실제 플레이에서 저장한 관절 좌표로 움직이고, 얼굴과 그래프에는 같은 순간 게임 모델이 낸 결과가 나옵니다.<br/>(인식이 잘된 기록에서 동작 6개 발췌, 자세와 흔들림 보정)</sub></p>
+<p align="center"><sub>Body Hero 실제 플레이 기록입니다. 인식이 잘된 동작 6개를 골라 흔들림을 보정했습니다.</sub></p>
 
 ## Selected Work
 
@@ -70,9 +70,9 @@
 
 ## How I Work
 
-- **처음 보는 데이터로 평가합니다.** 녹화나 사람 단위로 나눠, 같은 녹화가 학습과 평가에 섞이지 않게 합니다.
-- **모델은 Validation으로 고릅니다.** Test를 본 뒤에 만든 결과는 참고 점수로만 적습니다.
-- **한계도 숫자로 적습니다.** 잘된 수치 옆에 안 되는 조건을 함께 둡니다.
+- 평가는 처음 보는 사람과 녹화로
+- 모델 선택은 Validation으로
+- 안 되는 것도 숫자로
 
 ## Stack
 
