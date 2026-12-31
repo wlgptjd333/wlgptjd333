@@ -78,7 +78,7 @@ PROJECTS = [
     dict(slug="kimchi", eyebrow="OBJECT DETECTION · QUALITY INSPECTION", title="조각김치 이물 검출", role="6인 팀 · 진행 중",
          lines=["김치 사진 속 이물 찾기", "합격·불량 판정과 교대별 품질 집계"],
          tags="YOLO11 · Django · FastAPI · Celery · PostgreSQL",
-         stats=[("87.3", "%", "이물 5종 Test mAP"), ("73.7", "%", "갈변 포함 6종 mAP"), ("403/431", "", "찾아낸 이물")],
+         stats=[("87.3", "%", "이물 5종 Test mAP"), ("408/431", "", "찾아낸 이물"), ("0.23", "초", "실시간용 모델 1장")],
          view="classes"),
     dict(slug="store", eyebrow="ACTION RECOGNITION · FULL STACK", title="무인 상점 이상행동 인식", role="개인 · 진행 중",
          lines=["카메라 영상 속 이상행동 17종 구분", "사람별 기록과 통계"],
@@ -90,8 +90,8 @@ H = 312
 
 
 POSES = [("push", "밀치기", "폭력"), ("sit", "바닥에 앉기", "장시간 머묾"), ("fall", "뒤로 넘어지기", "응급")]
-# 최종 모델 ens_v10_2의 Test 81장 mAP50-95 (팀 저장소 docs/15_이물검출성능정리.md)
-CLASSES = [("플라스틱", 93.8), ("파·고추", 92.9), ("잎·종이", 92.5), ("벌레", 91.9), ("나뭇가지", 65.2), ("갈변", 5.6)]
+# 최종 모델 ens_v11_2의 Test 81장 mAP50-95 (팀 저장소 docs/15_이물검출성능정리.md)
+CLASSES = [("플라스틱", 93.8), ("파·고추", 92.9), ("잎·종이", 92.5), ("벌레", 91.9), ("나뭇가지", 65.2), ("갈변", 9.5)]
 
 
 def visual(t, p, theme):

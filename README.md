@@ -6,9 +6,9 @@
 
 ## Selected Work
 
-<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/project-body-hero-dark.svg"/><img src="assets/36f34e7e/project-body-hero-light.svg" width="100%" alt="Body Hero: 웹캠 하나로 하는 2D 복싱 게임"/></picture></a>
+<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/project-body-hero-dark.svg"/><img src="assets/30f738b2/project-body-hero-light.svg" width="100%" alt="Body Hero: 웹캠 하나로 하는 2D 복싱 게임"/></picture></a>
 
-<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-code-dark.svg"/><img src="assets/36f34e7e/btn-code-light.svg" height="34" alt="Code"/></picture></a> <a href="https://github.com/wlgptjd333/body-hero/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-download-dark.svg"/><img src="assets/36f34e7e/btn-download-light.svg" height="34" alt="Download"/></picture></a>
+<a href="https://github.com/wlgptjd333/body-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/btn-code-dark.svg"/><img src="assets/30f738b2/btn-code-light.svg" height="34" alt="Code"/></picture></a> <a href="https://github.com/wlgptjd333/body-hero/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/btn-download-dark.svg"/><img src="assets/30f738b2/btn-download-light.svg" height="34" alt="Download"/></picture></a>
 
 <details>
 <summary><b>설계와 결과</b></summary>
@@ -23,26 +23,26 @@
 
 <br/>
 
-<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/project-kimchi-dark.svg"/><img src="assets/36f34e7e/project-kimchi-light.svg" width="100%" alt="조각김치 이물 검출: 김치 사진 속 이물 찾기"/></picture></a>
+<a href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/project-kimchi-dark.svg"/><img src="assets/30f738b2/project-kimchi-light.svg" width="100%" alt="조각김치 이물 검출: 김치 사진 속 이물 찾기"/></picture></a>
 
-<a href="https://github.com/ariuck/group_3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-code-dark.svg"/><img src="assets/36f34e7e/btn-code-light.svg" height="34" alt="Code"/></picture></a>
+<a href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/btn-code-dark.svg"/><img src="assets/30f738b2/btn-code-light.svg" height="34" alt="Code"/></picture></a>
 
 <details>
 <summary><b>설계와 결과</b></summary>
 <br/>
 <table>
 <tr><td width="72" nowrap><b>설계</b></td><td>검사 요청 → Django → Redis·Celery → FastAPI(YOLO11) → PostgreSQL. 라벨과 데이터 분할을 버전으로 관리하고, 채택 기준은 결과를 보기 전에 고정</td></tr>
-<tr><td width="72" nowrap><b>결과</b></td><td>학습에 쓰지 않은 Test 81장에서 이물 5종 mAP50–95 <b>82.4% → 87.3%</b>. 이물 431개 중 403개를 찾고 틀린 표시는 7곳</td></tr>
-<tr><td width="72" nowrap><b>한계</b></td><td>갈변은 5.6%로 아직 판정에 쓸 수 없음. 이물이 없는 정상 김치에서의 오검출과 실제 생산 라인은 검증 전. 서비스에는 아직 이전 모델(82.4%)이 올라가 있음</td></tr>
-<tr><td width="72" nowrap><b>맡은 일</b></td><td>모델 개선, DB와 REST API, Docker 구성, 모니터링, CI</td></tr>
+<tr><td width="72" nowrap><b>결과</b></td><td>학습에 쓰지 않은 Test 81장에서 이물 5종 mAP50–95 <b>82.4% → 87.3%</b>. 이물 431개 중 408개를 찾고 틀린 표시는 10곳</td></tr>
+<tr><td width="72" nowrap><b>한계</b></td><td>갈변은 9.5%로 아직 판정에 쓸 수 없음. 가장 정확한 모델은 1장에 1.9초라 실시간 검사에는 0.23초짜리(86.4%)를 사용. 정상 김치에서의 오검출과 실제 생산 라인은 검증 전</td></tr>
+<tr><td width="72" nowrap><b>맡은 일</b></td><td>모델 개선, DB와 REST API, Docker 구성, 모니터링, CI, Jetson GPU 추론</td></tr>
 </table>
 </details>
 
 <br/>
 
-<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/project-store-dark.svg"/><img src="assets/36f34e7e/project-store-light.svg" width="100%" alt="무인 상점 이상행동 인식: 카메라 영상 속 이상행동 17종 구분"/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/project-store-dark.svg"/><img src="assets/30f738b2/project-store-light.svg" width="100%" alt="무인 상점 이상행동 인식: 카메라 영상 속 이상행동 17종 구분"/></picture></a>
 
-<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-code-dark.svg"/><img src="assets/36f34e7e/btn-code-light.svg" height="34" alt="Code"/></picture></a>
+<a href="https://github.com/wlgptjd333/store-anomaly-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/btn-code-dark.svg"/><img src="assets/30f738b2/btn-code-light.svg" height="34" alt="Code"/></picture></a>
 
 <details>
 <summary><b>설계와 결과</b></summary>
@@ -58,7 +58,7 @@
 
 ## More
 
-<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/other-beans-dark.svg"/><img src="assets/36f34e7e/other-beans-light.svg" width="100%" alt="콩잎 질병 분류: Test 정확도 71.9%에서 97.7%로"/></picture></a>
+<a href="https://github.com/wlgptjd333/bean-leaf-disease-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/other-beans-dark.svg"/><img src="assets/30f738b2/other-beans-light.svg" width="100%" alt="콩잎 질병 분류: Test 정확도 71.9%에서 97.7%로"/></picture></a>
 
 - [vision-ai-lab](https://github.com/wlgptjd333/vision-ai-lab): 추론 모니터링, 모션캡처, 합성 데이터 실험
 - [CoinFloat](https://github.com/wlgptjd333/coin-float): 다른 앱 위에 떠 있는 실시간 코인 시세. Android 앱, [웹](https://coinfloat.byhyesung.com/)
@@ -76,8 +76,8 @@
 
 ## Stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/stack-dark.svg"/><img src="assets/36f34e7e/stack-light.svg" width="100%" alt="Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO, OpenCV / Backend: FastAPI, Django, Celery, Redis, PostgreSQL, Docker / Client: Kotlin, JavaScript, Godot 4, C#, WebSocket"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/stack-dark.svg"/><img src="assets/30f738b2/stack-light.svg" width="100%" alt="Vision: Python, PyTorch, TensorFlow, MediaPipe, YOLO, OpenCV / Backend: FastAPI, Django, Celery, Redis, PostgreSQL, Docker / Client: Kotlin, JavaScript, Godot 4, C#, WebSocket"/></picture>
 
 ## Contact
 
-<a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-home-dark.svg"/><img src="assets/36f34e7e/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a> <a href="mailto:hello@byhyesung.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/36f34e7e/btn-email-dark.svg"/><img src="assets/36f34e7e/btn-email-light.svg" height="36" alt="hello@byhyesung.com"/></picture></a>
+<a href="https://byhyesung.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/btn-home-dark.svg"/><img src="assets/30f738b2/btn-home-light.svg" height="36" alt="byhyesung.com"/></picture></a> <a href="mailto:hello@byhyesung.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/30f738b2/btn-email-dark.svg"/><img src="assets/30f738b2/btn-email-light.svg" height="36" alt="hello@byhyesung.com"/></picture></a>
